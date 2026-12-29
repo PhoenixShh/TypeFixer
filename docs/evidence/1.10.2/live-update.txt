@@ -1,0 +1,26 @@
+Live update test: TypeFixer 1.10.1 -> 1.10.2 from GitHub Releases
+
+Test setup:
+- Extracted archived TypeFixer-1.10.1-win64-portable.zip (PhoenixShh build)
+- Seed settings: UiLanguage=en, AutoCheckUpdates=true, ShowSplash=false, IsFirstTimeUsage=false
+- Launched 1.10.1 portable with --data <temp-folder> --portable
+- Opened "Update" from the main window, clicked "Check for updates" and then "Download"
+
+Observed UI Automation results (verbatim from live-update-1101.log):
+PASS main-window-opened
+PASS update-window-opened name=Check for updates
+headline=Version 1.10.2 is available.
+notes_len=619
+PASS github-manifest-1.10.2
+PASS release-notes-displayed
+download_verified=True
+PASS installer-download-and-sha256
+
+What the test proves:
+- The running 1.10.1 app embedded PhoenixShh/TypeFixer and fetched
+  https://github.com/PhoenixShh/TypeFixer/releases/latest/download/update.json and .sig.
+- The RSA-PSS signature was accepted and manifest version 1.10.2 parsed.
+- The release notes from the signed manifest (619 chars, docs/release-notes.md) appeared in the update window.
+- The 1.10.2 installer downloaded and passed size + SHA-256 verification;
+  BtnRun became enabled (installer only). The installer was not executed.
+- The startup check uses the same UpdateClient.CheckAsync path; AutoCheckUpdates was enabled in the seeded settings.
