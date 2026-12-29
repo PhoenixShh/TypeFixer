@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>..\..\assets\app.manifest</ApplicationManifest>
+    <AssemblyName>TypeFixer</AssemblyName>
+    <RootNamespace>TypeFlow.App</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>..\..\assets\TypeFixer.ico</ApplicationIcon>
+    <Version>1.10.1</Version>
+    <FileVersion>1.10.1.0</FileVersion>
+    <AssemblyVersion>1.10.1.0</AssemblyVersion>
+    <Product>TypeFixer</Product>
+    <AssemblyTitle>TypeFixer — fast text conversion, OCR and typing tools</AssemblyTitle>
+    <Description>TypeFixer — fast, local text conversion, OCR and typing tools for Windows</Description>
+    <Company>TypeFixer</Company>
+    <SatelliteResourceLanguages>fa;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TypeFlow.Core\TypeFlow.Core.csproj" />
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\assets\fonts\*.ttf" Link="Assets\Fonts\%(Filename)%(Extension)" />
+    <Resource Include="..\..\assets\TypeFixer.ico" Link="Assets\TypeFixer.ico" />
+    <Resource Include="..\..\assets\sounds\*.wav" Link="Assets\Sounds\%(Filename)%(Extension)" />
+    <Resource Include="..\..\assets\ocr\tessdata\*.traineddata" Link="Assets\Ocr\tessdata\%(Filename)%(Extension)" />
+    <Resource Include="..\..\assets\ocr\native\x64\*.dll" Link="Assets\Ocr\native\%(Filename)%(Extension)" />
+    <Resource Include="Localization\strings.fa.json" />
+    <Resource Include="Localization\strings.en.json" />
+  </ItemGroup>
+
+</Project>

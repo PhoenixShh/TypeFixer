@@ -1,0 +1,44 @@
+<controls:ChromeWindow x:Class="TypeFlow.App.QrWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:TypeFlow.App.Controls"
+        xmlns:svc="clr-namespace:TypeFlow.App.Services"
+        Title="{DynamicResource QrTitle}" Width="470" Height="660" MinWidth="420" MinHeight="540"
+        Background="{DynamicResource BgBrush}" FontFamily="{StaticResource BodyFont}"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip" Topmost="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <controls:TitleBar Grid.Row="0" Title="{DynamicResource QrTitle}" ShowMaximize="True"/>
+        <Grid Grid.Row="1" Margin="22,16,22,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="{DynamicResource QrSubtitle}" Style="{StaticResource MutedText}"
+                       TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,10,0,14">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel VerticalAlignment="Center">
+                        <Border Background="White" CornerRadius="12" Padding="10" HorizontalAlignment="Center">
+                            <Image x:Name="QrImage" AutomationProperties.Name="{DynamicResource BtnQr}" Width="320" Height="320" Stretch="Uniform"
+                                   RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                        </Border>
+                        <TextBlock x:Name="InfoText" Style="{StaticResource MutedText}" TextAlignment="Center" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                        <TextBox x:Name="QrTextBox" AutomationProperties.Name="{DynamicResource QrHeading}" svc:TextDirection.Auto="True" Style="{StaticResource DarkInput}" IsReadOnly="True" TextWrapping="Wrap"
+                                 MaxHeight="70" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0" FontSize="{DynamicResource Fs12}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <StackPanel Grid.Row="2" Orientation="Horizontal"
+                        HorizontalAlignment="{Binding FlowDirection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource FlowAlign}, ConverterParameter=End}">
+                <Button x:Name="BtnSave" Style="{StaticResource PrimaryButton}" Content="{DynamicResource BtnSavePng}" Margin="0,0,8,0" Click="Save_Click"/>
+                <Button x:Name="BtnCopy" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnCopyText}" Margin="0,0,8,0" Click="Copy_Click"/>
+                <Button x:Name="BtnClose" Style="{StaticResource GhostButton}" Content="{DynamicResource CommonClose}" IsCancel="True" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</controls:ChromeWindow>

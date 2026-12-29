@@ -1,0 +1,3781 @@
+{
+  "faNoIgnoreUpper": [
+    {
+      "input": "SGHl NKDH",
+      "output": "سلام دنیا"
+    },
+    {
+      "input": "ABC",
+      "output": "شذز"
+    },
+    {
+      "input": "Hello",
+      "output": "اثممخ"
+    },
+    {
+      "input": "Salam",
+      "output": "سشمشئ"
+    }
+  ],
+  "locales": [
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "سلام دنیا!"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "سلامودنیا"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "سلامکدنیا"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "hello wbr"
+        },
+        {
+          "input": "Hello World",
+          "output": "اثممخ صخقمی"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "اثممخ sghl"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "sghl nkdh"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "فثسف 123! @#"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "شش ذذ زز"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "ط=2ک غ<3"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "شپذ؟ز/ی"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "شذزیثبلاهتنمئدخحضقسفعرصطغظ"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "شذزیثبلاهتنمئدخحضقسفعرصطغظ"
+        },
+        {
+          "input": "0123456789",
+          "output": "0123456789"
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "!@#$%^&*)(_+-=جچجچپکگ:\"و.؟<>/×"
+        },
+        {
+          "input": "یکپگ",
+          "output": "d;\\'"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "سلام\r\nدنیا"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "!"
+        },
+        {
+          "input": "\"",
+          "output": "\""
+        },
+        {
+          "input": "#",
+          "output": "#"
+        },
+        {
+          "input": "$",
+          "output": "$"
+        },
+        {
+          "input": "%",
+          "output": "%"
+        },
+        {
+          "input": "&",
+          "output": "&"
+        },
+        {
+          "input": "'",
+          "output": "گ"
+        },
+        {
+          "input": "(",
+          "output": ")"
+        },
+        {
+          "input": ")",
+          "output": "("
+        },
+        {
+          "input": "*",
+          "output": "*"
+        },
+        {
+          "input": "+",
+          "output": "+"
+        },
+        {
+          "input": ",",
+          "output": "و"
+        },
+        {
+          "input": "-",
+          "output": "-"
+        },
+        {
+          "input": ".",
+          "output": "."
+        },
+        {
+          "input": "/",
+          "output": "؟"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "input": "4",
+          "output": "4"
+        },
+        {
+          "input": "5",
+          "output": "5"
+        },
+        {
+          "input": "6",
+          "output": "6"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "input": "8",
+          "output": "8"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        },
+        {
+          "input": ":",
+          "output": ":"
+        },
+        {
+          "input": ";",
+          "output": "ک"
+        },
+        {
+          "input": "<",
+          "output": "<"
+        },
+        {
+          "input": "=",
+          "output": "="
+        },
+        {
+          "input": ">",
+          "output": ">"
+        },
+        {
+          "input": "?",
+          "output": "/"
+        },
+        {
+          "input": "@",
+          "output": "@"
+        },
+        {
+          "input": "A",
+          "output": "ش"
+        },
+        {
+          "input": "B",
+          "output": "ذ"
+        },
+        {
+          "input": "C",
+          "output": "ز"
+        },
+        {
+          "input": "D",
+          "output": "ی"
+        },
+        {
+          "input": "E",
+          "output": "ث"
+        },
+        {
+          "input": "F",
+          "output": "ب"
+        },
+        {
+          "input": "G",
+          "output": "ل"
+        },
+        {
+          "input": "H",
+          "output": "ا"
+        },
+        {
+          "input": "I",
+          "output": "ه"
+        },
+        {
+          "input": "J",
+          "output": "ت"
+        },
+        {
+          "input": "K",
+          "output": "ن"
+        },
+        {
+          "input": "L",
+          "output": "م"
+        },
+        {
+          "input": "M",
+          "output": "ئ"
+        },
+        {
+          "input": "N",
+          "output": "د"
+        },
+        {
+          "input": "O",
+          "output": "خ"
+        },
+        {
+          "input": "P",
+          "output": "ح"
+        },
+        {
+          "input": "Q",
+          "output": "ض"
+        },
+        {
+          "input": "R",
+          "output": "ق"
+        },
+        {
+          "input": "S",
+          "output": "س"
+        },
+        {
+          "input": "T",
+          "output": "ف"
+        },
+        {
+          "input": "U",
+          "output": "ع"
+        },
+        {
+          "input": "V",
+          "output": "ر"
+        },
+        {
+          "input": "W",
+          "output": "ص"
+        },
+        {
+          "input": "X",
+          "output": "ط"
+        },
+        {
+          "input": "Y",
+          "output": "غ"
+        },
+        {
+          "input": "Z",
+          "output": "ظ"
+        },
+        {
+          "input": "[",
+          "output": "ج"
+        },
+        {
+          "input": "\\",
+          "output": "پ"
+        },
+        {
+          "input": "]",
+          "output": "چ"
+        },
+        {
+          "input": "^",
+          "output": "^"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "÷"
+        },
+        {
+          "input": "a",
+          "output": "ش"
+        },
+        {
+          "input": "b",
+          "output": "ذ"
+        },
+        {
+          "input": "c",
+          "output": "ز"
+        },
+        {
+          "input": "d",
+          "output": "ی"
+        },
+        {
+          "input": "e",
+          "output": "ث"
+        },
+        {
+          "input": "f",
+          "output": "ب"
+        },
+        {
+          "input": "g",
+          "output": "ل"
+        },
+        {
+          "input": "h",
+          "output": "ا"
+        },
+        {
+          "input": "i",
+          "output": "ه"
+        },
+        {
+          "input": "j",
+          "output": "ت"
+        },
+        {
+          "input": "k",
+          "output": "ن"
+        },
+        {
+          "input": "l",
+          "output": "م"
+        },
+        {
+          "input": "m",
+          "output": "ئ"
+        },
+        {
+          "input": "n",
+          "output": "د"
+        },
+        {
+          "input": "o",
+          "output": "خ"
+        },
+        {
+          "input": "p",
+          "output": "ح"
+        },
+        {
+          "input": "q",
+          "output": "ض"
+        },
+        {
+          "input": "r",
+          "output": "ق"
+        },
+        {
+          "input": "s",
+          "output": "س"
+        },
+        {
+          "input": "t",
+          "output": "ف"
+        },
+        {
+          "input": "u",
+          "output": "ع"
+        },
+        {
+          "input": "v",
+          "output": "ر"
+        },
+        {
+          "input": "w",
+          "output": "ص"
+        },
+        {
+          "input": "x",
+          "output": "ط"
+        },
+        {
+          "input": "y",
+          "output": "غ"
+        },
+        {
+          "input": "z",
+          "output": "ظ"
+        },
+        {
+          "input": "{",
+          "output": "ج"
+        },
+        {
+          "input": "|",
+          "output": "پ"
+        },
+        {
+          "input": "}",
+          "output": "چ"
+        },
+        {
+          "input": "~",
+          "output": "×"
+        }
+      ],
+      "supportsCaps": false,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "شذز",
+      "lcid": 1065
+    },
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "سلام ىنيا"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "سلام ىنيا!"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "سلاموىنيا"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "سلامكىنيا"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "hello w`r"
+        },
+        {
+          "input": "Hello World",
+          "output": "اثممخ صخقمي"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "اثممخ sghl"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "sghl ]kیh"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "سلام ىنيا"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "فثسف 123! @#"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "شش لال ؤؤ"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "ء=2ك غ,3"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "ش\\لا؟ؤظي"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "شلؤيثبلاهتنمةىخحضقسفعرصءغئ"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "شلاؤيثبلاهتنمةىخحضقسفعرصءغئ"
+        },
+        {
+          "input": "0123456789",
+          "output": "0123456789"
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "!@#$%^&*)(_+-=جدجد\\كط:\"<>؟,.ظّ"
+        },
+        {
+          "input": "یکپگ",
+          "output": "یکپگ"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "سلام\r\nىنيا"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "!"
+        },
+        {
+          "input": "\"",
+          "output": "\""
+        },
+        {
+          "input": "#",
+          "output": "#"
+        },
+        {
+          "input": "$",
+          "output": "$"
+        },
+        {
+          "input": "%",
+          "output": "%"
+        },
+        {
+          "input": "&",
+          "output": "&"
+        },
+        {
+          "input": "'",
+          "output": "ط"
+        },
+        {
+          "input": "(",
+          "output": ")"
+        },
+        {
+          "input": ")",
+          "output": "("
+        },
+        {
+          "input": "*",
+          "output": "*"
+        },
+        {
+          "input": "+",
+          "output": "+"
+        },
+        {
+          "input": ",",
+          "output": "<"
+        },
+        {
+          "input": "-",
+          "output": "-"
+        },
+        {
+          "input": ".",
+          "output": ">"
+        },
+        {
+          "input": "/",
+          "output": "؟"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "input": "4",
+          "output": "4"
+        },
+        {
+          "input": "5",
+          "output": "5"
+        },
+        {
+          "input": "6",
+          "output": "6"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "input": "8",
+          "output": "8"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        },
+        {
+          "input": ":",
+          "output": ":"
+        },
+        {
+          "input": ";",
+          "output": "ك"
+        },
+        {
+          "input": "<",
+          "output": ","
+        },
+        {
+          "input": "=",
+          "output": "="
+        },
+        {
+          "input": ">",
+          "output": "."
+        },
+        {
+          "input": "?",
+          "output": "ظ"
+        },
+        {
+          "input": "@",
+          "output": "@"
+        },
+        {
+          "input": "A",
+          "output": "ش"
+        },
+        {
+          "input": "B",
+          "output": "ل"
+        },
+        {
+          "input": "C",
+          "output": "ؤ"
+        },
+        {
+          "input": "D",
+          "output": "ي"
+        },
+        {
+          "input": "E",
+          "output": "ث"
+        },
+        {
+          "input": "F",
+          "output": "ب"
+        },
+        {
+          "input": "G",
+          "output": "ل"
+        },
+        {
+          "input": "H",
+          "output": "ا"
+        },
+        {
+          "input": "I",
+          "output": "ه"
+        },
+        {
+          "input": "J",
+          "output": "ت"
+        },
+        {
+          "input": "K",
+          "output": "ن"
+        },
+        {
+          "input": "L",
+          "output": "م"
+        },
+        {
+          "input": "M",
+          "output": "ة"
+        },
+        {
+          "input": "N",
+          "output": "ى"
+        },
+        {
+          "input": "O",
+          "output": "خ"
+        },
+        {
+          "input": "P",
+          "output": "ح"
+        },
+        {
+          "input": "Q",
+          "output": "ض"
+        },
+        {
+          "input": "R",
+          "output": "ق"
+        },
+        {
+          "input": "S",
+          "output": "س"
+        },
+        {
+          "input": "T",
+          "output": "ف"
+        },
+        {
+          "input": "U",
+          "output": "ع"
+        },
+        {
+          "input": "V",
+          "output": "ر"
+        },
+        {
+          "input": "W",
+          "output": "ص"
+        },
+        {
+          "input": "X",
+          "output": "ء"
+        },
+        {
+          "input": "Y",
+          "output": "غ"
+        },
+        {
+          "input": "Z",
+          "output": "ئ"
+        },
+        {
+          "input": "[",
+          "output": "ج"
+        },
+        {
+          "input": "\\",
+          "output": "\\"
+        },
+        {
+          "input": "]",
+          "output": "د"
+        },
+        {
+          "input": "^",
+          "output": "^"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "ذ"
+        },
+        {
+          "input": "a",
+          "output": "ش"
+        },
+        {
+          "input": "b",
+          "output": "لا"
+        },
+        {
+          "input": "c",
+          "output": "ؤ"
+        },
+        {
+          "input": "d",
+          "output": "ي"
+        },
+        {
+          "input": "e",
+          "output": "ث"
+        },
+        {
+          "input": "f",
+          "output": "ب"
+        },
+        {
+          "input": "g",
+          "output": "ل"
+        },
+        {
+          "input": "h",
+          "output": "ا"
+        },
+        {
+          "input": "i",
+          "output": "ه"
+        },
+        {
+          "input": "j",
+          "output": "ت"
+        },
+        {
+          "input": "k",
+          "output": "ن"
+        },
+        {
+          "input": "l",
+          "output": "م"
+        },
+        {
+          "input": "m",
+          "output": "ة"
+        },
+        {
+          "input": "n",
+          "output": "ى"
+        },
+        {
+          "input": "o",
+          "output": "خ"
+        },
+        {
+          "input": "p",
+          "output": "ح"
+        },
+        {
+          "input": "q",
+          "output": "ض"
+        },
+        {
+          "input": "r",
+          "output": "ق"
+        },
+        {
+          "input": "s",
+          "output": "س"
+        },
+        {
+          "input": "t",
+          "output": "ف"
+        },
+        {
+          "input": "u",
+          "output": "ع"
+        },
+        {
+          "input": "v",
+          "output": "ر"
+        },
+        {
+          "input": "w",
+          "output": "ص"
+        },
+        {
+          "input": "x",
+          "output": "ء"
+        },
+        {
+          "input": "y",
+          "output": "غ"
+        },
+        {
+          "input": "z",
+          "output": "ئ"
+        },
+        {
+          "input": "{",
+          "output": "ج"
+        },
+        {
+          "input": "|",
+          "output": "\\"
+        },
+        {
+          "input": "}",
+          "output": "د"
+        },
+        {
+          "input": "~",
+          "output": "ّ"
+        }
+      ],
+      "supportsCaps": false,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "مرحبا",
+      "lcid": 1025
+    },
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "sghl nkdh"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "sghl nkdh!"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "sghl,nkdh"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "sghl<nkdh"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "اثممخ صذق"
+        },
+        {
+          "input": "Hello World",
+          "output": "Hello World"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "Hello سلام"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "SGHl NKDH"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "Test 123! \"\\"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "aA bB cC"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "x)2< z;3"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "a#b&c_d"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "ABCDEFGHIJKLMNOPQRSTUVWXZY"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "abcdefghijklmnopqrstuvwxzy"
+        },
+        {
+          "input": "0123456789",
+          "output": "0123456789"
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "!\"\\$%&^+*(_]/)ü+Ü*'<|>@,.&;:_°"
+        },
+        {
+          "input": "یکپگ",
+          "output": "یکپگ"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "sghl\r\nnkdh"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "!"
+        },
+        {
+          "input": "\"",
+          "output": "@"
+        },
+        {
+          "input": "#",
+          "output": "\\"
+        },
+        {
+          "input": "$",
+          "output": "$"
+        },
+        {
+          "input": "%",
+          "output": "%"
+        },
+        {
+          "input": "&",
+          "output": "^"
+        },
+        {
+          "input": "'",
+          "output": "|"
+        },
+        {
+          "input": "(",
+          "output": "*"
+        },
+        {
+          "input": ")",
+          "output": "("
+        },
+        {
+          "input": "*",
+          "output": "+"
+        },
+        {
+          "input": "+",
+          "output": "]"
+        },
+        {
+          "input": ",",
+          "output": ","
+        },
+        {
+          "input": "-",
+          "output": "/"
+        },
+        {
+          "input": ".",
+          "output": "."
+        },
+        {
+          "input": "/",
+          "output": "&"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "input": "4",
+          "output": "4"
+        },
+        {
+          "input": "5",
+          "output": "5"
+        },
+        {
+          "input": "6",
+          "output": "6"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "input": "8",
+          "output": "8"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        },
+        {
+          "input": ":",
+          "output": ">"
+        },
+        {
+          "input": ";",
+          "output": "<"
+        },
+        {
+          "input": "<",
+          "output": ";"
+        },
+        {
+          "input": "=",
+          "output": ")"
+        },
+        {
+          "input": ">",
+          "output": ":"
+        },
+        {
+          "input": "?",
+          "output": "_"
+        },
+        {
+          "input": "@",
+          "output": "\""
+        },
+        {
+          "input": "A",
+          "output": "A"
+        },
+        {
+          "input": "B",
+          "output": "B"
+        },
+        {
+          "input": "C",
+          "output": "C"
+        },
+        {
+          "input": "D",
+          "output": "D"
+        },
+        {
+          "input": "E",
+          "output": "E"
+        },
+        {
+          "input": "F",
+          "output": "F"
+        },
+        {
+          "input": "G",
+          "output": "G"
+        },
+        {
+          "input": "H",
+          "output": "H"
+        },
+        {
+          "input": "I",
+          "output": "I"
+        },
+        {
+          "input": "J",
+          "output": "J"
+        },
+        {
+          "input": "K",
+          "output": "K"
+        },
+        {
+          "input": "L",
+          "output": "L"
+        },
+        {
+          "input": "M",
+          "output": "M"
+        },
+        {
+          "input": "N",
+          "output": "N"
+        },
+        {
+          "input": "O",
+          "output": "O"
+        },
+        {
+          "input": "P",
+          "output": "P"
+        },
+        {
+          "input": "Q",
+          "output": "Q"
+        },
+        {
+          "input": "R",
+          "output": "R"
+        },
+        {
+          "input": "S",
+          "output": "S"
+        },
+        {
+          "input": "T",
+          "output": "T"
+        },
+        {
+          "input": "U",
+          "output": "U"
+        },
+        {
+          "input": "V",
+          "output": "V"
+        },
+        {
+          "input": "W",
+          "output": "W"
+        },
+        {
+          "input": "X",
+          "output": "X"
+        },
+        {
+          "input": "Y",
+          "output": "Z"
+        },
+        {
+          "input": "Z",
+          "output": "Y"
+        },
+        {
+          "input": "[",
+          "output": "ü"
+        },
+        {
+          "input": "\\",
+          "output": "#"
+        },
+        {
+          "input": "]",
+          "output": "+"
+        },
+        {
+          "input": "^",
+          "output": "&"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "ö"
+        },
+        {
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "input": "b",
+          "output": "b"
+        },
+        {
+          "input": "c",
+          "output": "c"
+        },
+        {
+          "input": "d",
+          "output": "d"
+        },
+        {
+          "input": "e",
+          "output": "e"
+        },
+        {
+          "input": "f",
+          "output": "f"
+        },
+        {
+          "input": "g",
+          "output": "g"
+        },
+        {
+          "input": "h",
+          "output": "h"
+        },
+        {
+          "input": "i",
+          "output": "i"
+        },
+        {
+          "input": "j",
+          "output": "j"
+        },
+        {
+          "input": "k",
+          "output": "k"
+        },
+        {
+          "input": "l",
+          "output": "l"
+        },
+        {
+          "input": "m",
+          "output": "m"
+        },
+        {
+          "input": "n",
+          "output": "n"
+        },
+        {
+          "input": "o",
+          "output": "o"
+        },
+        {
+          "input": "p",
+          "output": "p"
+        },
+        {
+          "input": "q",
+          "output": "q"
+        },
+        {
+          "input": "r",
+          "output": "r"
+        },
+        {
+          "input": "s",
+          "output": "s"
+        },
+        {
+          "input": "t",
+          "output": "t"
+        },
+        {
+          "input": "u",
+          "output": "u"
+        },
+        {
+          "input": "v",
+          "output": "v"
+        },
+        {
+          "input": "w",
+          "output": "w"
+        },
+        {
+          "input": "x",
+          "output": "x"
+        },
+        {
+          "input": "y",
+          "output": "z"
+        },
+        {
+          "input": "z",
+          "output": "y"
+        },
+        {
+          "input": "{",
+          "output": "Ü"
+        },
+        {
+          "input": "|",
+          "output": "'"
+        },
+        {
+          "input": "}",
+          "output": "*"
+        },
+        {
+          "input": "~",
+          "output": "°"
+        }
+      ],
+      "supportsCaps": true,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "Plaz",
+      "lcid": 1031
+    },
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "sghl nkdh"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "sghl nkdh/"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "sghlmnkdh"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "sghl$nkdh"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "اثممخ صذق"
+        },
+        {
+          "input": "Hello World",
+          "output": "Hello Zorld"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "Hello سلام"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "SGHl NKDH"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "Test !@#/ 23"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "qQ bB cC"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "x=@$ y?#"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "q*b/c<d"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "QBCDEFGHIJKL:NOPARSTUVZXYW"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "qbcdefghijkl,noparstuvzxyw"
+        },
+        {
+          "input": "0123456789",
+          "output": ")!@#$%^&*("
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "/234~67890_+-=)])}*$².\"m>/?.<%"
+        },
+        {
+          "input": "یکپگ",
+          "output": "یکپگ"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "sghl\r\nnkdh"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "/"
+        },
+        {
+          "input": "\"",
+          "output": "\""
+        },
+        {
+          "input": "#",
+          "output": "3"
+        },
+        {
+          "input": "$",
+          "output": "4"
+        },
+        {
+          "input": "%",
+          "output": "~"
+        },
+        {
+          "input": "&",
+          "output": "7"
+        },
+        {
+          "input": "'",
+          "output": "²"
+        },
+        {
+          "input": "(",
+          "output": "9"
+        },
+        {
+          "input": ")",
+          "output": "0"
+        },
+        {
+          "input": "*",
+          "output": "8"
+        },
+        {
+          "input": "+",
+          "output": "+"
+        },
+        {
+          "input": ",",
+          "output": "m"
+        },
+        {
+          "input": "-",
+          "output": "-"
+        },
+        {
+          "input": ".",
+          "output": ">"
+        },
+        {
+          "input": "/",
+          "output": "/"
+        },
+        {
+          "input": "0",
+          "output": ")"
+        },
+        {
+          "input": "1",
+          "output": "!"
+        },
+        {
+          "input": "2",
+          "output": "@"
+        },
+        {
+          "input": "3",
+          "output": "#"
+        },
+        {
+          "input": "4",
+          "output": "$"
+        },
+        {
+          "input": "5",
+          "output": "%"
+        },
+        {
+          "input": "6",
+          "output": "^"
+        },
+        {
+          "input": "7",
+          "output": "&"
+        },
+        {
+          "input": "8",
+          "output": "*"
+        },
+        {
+          "input": "9",
+          "output": "("
+        },
+        {
+          "input": ":",
+          "output": "."
+        },
+        {
+          "input": ";",
+          "output": "$"
+        },
+        {
+          "input": "<",
+          "output": "?"
+        },
+        {
+          "input": "=",
+          "output": "="
+        },
+        {
+          "input": ">",
+          "output": "."
+        },
+        {
+          "input": "?",
+          "output": "<"
+        },
+        {
+          "input": "@",
+          "output": "2"
+        },
+        {
+          "input": "A",
+          "output": "Q"
+        },
+        {
+          "input": "B",
+          "output": "B"
+        },
+        {
+          "input": "C",
+          "output": "C"
+        },
+        {
+          "input": "D",
+          "output": "D"
+        },
+        {
+          "input": "E",
+          "output": "E"
+        },
+        {
+          "input": "F",
+          "output": "F"
+        },
+        {
+          "input": "G",
+          "output": "G"
+        },
+        {
+          "input": "H",
+          "output": "H"
+        },
+        {
+          "input": "I",
+          "output": "I"
+        },
+        {
+          "input": "J",
+          "output": "J"
+        },
+        {
+          "input": "K",
+          "output": "K"
+        },
+        {
+          "input": "L",
+          "output": "L"
+        },
+        {
+          "input": "M",
+          "output": ":"
+        },
+        {
+          "input": "N",
+          "output": "N"
+        },
+        {
+          "input": "O",
+          "output": "O"
+        },
+        {
+          "input": "P",
+          "output": "P"
+        },
+        {
+          "input": "Q",
+          "output": "A"
+        },
+        {
+          "input": "R",
+          "output": "R"
+        },
+        {
+          "input": "S",
+          "output": "S"
+        },
+        {
+          "input": "T",
+          "output": "T"
+        },
+        {
+          "input": "U",
+          "output": "U"
+        },
+        {
+          "input": "V",
+          "output": "V"
+        },
+        {
+          "input": "W",
+          "output": "Z"
+        },
+        {
+          "input": "X",
+          "output": "X"
+        },
+        {
+          "input": "Y",
+          "output": "Y"
+        },
+        {
+          "input": "Z",
+          "output": "W"
+        },
+        {
+          "input": "[",
+          "output": ")"
+        },
+        {
+          "input": "\\",
+          "output": "*"
+        },
+        {
+          "input": "]",
+          "output": "]"
+        },
+        {
+          "input": "^",
+          "output": "6"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "ù"
+        },
+        {
+          "input": "a",
+          "output": "q"
+        },
+        {
+          "input": "b",
+          "output": "b"
+        },
+        {
+          "input": "c",
+          "output": "c"
+        },
+        {
+          "input": "d",
+          "output": "d"
+        },
+        {
+          "input": "e",
+          "output": "e"
+        },
+        {
+          "input": "f",
+          "output": "f"
+        },
+        {
+          "input": "g",
+          "output": "g"
+        },
+        {
+          "input": "h",
+          "output": "h"
+        },
+        {
+          "input": "i",
+          "output": "i"
+        },
+        {
+          "input": "j",
+          "output": "j"
+        },
+        {
+          "input": "k",
+          "output": "k"
+        },
+        {
+          "input": "l",
+          "output": "l"
+        },
+        {
+          "input": "m",
+          "output": ","
+        },
+        {
+          "input": "n",
+          "output": "n"
+        },
+        {
+          "input": "o",
+          "output": "o"
+        },
+        {
+          "input": "p",
+          "output": "p"
+        },
+        {
+          "input": "q",
+          "output": "a"
+        },
+        {
+          "input": "r",
+          "output": "r"
+        },
+        {
+          "input": "s",
+          "output": "s"
+        },
+        {
+          "input": "t",
+          "output": "t"
+        },
+        {
+          "input": "u",
+          "output": "u"
+        },
+        {
+          "input": "v",
+          "output": "v"
+        },
+        {
+          "input": "w",
+          "output": "z"
+        },
+        {
+          "input": "x",
+          "output": "x"
+        },
+        {
+          "input": "y",
+          "output": "y"
+        },
+        {
+          "input": "z",
+          "output": "w"
+        },
+        {
+          "input": "{",
+          "output": ")"
+        },
+        {
+          "input": "|",
+          "output": "*"
+        },
+        {
+          "input": "}",
+          "output": "}"
+        },
+        {
+          "input": "~",
+          "output": "%"
+        }
+      ],
+      "supportsCaps": true,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "Salut",
+      "lcid": 1036
+    },
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "sghl nkdh"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "sghl nkdh!"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "sghl,nkdh"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "sghl;nkdh"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "اثممخ صذق"
+        },
+        {
+          "input": "Hello World",
+          "output": "Hello World"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "Hello سلام"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "SGHl NKDH"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "Test 123! @#"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "aA bB cC"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "x=2; y<3"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "a\\b/c?d"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "abcdefghijklmnopqrstuvwxyz"
+        },
+        {
+          "input": "0123456789",
+          "output": "0123456789"
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "!@#$%^&*()_+-=[]{}|;':\",./<>?~"
+        },
+        {
+          "input": "یکپگ",
+          "output": "یکپگ"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "sghl\r\nnkdh"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "!"
+        },
+        {
+          "input": "\"",
+          "output": "\""
+        },
+        {
+          "input": "#",
+          "output": "#"
+        },
+        {
+          "input": "$",
+          "output": "$"
+        },
+        {
+          "input": "%",
+          "output": "%"
+        },
+        {
+          "input": "&",
+          "output": "&"
+        },
+        {
+          "input": "'",
+          "output": "'"
+        },
+        {
+          "input": "(",
+          "output": "("
+        },
+        {
+          "input": ")",
+          "output": ")"
+        },
+        {
+          "input": "*",
+          "output": "*"
+        },
+        {
+          "input": "+",
+          "output": "+"
+        },
+        {
+          "input": ",",
+          "output": ","
+        },
+        {
+          "input": "-",
+          "output": "-"
+        },
+        {
+          "input": ".",
+          "output": "."
+        },
+        {
+          "input": "/",
+          "output": "/"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "input": "4",
+          "output": "4"
+        },
+        {
+          "input": "5",
+          "output": "5"
+        },
+        {
+          "input": "6",
+          "output": "6"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "input": "8",
+          "output": "8"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        },
+        {
+          "input": ":",
+          "output": ":"
+        },
+        {
+          "input": ";",
+          "output": ";"
+        },
+        {
+          "input": "<",
+          "output": "<"
+        },
+        {
+          "input": "=",
+          "output": "="
+        },
+        {
+          "input": ">",
+          "output": ">"
+        },
+        {
+          "input": "?",
+          "output": "?"
+        },
+        {
+          "input": "@",
+          "output": "@"
+        },
+        {
+          "input": "A",
+          "output": "A"
+        },
+        {
+          "input": "B",
+          "output": "B"
+        },
+        {
+          "input": "C",
+          "output": "C"
+        },
+        {
+          "input": "D",
+          "output": "D"
+        },
+        {
+          "input": "E",
+          "output": "E"
+        },
+        {
+          "input": "F",
+          "output": "F"
+        },
+        {
+          "input": "G",
+          "output": "G"
+        },
+        {
+          "input": "H",
+          "output": "H"
+        },
+        {
+          "input": "I",
+          "output": "I"
+        },
+        {
+          "input": "J",
+          "output": "J"
+        },
+        {
+          "input": "K",
+          "output": "K"
+        },
+        {
+          "input": "L",
+          "output": "L"
+        },
+        {
+          "input": "M",
+          "output": "M"
+        },
+        {
+          "input": "N",
+          "output": "N"
+        },
+        {
+          "input": "O",
+          "output": "O"
+        },
+        {
+          "input": "P",
+          "output": "P"
+        },
+        {
+          "input": "Q",
+          "output": "Q"
+        },
+        {
+          "input": "R",
+          "output": "R"
+        },
+        {
+          "input": "S",
+          "output": "S"
+        },
+        {
+          "input": "T",
+          "output": "T"
+        },
+        {
+          "input": "U",
+          "output": "U"
+        },
+        {
+          "input": "V",
+          "output": "V"
+        },
+        {
+          "input": "W",
+          "output": "W"
+        },
+        {
+          "input": "X",
+          "output": "X"
+        },
+        {
+          "input": "Y",
+          "output": "Y"
+        },
+        {
+          "input": "Z",
+          "output": "Z"
+        },
+        {
+          "input": "[",
+          "output": "["
+        },
+        {
+          "input": "\\",
+          "output": "\\"
+        },
+        {
+          "input": "]",
+          "output": "]"
+        },
+        {
+          "input": "^",
+          "output": "^"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "`"
+        },
+        {
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "input": "b",
+          "output": "b"
+        },
+        {
+          "input": "c",
+          "output": "c"
+        },
+        {
+          "input": "d",
+          "output": "d"
+        },
+        {
+          "input": "e",
+          "output": "e"
+        },
+        {
+          "input": "f",
+          "output": "f"
+        },
+        {
+          "input": "g",
+          "output": "g"
+        },
+        {
+          "input": "h",
+          "output": "h"
+        },
+        {
+          "input": "i",
+          "output": "i"
+        },
+        {
+          "input": "j",
+          "output": "j"
+        },
+        {
+          "input": "k",
+          "output": "k"
+        },
+        {
+          "input": "l",
+          "output": "l"
+        },
+        {
+          "input": "m",
+          "output": "m"
+        },
+        {
+          "input": "n",
+          "output": "n"
+        },
+        {
+          "input": "o",
+          "output": "o"
+        },
+        {
+          "input": "p",
+          "output": "p"
+        },
+        {
+          "input": "q",
+          "output": "q"
+        },
+        {
+          "input": "r",
+          "output": "r"
+        },
+        {
+          "input": "s",
+          "output": "s"
+        },
+        {
+          "input": "t",
+          "output": "t"
+        },
+        {
+          "input": "u",
+          "output": "u"
+        },
+        {
+          "input": "v",
+          "output": "v"
+        },
+        {
+          "input": "w",
+          "output": "w"
+        },
+        {
+          "input": "x",
+          "output": "x"
+        },
+        {
+          "input": "y",
+          "output": "y"
+        },
+        {
+          "input": "z",
+          "output": "z"
+        },
+        {
+          "input": "{",
+          "output": "{"
+        },
+        {
+          "input": "|",
+          "output": "|"
+        },
+        {
+          "input": "}",
+          "output": "}"
+        },
+        {
+          "input": "~",
+          "output": "~"
+        }
+      ],
+      "supportsCaps": true,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "abc",
+      "lcid": 1033
+    },
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "sghl nkdh"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "sghl nkdh!"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "sghl,nkdh"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "sghl<nkdh"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "اثممخ صذق"
+        },
+        {
+          "input": "Hello World",
+          "output": "Hello World"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "Hello سلام"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "SGHl NKDH"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "Test 123! \"#"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "aA bB cC"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "x)2< y;3"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "a|b&c}d"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "abcdefghijklmnopqrstuvwxyz"
+        },
+        {
+          "input": "0123456789",
+          "output": "0123456789"
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "!\"#$%&^+*(_]/)\"+'¿|<{:@,.&;:}Ñ"
+        },
+        {
+          "input": "یکپگ",
+          "output": "یکپگ"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "sghl\r\nnkdh"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "!"
+        },
+        {
+          "input": "\"",
+          "output": "@"
+        },
+        {
+          "input": "#",
+          "output": "#"
+        },
+        {
+          "input": "$",
+          "output": "$"
+        },
+        {
+          "input": "%",
+          "output": "%"
+        },
+        {
+          "input": "&",
+          "output": "^"
+        },
+        {
+          "input": "'",
+          "output": "{"
+        },
+        {
+          "input": "(",
+          "output": "*"
+        },
+        {
+          "input": ")",
+          "output": "("
+        },
+        {
+          "input": "*",
+          "output": "+"
+        },
+        {
+          "input": "+",
+          "output": "]"
+        },
+        {
+          "input": ",",
+          "output": ","
+        },
+        {
+          "input": "-",
+          "output": "/"
+        },
+        {
+          "input": ".",
+          "output": "."
+        },
+        {
+          "input": "/",
+          "output": "&"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "input": "4",
+          "output": "4"
+        },
+        {
+          "input": "5",
+          "output": "5"
+        },
+        {
+          "input": "6",
+          "output": "6"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "input": "8",
+          "output": "8"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        },
+        {
+          "input": ":",
+          "output": ":"
+        },
+        {
+          "input": ";",
+          "output": "<"
+        },
+        {
+          "input": "<",
+          "output": ";"
+        },
+        {
+          "input": "=",
+          "output": ")"
+        },
+        {
+          "input": ">",
+          "output": ":"
+        },
+        {
+          "input": "?",
+          "output": "}"
+        },
+        {
+          "input": "@",
+          "output": "\""
+        },
+        {
+          "input": "A",
+          "output": "A"
+        },
+        {
+          "input": "B",
+          "output": "B"
+        },
+        {
+          "input": "C",
+          "output": "C"
+        },
+        {
+          "input": "D",
+          "output": "D"
+        },
+        {
+          "input": "E",
+          "output": "E"
+        },
+        {
+          "input": "F",
+          "output": "F"
+        },
+        {
+          "input": "G",
+          "output": "G"
+        },
+        {
+          "input": "H",
+          "output": "H"
+        },
+        {
+          "input": "I",
+          "output": "I"
+        },
+        {
+          "input": "J",
+          "output": "J"
+        },
+        {
+          "input": "K",
+          "output": "K"
+        },
+        {
+          "input": "L",
+          "output": "L"
+        },
+        {
+          "input": "M",
+          "output": "M"
+        },
+        {
+          "input": "N",
+          "output": "N"
+        },
+        {
+          "input": "O",
+          "output": "O"
+        },
+        {
+          "input": "P",
+          "output": "P"
+        },
+        {
+          "input": "Q",
+          "output": "Q"
+        },
+        {
+          "input": "R",
+          "output": "R"
+        },
+        {
+          "input": "S",
+          "output": "S"
+        },
+        {
+          "input": "T",
+          "output": "T"
+        },
+        {
+          "input": "U",
+          "output": "U"
+        },
+        {
+          "input": "V",
+          "output": "V"
+        },
+        {
+          "input": "W",
+          "output": "W"
+        },
+        {
+          "input": "X",
+          "output": "X"
+        },
+        {
+          "input": "Y",
+          "output": "Y"
+        },
+        {
+          "input": "Z",
+          "output": "Z"
+        },
+        {
+          "input": "[",
+          "output": "\""
+        },
+        {
+          "input": "\\",
+          "output": "|"
+        },
+        {
+          "input": "]",
+          "output": "+"
+        },
+        {
+          "input": "^",
+          "output": "&"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "ñ"
+        },
+        {
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "input": "b",
+          "output": "b"
+        },
+        {
+          "input": "c",
+          "output": "c"
+        },
+        {
+          "input": "d",
+          "output": "d"
+        },
+        {
+          "input": "e",
+          "output": "e"
+        },
+        {
+          "input": "f",
+          "output": "f"
+        },
+        {
+          "input": "g",
+          "output": "g"
+        },
+        {
+          "input": "h",
+          "output": "h"
+        },
+        {
+          "input": "i",
+          "output": "i"
+        },
+        {
+          "input": "j",
+          "output": "j"
+        },
+        {
+          "input": "k",
+          "output": "k"
+        },
+        {
+          "input": "l",
+          "output": "l"
+        },
+        {
+          "input": "m",
+          "output": "m"
+        },
+        {
+          "input": "n",
+          "output": "n"
+        },
+        {
+          "input": "o",
+          "output": "o"
+        },
+        {
+          "input": "p",
+          "output": "p"
+        },
+        {
+          "input": "q",
+          "output": "q"
+        },
+        {
+          "input": "r",
+          "output": "r"
+        },
+        {
+          "input": "s",
+          "output": "s"
+        },
+        {
+          "input": "t",
+          "output": "t"
+        },
+        {
+          "input": "u",
+          "output": "u"
+        },
+        {
+          "input": "v",
+          "output": "v"
+        },
+        {
+          "input": "w",
+          "output": "w"
+        },
+        {
+          "input": "x",
+          "output": "x"
+        },
+        {
+          "input": "y",
+          "output": "y"
+        },
+        {
+          "input": "z",
+          "output": "z"
+        },
+        {
+          "input": "{",
+          "output": "'"
+        },
+        {
+          "input": "|",
+          "output": "|"
+        },
+        {
+          "input": "}",
+          "output": "¿"
+        },
+        {
+          "input": "~",
+          "output": "Ñ"
+        }
+      ],
+      "supportsCaps": true,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "¡Hola!",
+      "lcid": 2058
+    },
+    {
+      "upperLower": [
+        {
+          "input": "Hello",
+          "output": "hello"
+        },
+        {
+          "input": "hello",
+          "output": "HELLO"
+        },
+        {
+          "input": "HELLO",
+          "output": "hello"
+        },
+        {
+          "input": "123",
+          "output": ""
+        },
+        {
+          "input": "Test Case",
+          "output": "test case"
+        },
+        {
+          "input": "سلام",
+          "output": ""
+        },
+        {
+          "input": "",
+          "output": ""
+        }
+      ],
+      "virtual": [
+        {
+          "input": "sghl nkdh",
+          "output": "sghl nkdh"
+        },
+        {
+          "input": "sghl nkdh!",
+          "output": "sghl nkdh!"
+        },
+        {
+          "input": "sghl,nkdh",
+          "output": "sghl,nkdh"
+        },
+        {
+          "input": "sghl;nkdh",
+          "output": "sghl<nkdh"
+        },
+        {
+          "input": "اثممخ صذق",
+          "output": "اثممخ صذق"
+        },
+        {
+          "input": "Hello World",
+          "output": "Hello World"
+        },
+        {
+          "input": "Hello سلام",
+          "output": "Hello سلام"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "سلام دنیا"
+        },
+        {
+          "input": "SGHl NKDH",
+          "output": "SGHl NKDH"
+        },
+        {
+          "input": "Test 123! @#",
+          "output": "Test 123! \"#"
+        },
+        {
+          "input": "aA bB cC",
+          "output": "aA bB cC"
+        },
+        {
+          "input": "x=2; y<3",
+          "output": "x)2< y;3"
+        },
+        {
+          "input": "a\\b/c?d",
+          "output": "aöbÇc+d"
+        },
+        {
+          "input": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "output": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": "abcdefghıjklmnopqrstuvwxyz"
+        },
+        {
+          "input": "0123456789",
+          "output": "0123456789"
+        },
+        {
+          "input": "!@#$%^&*()_+-=[]{}|;':\",./<>?~",
+          "output": "!\"#$%&^~*(_?-)iüiüö<&>@,.Ç;:+*"
+        },
+        {
+          "input": "یکپگ",
+          "output": "یکپگ"
+        },
+        {
+          "input": "sghl\r\nnkdh",
+          "output": "sghl\r\nnkdh"
+        }
+      ],
+      "singleAscii": [
+        {
+          "input": " ",
+          "output": " "
+        },
+        {
+          "input": "!",
+          "output": "!"
+        },
+        {
+          "input": "\"",
+          "output": "@"
+        },
+        {
+          "input": "#",
+          "output": "#"
+        },
+        {
+          "input": "$",
+          "output": "$"
+        },
+        {
+          "input": "%",
+          "output": "%"
+        },
+        {
+          "input": "&",
+          "output": "^"
+        },
+        {
+          "input": "'",
+          "output": "&"
+        },
+        {
+          "input": "(",
+          "output": "*"
+        },
+        {
+          "input": ")",
+          "output": "("
+        },
+        {
+          "input": "*",
+          "output": "~"
+        },
+        {
+          "input": "+",
+          "output": "?"
+        },
+        {
+          "input": ",",
+          "output": ","
+        },
+        {
+          "input": "-",
+          "output": "-"
+        },
+        {
+          "input": ".",
+          "output": "."
+        },
+        {
+          "input": "/",
+          "output": "Ç"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "input": "4",
+          "output": "4"
+        },
+        {
+          "input": "5",
+          "output": "5"
+        },
+        {
+          "input": "6",
+          "output": "6"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "input": "8",
+          "output": "8"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        },
+        {
+          "input": ":",
+          "output": ">"
+        },
+        {
+          "input": ";",
+          "output": "<"
+        },
+        {
+          "input": "<",
+          "output": ";"
+        },
+        {
+          "input": "=",
+          "output": ")"
+        },
+        {
+          "input": ">",
+          "output": ":"
+        },
+        {
+          "input": "?",
+          "output": "+"
+        },
+        {
+          "input": "@",
+          "output": "\""
+        },
+        {
+          "input": "A",
+          "output": "A"
+        },
+        {
+          "input": "B",
+          "output": "B"
+        },
+        {
+          "input": "C",
+          "output": "C"
+        },
+        {
+          "input": "D",
+          "output": "D"
+        },
+        {
+          "input": "E",
+          "output": "E"
+        },
+        {
+          "input": "F",
+          "output": "F"
+        },
+        {
+          "input": "G",
+          "output": "G"
+        },
+        {
+          "input": "H",
+          "output": "H"
+        },
+        {
+          "input": "I",
+          "output": "I"
+        },
+        {
+          "input": "J",
+          "output": "J"
+        },
+        {
+          "input": "K",
+          "output": "K"
+        },
+        {
+          "input": "L",
+          "output": "L"
+        },
+        {
+          "input": "M",
+          "output": "M"
+        },
+        {
+          "input": "N",
+          "output": "N"
+        },
+        {
+          "input": "O",
+          "output": "O"
+        },
+        {
+          "input": "P",
+          "output": "P"
+        },
+        {
+          "input": "Q",
+          "output": "Q"
+        },
+        {
+          "input": "R",
+          "output": "R"
+        },
+        {
+          "input": "S",
+          "output": "S"
+        },
+        {
+          "input": "T",
+          "output": "T"
+        },
+        {
+          "input": "U",
+          "output": "U"
+        },
+        {
+          "input": "V",
+          "output": "V"
+        },
+        {
+          "input": "W",
+          "output": "W"
+        },
+        {
+          "input": "X",
+          "output": "X"
+        },
+        {
+          "input": "Y",
+          "output": "Y"
+        },
+        {
+          "input": "Z",
+          "output": "Z"
+        },
+        {
+          "input": "[",
+          "output": "i"
+        },
+        {
+          "input": "\\",
+          "output": "ö"
+        },
+        {
+          "input": "]",
+          "output": "ü"
+        },
+        {
+          "input": "^",
+          "output": "&"
+        },
+        {
+          "input": "_",
+          "output": "_"
+        },
+        {
+          "input": "`",
+          "output": "+"
+        },
+        {
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "input": "b",
+          "output": "b"
+        },
+        {
+          "input": "c",
+          "output": "c"
+        },
+        {
+          "input": "d",
+          "output": "d"
+        },
+        {
+          "input": "e",
+          "output": "e"
+        },
+        {
+          "input": "f",
+          "output": "f"
+        },
+        {
+          "input": "g",
+          "output": "g"
+        },
+        {
+          "input": "h",
+          "output": "h"
+        },
+        {
+          "input": "i",
+          "output": "ı"
+        },
+        {
+          "input": "j",
+          "output": "j"
+        },
+        {
+          "input": "k",
+          "output": "k"
+        },
+        {
+          "input": "l",
+          "output": "l"
+        },
+        {
+          "input": "m",
+          "output": "m"
+        },
+        {
+          "input": "n",
+          "output": "n"
+        },
+        {
+          "input": "o",
+          "output": "o"
+        },
+        {
+          "input": "p",
+          "output": "p"
+        },
+        {
+          "input": "q",
+          "output": "q"
+        },
+        {
+          "input": "r",
+          "output": "r"
+        },
+        {
+          "input": "s",
+          "output": "s"
+        },
+        {
+          "input": "t",
+          "output": "t"
+        },
+        {
+          "input": "u",
+          "output": "u"
+        },
+        {
+          "input": "v",
+          "output": "v"
+        },
+        {
+          "input": "w",
+          "output": "w"
+        },
+        {
+          "input": "x",
+          "output": "x"
+        },
+        {
+          "input": "y",
+          "output": "y"
+        },
+        {
+          "input": "z",
+          "output": "z"
+        },
+        {
+          "input": "{",
+          "output": "i"
+        },
+        {
+          "input": "|",
+          "output": "ö"
+        },
+        {
+          "input": "}",
+          "output": "ü"
+        },
+        {
+          "input": "~",
+          "output": "*"
+        }
+      ],
+      "supportsCaps": true,
+      "reverse": [
+        {
+          "input": "Hello World",
+          "output": "World Hello"
+        },
+        {
+          "input": "سلام دنیا",
+          "output": "ایند مالس"
+        },
+        {
+          "input": "sghl nkdh",
+          "output": "nkdh sghl"
+        },
+        {
+          "input": "abc سلام def",
+          "output": "def مالس abc"
+        },
+        {
+          "input": "Hello, World!",
+          "output": "!World ,Hello"
+        },
+        {
+          "input": "مرحبا بالعالم",
+          "output": "ملاعلاب ابحرم"
+        },
+        {
+          "input": "test123 abc",
+          "output": "abc test123"
+        },
+        {
+          "input": "line1\r\nline2",
+          "output": "line1\r\nline2"
+        },
+        {
+          "input": "a(b)c",
+          "output": "c(b)a"
+        },
+        {
+          "input": "ABC DEF",
+          "output": "DEF ABC"
+        }
+      ],
+      "hello": "İyi günler",
+      "lcid": 1055
+    }
+  ]
+}

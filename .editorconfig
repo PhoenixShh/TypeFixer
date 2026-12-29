@@ -1,0 +1,6 @@
+root = true
+
+[*.cs]
+# Keep the P/Invoke hardening (System32-only DLL search paths) and unused-field detection from regressing.
+dotnet_diagnostic.CA5392.severity = warning
+dotnet_diagnostic.CA1823.severity = warning

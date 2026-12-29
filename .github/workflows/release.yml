@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || vars.RELEASE_AUTOMATION_ENABLED == 'true'
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build, optionally Authenticode-sign, sign update manifest
+        shell: pwsh
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          SIGN_PFX_BASE64: ${{ secrets.SIGN_PFX_BASE64 }}
+          SIGN_PFX_PASSWORD: ${{ secrets.SIGN_PFX_PASSWORD }}
+          TYPEFIXER_SIGN_TIMESTAMP_URL: ${{ vars.TYPEFIXER_SIGN_TIMESTAMP_URL || vars.TYPEFIXER_SIGN_TIMESTAMP_URL || vars.TYPEFIXER_SIGN_TIMESTAMP_URL || 'http://timestamp.digicert.com' }}
+          TYPEFIXER_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          TYPEFIXER_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          TYPEFIXER_FIREBASE_GOOGLE_CLIENT_ID: ${{ vars.FIREBASE_GOOGLE_CLIENT_ID }}
+          TYPEFIXER_FIREBASE_GOOGLE_CLIENT_SECRET: ${{ secrets.FIREBASE_GOOGLE_CLIENT_SECRET }}
+          TYPEFIXER_FIREBASE_FUNCTIONS_REGION: ${{ vars.FIREBASE_FUNCTIONS_REGION }}
+          TYPEFIXER_FIREBASE_FUNCTIONS_URL: ${{ vars.FIREBASE_FUNCTIONS_URL }}
+          TYPEFIXER_FIREBASE_FUNCTIONS_DEPLOYED: ${{ vars.FIREBASE_FUNCTIONS_DEPLOYED }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:UPDATE_SIGNING_KEY)) {
+            throw "Missing repository secret UPDATE_SIGNING_KEY (base64 PKCS#8 RSA private key). Run packaging/update-keygen.ps1 locally and add the private key file contents as this secret. See docs/updates.md."
+          }
+          # Keep the key only in this step's process environment (not in GITHUB_ENV for later steps).
+          $env:TYPEFIXER_UPDATE_SIGN_KEY = $env:UPDATE_SIGNING_KEY.Trim()
+          $hasPfx = -not [string]::IsNullOrWhiteSpace($env:SIGN_PFX_BASE64) -and -not [string]::IsNullOrWhiteSpace($env:SIGN_PFX_PASSWORD)
+          if ($hasPfx) {
+            $pfx = Join-Path $env:RUNNER_TEMP 'typefixer-signing.pfx'
+            [System.IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGN_PFX_BASE64))
+            $env:TYPEFIXER_SIGN_PFX = $pfx
+            $env:TYPEFIXER_SIGN_PFX_PASSWORD = $env:SIGN_PFX_PASSWORD
+            powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode pfx -RequireSignature -RequireUpdateSignature
+          } else {
+            Write-Warning "SIGN_PFX secrets are not configured: building UNSIGNED Authenticode packages; the update manifest is still signed."
+            powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode none -RequireUpdateSignature
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Build pipeline failed." }
+
+      - name: Remove certificate from runner
+        if: always()
+        shell: pwsh
+        run: Remove-Item (Join-Path $env:RUNNER_TEMP 'typefixer-signing.pfx') -Force -ErrorAction SilentlyContinue
+
+      - name: Verify update manifest and signatures
+        shell: pwsh
+        run: |
+          Get-Content dist/SHA256SUMS.txt
+          Get-Content dist/SIGNING.txt
+          powershell -NoProfile -ExecutionPolicy Bypass -File packaging/sign-update.ps1 -Action verify -Manifest dist/update.json -Signature dist/update.json.sig
+          if ($LASTEXITCODE -ne 0) { throw "Update manifest signature verification failed." }
+          $signing = Get-Content dist/SIGNING.txt -Raw
+          if ($signing -match 'SIGNING_MODE=pfx') {
+            $setup = Get-ChildItem dist/installer/*.exe | Select-Object -First 1
+            $sig = Get-AuthenticodeSignature -FilePath $setup.FullName
+            if ($sig.Status -ne 'Valid') { throw "Setup.exe signature is not valid: $($sig.Status)" }
+            if ($null -eq $sig.TimeStamperCertificate) { throw "Setup.exe signature has no timestamp." }
+          }
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $manifest = Get-Content dist/update.json -Raw | ConvertFrom-Json
+          $tag = "v$($manifest.version)"
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -and $env:GITHUB_REF_NAME -ne $tag) {
+            throw "Tag $env:GITHUB_REF_NAME does not match manifest version $($manifest.version)."
+          }
+          $assets = @(Get-ChildItem dist/portable/*.zip, dist/installer/*.exe, dist/update.json, dist/update.json.sig, dist/SHA256SUMS.txt, dist/SIGNING.txt | ForEach-Object { $_.FullName })
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag @assets --title "TypeFixer $tag" --generate-notes
+          } else {
+            gh release upload $tag @assets --clobber
+          }
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release upload failed." }

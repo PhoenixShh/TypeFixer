@@ -1,0 +1,42 @@
+# Build outputs
+bin/
+obj/
+**/bin/
+**/obj/
+dist/
+work/
+*.log
+
+# Local agent / tooling state
+.mimosa/
+.zcode/
+
+# Local Firebase client configuration (public identifiers; keep out of source control anyway)
+packaging/firebase.local.json
+firebase/.firebaserc
+firebase/.firebase/
+firebase/functions/node_modules/
+firebase/functions/.env
+
+# Signing secrets and certificates - NEVER commit these
+*.pfx
+*.p12
+*.cer
+*.crt
+*.pem
+*.der
+*.key
+*.snk
+*.tfbak
+packaging/signing.local.*
+signing-test.pfx
+
+# Local IDE / user files
+.vs/
+*.user
+*.suo
+
+
+# Temporary files
+*.tmp
+*~

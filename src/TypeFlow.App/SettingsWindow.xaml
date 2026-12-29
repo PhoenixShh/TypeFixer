@@ -1,0 +1,179 @@
+<controls:ChromeWindow x:Class="TypeFlow.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:TypeFlow.App.Controls"
+        Title="{DynamicResource SettingsTitle}" Width="900" Height="800" MinWidth="780" MinHeight="620"
+        Background="{DynamicResource BgBrush}" FontFamily="{StaticResource BodyFont}"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <controls:TitleBar Grid.Row="0" Title="{DynamicResource SettingsTitle}" ShowMaximize="True"/>
+        <Grid Grid.Row="1" Margin="22,12,22,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="{DynamicResource SettingsSubheading}" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+            <TabControl x:Name="Tabs" Grid.Row="1" Style="{StaticResource SegmentTabs}" SelectionChanged="Tabs_SelectionChanged">
+                <TabItem Header="{DynamicResource SettingsHotkeysSection}" Style="{StaticResource SegmentTabItem}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource SettingsHotkeysHint}"
+                                           Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" Margin="0,-2,0,10" TextWrapping="Wrap"/>
+                                <StackPanel x:Name="HotkeyPanel"/>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource SettingsLanguageSection}" Style="{StaticResource SegmentTabItem}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource SettingsSecondaryLang}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="LangCombo" AutomationProperties.Name="{DynamicResource SettingsSecondaryLang}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32" SelectionChanged="LangCombo_SelectionChanged"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkIgnoreUpper" Style="{StaticResource DarkCheck}" Margin="0,6,0,0"
+                                          Content="{DynamicResource SettingsIgnoreUpper}"/>
+                                <CheckBox x:Name="ChkIgnoreEngReverse" Style="{StaticResource DarkCheck}" Margin="0,6,0,0"
+                                          Content="{DynamicResource SettingsIgnoreEngReverse}"/>
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource SettingsTranslateTarget}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="TranslateLangCombo" AutomationProperties.Name="{DynamicResource SettingsTranslateTarget}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkBiDirectional" Style="{StaticResource DarkCheck}" Margin="0,8,0,0"
+                                          Content="{DynamicResource SettingsBiDirectional}"/>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource SettingsUiSection}" Style="{StaticResource SegmentTabItem}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource SettingsUiLanguage}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="UiLangCombo" AutomationProperties.Name="{DynamicResource SettingsUiLanguage}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32"/>
+                                </Grid>
+                                <Grid Margin="0,4,0,2">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="60"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource SettingsFontSize}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <Slider x:Name="FontScaleSlider" AutomationProperties.Name="{DynamicResource SettingsFontSize}" Grid.Column="1" Minimum="85" Maximum="130" TickFrequency="5" IsSnapToTickEnabled="True"
+                                            Style="{StaticResource DarkSlider}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="FontScaleValue" Grid.Column="2" Style="{StaticResource MutedText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                                <TextBlock Text="{DynamicResource SettingsFontSizeHint}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" TextWrapping="Wrap"/>
+                                <Grid Margin="0,10,0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource SettingsTheme}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="ThemeCombo" AutomationProperties.Name="{DynamicResource SettingsTheme}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32"/>
+                                </Grid>
+                                <TextBlock Text="{DynamicResource SettingsThemeHint}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource SettingsDataSection}" Style="{StaticResource SegmentTabItem}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <CheckBox x:Name="ChkAutoUpdate" Style="{StaticResource DarkCheck}" Content="{DynamicResource SettingsAutoCheckUpdates}"/>
+                                <TextBlock Text="{DynamicResource SettingsAutoCheckHint}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource SettingsOcrLanguage}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="OcrLangCombo" AutomationProperties.Name="{DynamicResource SettingsOcrLanguage}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkWindowsOcr" Style="{StaticResource DarkCheck}" Content="{DynamicResource SettingsWindowsOcr}"/>
+                                <TextBlock Text="{DynamicResource SettingsWindowsOcrHint}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <TextBlock Text="{DynamicResource SettingsToolsHint}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource SettingsTriggersSection}" Style="{StaticResource SegmentTabItem}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <CheckBox x:Name="ChkMouse" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkMouse}"/>
+                                <Grid Margin="0,8,0,10">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource MouseOpLabel}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="MouseOpCombo" AutomationProperties.Name="{DynamicResource MouseOpLabel}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkClap" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkClap}"/>
+                                <Grid Margin="0,8,0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource ClapOpLabel}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <ComboBox x:Name="ClapOpCombo" AutomationProperties.Name="{DynamicResource ClapOpLabel}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="32"/>
+                                </Grid>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="50"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource ClapSensLabel}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <Slider x:Name="ClapSensSlider" AutomationProperties.Name="{DynamicResource ClapSensLabel}" Grid.Column="1" Minimum="0" Maximum="100" Style="{StaticResource DarkSlider}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="SensValue" Grid.Column="2" Style="{StaticResource MutedText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="50"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource ClapGapLabel}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0" TextWrapping="Wrap"/>
+                                    <Slider x:Name="ClapGapSlider" AutomationProperties.Name="{DynamicResource ClapGapLabel}" Grid.Column="1" Minimum="200" Maximum="1500" TickFrequency="50" Style="{StaticResource DarkSlider}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="GapValue" Grid.Column="2" Style="{StaticResource MutedText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource SettingsAdvancedSection}" Style="{StaticResource SegmentTabItem}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <CheckBox x:Name="ChkStartup" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkStartup}"/>
+                                <CheckBox x:Name="ChkSplash" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkSplash}" Margin="0,6,0,0"/>
+                                <CheckBox x:Name="ChkIndicators" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkIndicators}" Margin="0,6,0,0"/>
+                                <CheckBox x:Name="ChkMarker" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkMarker}" Margin="0,6,0,0"/>
+                                <CheckBox x:Name="ChkVirtualApi" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkVirtualApi}" Margin="0,6,0,0"/>
+                                <CheckBox x:Name="ChkReverseModB" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkReverseModB}" Margin="0,6,0,0"/>
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="ChkSound" Grid.Column="0" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkSound}" Margin="0,0,10,0"/>
+                                    <ComboBox x:Name="SoundCombo" AutomationProperties.Name="{DynamicResource ChkSound}" Grid.Column="1" Style="{StaticResource DarkCombo}" MinHeight="30"/>
+                                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnTestSound}" HorizontalAlignment="Left" Padding="12,5" Click="BtnTestSound_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+            <Grid Grid.Row="2" Margin="0,12,0,0">
+                <Button x:Name="BtnRestore" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnRestore}"
+                        HorizontalAlignment="{Binding FlowDirection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource FlowAlign}, ConverterParameter=Start}"
+                        Click="BtnRestore_Click"/>
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="{Binding FlowDirection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource FlowAlign}, ConverterParameter=End}">
+                    <Button x:Name="BtnSave" Style="{StaticResource PrimaryButton}" Content="{DynamicResource CommonSave}" MinWidth="110" Margin="0,0,8,0" IsDefault="True" Click="Save_Click"/>
+                    <Button x:Name="BtnCancel" Style="{StaticResource GhostButton}" Content="{DynamicResource CommonCancel}" IsCancel="True" Click="Cancel_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</controls:ChromeWindow>

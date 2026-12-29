@@ -1,0 +1,11 @@
+<Window x:Class="TypeFlow.App.LanguageMarkerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource MarkerTitle}" SizeToContent="WidthAndHeight" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False"
+        IsHitTestVisible="False" ResizeMode="NoResize" FontFamily="{StaticResource BodyFont}">
+    <Border CornerRadius="8" Background="{DynamicResource OverlayBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" Padding="9,3">
+        <TextBlock x:Name="CodeText" Text="FA" Foreground="{DynamicResource InkBrush}" FontFamily="{StaticResource MonoFont}"
+                   FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/>
+    </Border>
+</Window>

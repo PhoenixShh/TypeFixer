@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TypeFlow.Core</RootNamespace>
+    <AssemblyName>TypeFlow.Core</AssemblyName>
+    <Version>1.10.1</Version>
+    <UpdateRepository Condition="'$(UpdateRepository)' == ''">PhoenixDev/TypeFixer</UpdateRepository>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
+    <AssemblyMetadata Include="FirebaseProjectId" Value="$(FirebaseProjectId)" />
+    <AssemblyMetadata Include="FirebaseApiKey" Value="$(FirebaseApiKey)" />
+    <AssemblyMetadata Include="FirebaseGoogleClientId" Value="$(FirebaseGoogleClientId)" />
+    <AssemblyMetadata Include="FirebaseGoogleClientSecret" Value="$(FirebaseGoogleClientSecret)" />
+    <AssemblyMetadata Include="FirebaseFunctionsRegion" Value="$(FirebaseFunctionsRegion)" />
+    <AssemblyMetadata Include="FirebaseFunctionsUrl" Value="$(FirebaseFunctionsUrl)" />
+    <AssemblyMetadata Include="FirebaseFunctionsDeployed" Value="$(FirebaseFunctionsDeployed)" />
+    <AssemblyMetadata Include="FirebaseAppCheckAppId" Value="$(FirebaseAppCheckAppId)" />
+    <AssemblyMetadata Include="FirebaseAppCheckDebugToken" Value="$(FirebaseAppCheckDebugToken)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\keyboard-maps.json.gz" LogicalName="TypeFlow.Core.keyboard-maps.json.gz" />
+    <EmbeddedResource Include="..\..\assets\inverse-probes.json.gz" LogicalName="TypeFlow.Core.inverse-probes.json.gz" />
+  </ItemGroup>
+
+</Project>

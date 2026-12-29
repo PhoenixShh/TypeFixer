@@ -1,0 +1,14 @@
+TypeFixer 1.10.1 package verification
+
+UPDATE_MANIFEST_SIGNATURE=VALID (re-verified on the clean tree with:
+  powershell -NoProfile -ExecutionPolicy Bypass -File packaging/sign-update.ps1 -Action verify -Manifest dist/update.json -Signature dist/update.json.sig)
+
+SHA-256 of packaged files (dist/SHA256SUMS.txt):
+96fb19e04869fa93f556c95eecc66cea9313e4b18001a21994602ba3e12046c7  TypeFixer-1.10.1-win64-portable.zip
+964e410ef75e1598918a15763f913ed2374ced5c1f6a7fc1d23a8e2c97728960  TypeFixer-1.10.1-win64-setup.exe
+b545b5452da195263fec23bb672113ee75b36113d00bc99ebaf918d3cd6b5776  update.json
+4ea66bb9e55113d8cf68298aef474c5457946a1bb03f1af8786aa3ce7d3cb288  update.json.sig
+
+FileVersion=1.10.1.0, ProductVersion=1.10.1, ProductName=TypeFixer.
+Packages are Authenticode-unsigned; update.json is RSA-PSS signed (VALID).
+No secrets were embedded in the exe, setup, or portable ZIP.

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build (Release)
+        shell: pwsh
+        run: dotnet build TypeFlow.slnx -c Release --nologo
+
+      - name: Build UpdateSigner tool
+        shell: pwsh
+        run: dotnet build packaging/UpdateSigner/UpdateSigner.csproj -c Release --nologo
+
+      - name: Test
+        shell: pwsh
+        run: dotnet test tests/TypeFlow.Tests/TypeFlow.Tests.csproj -c Release --nologo

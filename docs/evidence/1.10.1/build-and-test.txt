@@ -1,0 +1,31 @@
+Final 1.10.1 package build log (verbatim tail, local user paths replaced with <repo>)
+
+Firebase project: typefixer-7fe554 (cloud AI function not deployed) (App Check debug token configured)
+WARNING: No signing configuration found: building UNSIGNED packages (not suitable for a trusted public release).
+[1/5] Running tests...
+  Determining projects to restore...
+  Restored <repo>\src\TypeFlow.Core\TypeFlow.Core.csproj (in 86 ms).
+  1 of 2 projects are up-to-date for restore.
+  TypeFlow.Core -> <repo>\src\TypeFlow.Core\bin\Release\net10.0\TypeFlow.Core.dll
+  TypeFlow.Tests -> <repo>\tests\TypeFlow.Tests\bin\Release\net10.0\TypeFlow.Tests.dll
+Test run for <repo>\tests\TypeFlow.Tests\bin\Release\net10.0\TypeFlow.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   157, Skipped:     0, Total:   157, Duration: 2 s - TypeFlow.Tests.dll (net10.0)
+[2/5] Publishing portable build...
+  TypeFlow.Core -> <repo>\src\TypeFlow.Core\bin\Release\net10.0\TypeFlow.Core.dll
+  TypeFlow.App -> <repo>\src\TypeFlow.App\bin\Release\net10.0-windows10.0.19041.0\win-x64\TypeFixer.dll
+  TypeFlow.App -> <repo>\dist\portable\TypeFixer-1.10.1-win64-portable\
+[3/5] Creating portable ZIP...
+[4/5] Compiling Inno Setup installer...
+Inno Setup 6 Command-Line Compiler (6.7.3)
+Successful compile (30/766 sec). Resulting Setup program filename is:
+<repo>\dist\installer\TypeFixer-1.10.1-win64-setup.exe
+[4b/5] Generating and signing update manifest...
+UPDATE_MANIFEST_SIGNATURE=VALID
+[5/5] Verifying signatures and writing hashes...
+Done.
+96fb19e04869fa93f556c95eecc66cea9313e4b18001a21994602ba3e12046c7  TypeFixer-1.10.1-win64-portable.zip
+964e410ef75e1598918a15763f913ed2374ced5c1f6a7fc1d23a8e2c97728960  TypeFixer-1.10.1-win64-setup.exe
+b545b5452da195263fec23bb672113ee75b36113d00bc99ebaf918d3cd6b5776  update.json
+4ea66bb9e55113d8cf68298aef474c5457946a1bb03f1af8786aa3ce7d3cb288  update.json.sig

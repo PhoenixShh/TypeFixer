@@ -1,0 +1,11 @@
+{
+  "projectId": "your-firebase-project-id",
+  "apiKey": "AIza...your-firebase-web-api-key",
+  "googleClientId": "123456789012-abcdefghijklmnopqrstuvwxyz.apps.googleusercontent.com",
+  "googleClientSecret": "GOCSPX-your-desktop-oauth-client-secret",
+  "functionsRegion": "us-central1",
+  "functionsUrl": "",
+  "functionsDeployed": false,
+  "appCheckAppId": "1:123456789012:web:abcdef0123456789abcdef",
+  "appCheckDebugToken": "00000000-0000-4000-8000-000000000000"
+}

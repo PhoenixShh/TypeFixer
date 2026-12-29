@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeFixer — Privacy Policy</title>
+<style>
+  body { font-family: Segoe UI, Tahoma, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.7; color: #1f1f23; background: #faf8f3; }
+  h1 { margin-bottom: 4px; }
+  h2 { margin-top: 28px; font-size: 1.15rem; }
+  .fa { direction: rtl; text-align: right; }
+  a { color: #a64b24; }
+  .muted { color: #5d574d; }
+</style>
+</head>
+<body>
+<h1>TypeFixer — Privacy Policy</h1>
+<p class="muted">Last updated: 2026-12-26</p>
+
+<p>TypeFixer is a Windows desktop application. Most features run entirely on your device and the application contains no telemetry or analytics.</p>
+
+<h2>Local processing</h2>
+<p>Text conversion, OCR, text-to-speech, snippets, batch conversion, backups and other local tools are processed on your device. Settings and snippets are stored locally in the application's data folder.</p>
+
+<h2>Network connections</h2>
+<p>TypeFixer connects to the network only when you take an action that requires it:</p>
+<ul>
+  <li>Opening your browser for web search or web translation.</li>
+  <li>Checking for application updates on GitHub.</li>
+  <li>If you choose to use cloud features: signing in with Google, syncing data with Firebase, or sending selected text to Google Gemini for translation, OCR cleanup, rewriting or summarization.</li>
+</ul>
+
+<h2>Google account and cloud sync</h2>
+<p>Sign-in uses Google OAuth in your system browser. A session token is stored locally on your device using Windows DPAPI. Cloud sync is optional. Synced settings and snippets are encrypted on your device with a passphrase (PBKDF2-SHA256 and AES-256-GCM) before being uploaded to Cloud Firestore. The passphrase is never sent to or stored by the service; Google only stores encrypted data and minimal metadata such as revision numbers and timestamps. You can sign out and remove local sync state at any time.</p>
+
+<h2>AI features</h2>
+<p>AI features are disabled until you opt in with the in-app consent checkbox and press the run button. The selected text is sent to Google's Gemini API to produce the requested result. You can use the personal API key mode, in which the key is stored locally with DPAPI and sent only to Google's API endpoint. Text sent to AI services is not logged by TypeFixer.</p>
+
+<h2>Data sharing</h2>
+<p>We do not sell or share personal data with third parties. Cloud features rely on Google Firebase (Authentication, Cloud Firestore) and Google Gemini as service providers, solely as described above and only when you enable those features.</p>
+
+<h2>Contact</h2>
+<p>For privacy questions, contact: <a href="mailto:s.hes.hoseini@gmail.com">s.hes.hoseini@gmail.com</a></p>
+
+<div class="fa" dir="rtl" lang="fa">
+  <h2>خلاصهٔ فارسی</h2>
+  <p>بیشتر قابلیت‌های TypeFixer کاملاً روی دستگاه شما اجرا می‌شوند و برنامه هیچ تلمتری یا تحلیل آماری ندارد. همگام‌سازی ابری اختیاری است و داده‌ها پیش از ارسال به Firebase با عبارت عبور شما به‌صورت سرتاسری (PBKDF2-SHA256 + AES-256-GCM) رمزگذاری می‌شوند؛ عبارت عبور هرگز ارسال یا ذخیره نمی‌شود. قابلیت‌های هوش مصنوعی فقط پس از تیک رضایت و کلیک اجرا، متن انتخاب‌شده را به Gemini می‌فرستند. برای پرسش‌های حریم خصوصی به <a href="mailto:s.hes.hoseini@gmail.com">s.hes.hoseini@gmail.com</a> ایمیل بزنید.</p>
+</div>
+
+<p><a href="index.html">Back to TypeFixer</a></p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+TypeFixer - Third-Party Notices
+================================
+
+This product includes third-party components. Their licenses apply to those components only.
+
+1. Tesseract OCR engine and C# wrapper
+   - Tesseract OCR (native library tesseract50.dll): Copyright Google LLC and contributors.
+     License: Apache License 2.0 - https://www.apache.org/licenses/LICENSE-2.0
+   - Tesseract .NET wrapper (Tesseract 5.2.0 NuGet, Charles Weld): Copyright 2012-2020 Charles Weld.
+     License: Apache License 2.0 - https://github.com/charlesw/tesseract
+   - Leptonica (leptonica-1.82.0.dll): Copyright Dan Bloomberg and contributors.
+     License: BSD 2-Clause - https://github.com/DanBloomberg/leptonica/blob/master/LICENSE
+
+2. Tesseract language models (tessdata_best and OSD)
+   - Files bundled: fas, eng, ara, rus, deu, fra, spa, tur, chi_sim and osd (.traineddata)
+     Source: https://github.com/tesseract-ocr/tessdata_best
+     License: Apache License 2.0 (full text: assets/ocr/LICENSE-tessdata_best.txt in the source tree)
+
+3. Microsoft Visual C++ Runtime (app-local, x64)
+   - Files bundled for the OCR engine: msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll.
+     Copyright Microsoft Corporation. Redistributable under the Microsoft Visual Studio license terms.
+
+4. Fonts (embedded in the application)
+   - Vazirmatn: Copyright Saber Rastikerdar and contributors. License: SIL Open Font License 1.1.
+   - Lalezar: Copyright Omnia Ibrahim and contributors. License: SIL Open Font License 1.1.
+
+5. Optional online services (NOT bundled; used only when the user opts in)
+   - Firebase Authentication, Cloud Firestore and Cloud Functions (Google) - subject to the
+     Firebase Terms of Service and Google APIs Terms of Service: https://firebase.google.com/terms
+   - Google Gemini API / Vertex AI (Google) - subject to the Google APIs Terms of Service
+     and Gemini API Additional Terms: https://ai.google.dev/terms
+   - The desktop app talks to these services over their public HTTPS REST APIs; no Firebase or
+     Gemini SDK code is included in the installer or portable package. Server-side Cloud Function
+     dependencies (@google/genai, firebase-admin, firebase-functions) live in firebase/functions
+     and are not redistributed in the app packages.
+
+Apache License 2.0 full text is available at https://www.apache.org/licenses/LICENSE-2.0
+and in assets/ocr/LICENSE-tessdata_best.txt.

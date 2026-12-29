@@ -1,0 +1,109 @@
+<controls:ChromeWindow x:Class="TypeFlow.App.OcrWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:TypeFlow.App.Controls"
+        xmlns:svc="clr-namespace:TypeFlow.App.Services"
+        Title="{DynamicResource OcrTitle}" Width="900" Height="780" MinWidth="800" MinHeight="650"
+        Background="{DynamicResource BgBrush}" FontFamily="{StaticResource BodyFont}"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <controls:TitleBar Grid.Row="0" Title="{DynamicResource OcrTitle}" ShowMaximize="True"/>
+        <Grid Grid.Row="1" Margin="22,14,22,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="{DynamicResource OcrHint}" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                <StackPanel>
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource OcrSourceSection}" Style="{StaticResource SectionTitle}"/>
+                            <WrapPanel Margin="0,0,0,8">
+                                <Button x:Name="BtnPickFile" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrPickFile}" Margin="0,0,8,6" Click="BtnPickFile_Click"/>
+                                <Button x:Name="BtnClipboard" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrFromClipboard}" Margin="0,0,8,6" Click="BtnClipboard_Click"/>
+                                <Button x:Name="BtnScreen" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrFromScreen}" Margin="0,0,8,6" Click="BtnScreen_Click"/>
+                            </WrapPanel>
+                            <Border Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Height="170" ClipToBounds="True">
+                                <Grid>
+                                    <Image x:Name="PreviewImage" Stretch="Uniform" Margin="4"/>
+                                    <TextBlock x:Name="ImagePlaceholder" Text="{DynamicResource OcrNoImage}" Style="{StaticResource MutedText}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="ImageInfo" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" Margin="0,6,0,0"/>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource OcrLanguage}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                <Grid Grid.Column="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="BtnLanguages" Grid.Column="0" Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left"
+                                            Click="BtnLanguages_Click" ToolTip="{DynamicResource OcrLanguagesHint}">
+                                        <TextBlock x:Name="LanguageSummary" Text="—" TextTrimming="CharacterEllipsis"/>
+                                    </Button>
+                                    <CheckBox x:Name="ChkAutoDetect" Grid.Column="1" Style="{StaticResource DarkCheck}" Content="{DynamicResource OcrAutoDetect}"
+                                              Margin="10,0,0,0" VerticalAlignment="Center" IsChecked="True" ToolTip="{DynamicResource OcrAutoDetectHint}"/>
+                                    <Popup x:Name="LanguagePopup" PlacementTarget="{Binding ElementName=BtnLanguages}" Placement="Bottom"
+                                           StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                                        <Border Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource Line2Brush}" BorderThickness="1"
+                                                CornerRadius="10" Padding="12,10" Margin="0,4,0,0" MinWidth="230">
+                                            <StackPanel x:Name="LanguageList" KeyDown="LanguagePopup_KeyDown"/>
+                                        </Border>
+                                    </Popup>
+                                </Grid>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                                    <Button x:Name="BtnExtract" Style="{StaticResource PrimaryButton}" Content="{DynamicResource OcrExtract}" MinWidth="110" Margin="0,0,8,0" Click="BtnExtract_Click"/>
+                                    <Button x:Name="BtnAiExtract" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrAiExtract}" Margin="0,0,8,0" Click="BtnAiExtract_Click"/>
+                                    <Button x:Name="BtnStop" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrCancel}" IsEnabled="False" Click="BtnStop_Click"/>
+                                </StackPanel>
+                            </Grid>
+                            <ProgressBar x:Name="OcrProgress" AutomationProperties.Name="{DynamicResource OcrExtracting}" Style="{StaticResource DarkProgress}" IsIndeterminate="True" Visibility="Collapsed" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource OcrResultSection}" Style="{StaticResource SectionTitle}"/>
+                            <TextBox x:Name="ResultBox" AutomationProperties.Name="{DynamicResource OcrResultSection}" svc:TextDirection.Auto="True" Style="{StaticResource DarkInput}" Height="190" AcceptsReturn="True" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" FontSize="{DynamicResource Fs13}" Padding="10,8"/>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button x:Name="BtnCopy" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrCopy}" Margin="0,0,8,6" Click="BtnCopy_Click"/>
+                                <Button x:Name="BtnToWorkspace" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrToWorkspace}" Margin="0,0,8,6" Click="BtnToWorkspace_Click"/>
+                                <Button x:Name="BtnQr" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrQr}" Margin="0,0,8,6" Click="BtnQr_Click"/>
+                                <Button x:Name="BtnSaveText" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrSaveText}" Margin="0,0,8,6" Click="BtnSaveText_Click"/>
+                                <Button x:Name="BtnAiCleanup" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrAiCleanup}" Margin="0,0,8,6" Click="BtnAiCleanup_Click"/>
+                                <Button x:Name="BtnAiTranslate" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrAiTranslate}" Margin="0,0,8,6" Click="BtnAiTranslate_Click"/>
+                                <Button x:Name="BtnUndoAi" Style="{StaticResource GhostButton}" Content="{DynamicResource OcrAiUndo}" Margin="0,0,8,6" Visibility="Collapsed" Click="BtnUndoAi_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <controls:StatusBar x:Name="OcrStatus" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <Button x:Name="BtnClose" Grid.Column="1" Style="{StaticResource GhostButton}" Content="{DynamicResource BatchClose}" IsCancel="True" MinWidth="90"
+                        VerticalAlignment="Center" Click="BtnClose_Click"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</controls:ChromeWindow>
