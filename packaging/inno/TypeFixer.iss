@@ -1,6 +1,6 @@
 #define AppName "TypeFixer"
 #ifndef AppVersion
-  #define AppVersion "1.10.1"
+  #define AppVersion "1.10.2"
 #endif
 #define AppExeName "TypeFixer.exe"
 

@@ -442,6 +442,7 @@ public sealed class FeatureTests
             Assert.Equal("1.3.0", parsed.Version);
             Assert.Equal("v1.3.0", parsed.Tag);
             Assert.Equal(1234, parsed.Installer!.Size);
+            Assert.Equal("Changes\n- item", parsed.Notes);
 
             byte[] badTag = ManifestBytes("1.3.0", new string('a', 64), 1234, tag: "v1.4.0");
             Assert.Equal(UpdateError.InvalidManifest, Assert.Throws<UpdateException>(() => UpdateManifestParser.Parse(badTag, "owner/repo")).Code);

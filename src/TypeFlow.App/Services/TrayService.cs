@@ -25,6 +25,7 @@ public sealed class TrayService : IDisposable
     private readonly ToolStripMenuItem _exitItem;
     private Font? _menuFont;
     private Font? _openFont;
+    private bool _balloonIsUpdate;
 
     public TrayService()
     {
@@ -120,6 +121,13 @@ public sealed class TrayService : IDisposable
             if (e.Button == MouseButtons.Left)
                 ((App)System.Windows.Application.Current).ShowMainWindow();
         };
+        _notify.BalloonTipClicked += (_, _) =>
+        {
+            if (!_balloonIsUpdate) return;
+            _balloonIsUpdate = false;
+            ((App)System.Windows.Application.Current).ShowUpdate();
+        };
+        _notify.BalloonTipClosed += (_, _) => _balloonIsUpdate = false;
 
         AppState.EnabledChanged += UpdateToggleText;
         Loc.LanguageChanged += ApplyLanguage;
@@ -177,10 +185,11 @@ public sealed class TrayService : IDisposable
         catch { }
     }
 
-    public void ShowBalloon(string title, string text)
+    public void ShowBalloon(string title, string text, bool openUpdate = false)
     {
         try
         {
+            _balloonIsUpdate = openUpdate;
             _notify.BalloonTipTitle = title;
             _notify.BalloonTipText = text;
             _notify.ShowBalloonTip(3000);

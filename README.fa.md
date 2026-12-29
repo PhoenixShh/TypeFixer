@@ -6,7 +6,7 @@ TypeFixer یک ابزار دوزبانه (فارسی/انگلیسی، RTL/LTR) �
 
 > نام‌های تاریخی محصول: TypeFlow (۱.۰–۱.۳)، TypeFixer (۱.۴) و TypeFixer (از ۱.۵.۰). فضای نام‌های داخلی کد (`TypeFlow.*`)، نام فایل‌های پروژه و `AppId` نصب‌کننده برای سازگاری ارتقا حفظ شده‌اند.
 
-وضعیت: **نسخهٔ ۱٫۱۰٫۱** با ۱۵۷ آزمون واحد/طلایی PASS: حذف پرووایدر داخلی OpenCode Go (کلید قدیمی آن در شروع پاک و انتخاب قبلی به Firebase/Gemini منتقل می‌شود)، حذف وضعیت تکراری نوار عنوان پنجرهٔ اصلی (فقط نوار وضعیت پایین می‌ماند) و باز شدن راهنما/درباره با اندازهٔ ثابت ۷۲۰×۵۸۰ بدون بزرگ‌شدن خودکار. تغییرات کامل: [`docs/changes-1.10.1.md`](docs/changes-1.10.1.md) · قبلی: [`docs/changes-1.10.0.md`](docs/changes-1.10.0.md)، [`docs/changes-1.9.3.md`](docs/changes-1.9.3.md) و نسخه‌های پیشین. جزئیات آزمون‌ها در [`docs/testing.md`](docs/testing.md).
+وضعیت: **نسخهٔ ۱٫۱۰٫۲** با ۱۵۷ آزمون واحد/طلایی PASS: تکمیل به‌روزرسانی از GitHub (مخزن رسمی `PhoenixShh/TypeFixer`، یادداشت انتشار در مانیفست امضاشده و پنجرهٔ به‌روزرسانی، اعلان بررسی خودکار قابل‌کلیک، ورک‌فلو انتشار کامل با ZIP جامع) و آزمون زندهٔ به‌روزرسانی ۱.۱۰.۱ → ۱.۱۰.۲. تغییرات کامل: [`docs/changes-1.10.2.md`](docs/changes-1.10.2.md) · قبلی: [`docs/changes-1.10.1.md`](docs/changes-1.10.1.md)، [`docs/changes-1.10.0.md`](docs/changes-1.10.0.md) و نسخه‌های پیشین. جزئیات آزمون‌ها در [`docs/testing.md`](docs/testing.md) و [`docs/evidence/1.10.2/`](docs/evidence/1.10.2/).
 
 > **تاریخچهٔ ۱.۱۰.۰:** ۱۵۸ آزمون واحد/طلایی PASS: **کاتالوگ پرووایدرها** (حذف Mistral AI و افزودن OpenCode Go با `https://opencode.ai/inference/go/openai/v1`، مدل `kimi-k3` و هدر `x-opencode-session`؛ به‌روزرسانی آدرس xAI به `https://api.grok.com/v1`)، **پرووایدر کاستوم** (پاپ‌آپ شبیه تغییر عبارت عبور با نام، Base URL، کلید اختیاری و مدل؛ حداکثر ۲۰ مورد؛ ذخیره با DPAPI؛ فقط OpenAI-compatible و HTTPS یا http برای loopback)، **حذف پرووایدر** کنار «پاک‌کردن کلید» (پاک‌کردن کلید/مدل، مخفی‌کردن داخلی با بازگردانی از کمبو یا حذف دائمی کاستوم) و **اصلاح اتصال/خطاهای BYOK** (ConnectTimeout ده‌ثانیه‌ای، دورزدن پروکسی برای loopback، timeout پانزده‌ثانیه‌ای فهرست مدل‌ها، بارگذاری موازی، نگاشت ۴۰۲/سهمیه/اعتبار/اشتراک با پیام واقعی، الگوهای کامل‌تر مدل ناموجود، retry برای `role: system` و `image_url` رشته‌ای). تغییرات کامل: [`docs/changes-1.10.0.md`](docs/changes-1.10.0.md) · قبلی: [`docs/changes-1.9.3.md`](docs/changes-1.9.3.md)، [`docs/changes-1.9.2.md`](docs/changes-1.9.2.md)، [`docs/changes-1.9.1.md`](docs/changes-1.9.1.md)، [`docs/changes-1.9.0.md`](docs/changes-1.9.0.md) و [`docs/changes-1.8.0.md`](docs/changes-1.8.0.md). جزئیات آزمون‌ها در [`docs/testing.md`](docs/testing.md).
 
@@ -14,15 +14,15 @@ TypeFixer یک ابزار دوزبانه (فارسی/انگلیسی، RTL/LTR) �
 
 ## بسته‌های آماده
 
-بسته‌های نسخهٔ **۱.۱۰.۱** در [GitHub Releases](https://github.com/PhoenixShh/TypeFixer/releases/latest) بارگذاری می‌شوند و همین فایل‌ها در `dist/` نسخهٔ ZIP کامل نیز هستند. `dist/` به‌دلیل محدودیت ۱۰۰MB در Git معمولی ردیابی نمی‌شود.
+بسته‌های نسخهٔ **۱.۱۰.۲** در [GitHub Releases](https://github.com/PhoenixShh/TypeFixer/releases/latest) بارگذاری می‌شوند و همین فایل‌ها در `dist/` نسخهٔ ZIP کامل نیز هستند. `dist/` به‌دلیل محدودیت ۱۰۰MB در Git معمولی ردیابی نمی‌شود.
 
 | بسته | مسیر در ZIP کامل | اندازه (بایت) | SHA-256 |
 |---|---|---:|---|
-| نصب‌کننده (Inno Setup، تک‌کاربره، بدون نیاز به ادمین) | `dist/installer/TypeFixer-1.10.1-win64-setup.exe` | ۱۵۹٬۰۳۱٬۱۵۶ | `98332843140b540b8781c04c2d0f85971280816dd02c0cce01a38f19e544020e` |
-| نسخهٔ پرتابل (تک‌فایل، self-contained) | `dist/portable/TypeFixer-1.10.1-win64-portable.zip` | ۱۶۳٬۵۷۰٬۱۳۴ | `f20d46eba64e1afdc3942bf3af96e8c74db95b1b4401552be89cabe9c1d26f00` |
-| مانیفست به‌روزرسانی (امضاشده) | `dist/update.json` | ۵۶۴ | `50bbbccd1a314e03d7ab1475512ca1ae0558e5d775ff248291ece0855384aec9` |
+| نصب‌کننده (Inno Setup، تک‌کاربره، بدون نیاز به ادمین) | `dist/installer/TypeFixer-1.10.2-win64-setup.exe` | ۱۵۹٬۰۴۲٬۱۳۴ | `e8e4974bb114e074362ef4eb9bffe67baf86af803a8238c7d0c8333046767593` |
+| نسخهٔ پرتابل (تک‌فایل، self-contained) | `dist/portable/TypeFixer-1.10.2-win64-portable.zip` | ۱۶۳٬۵۷۰٬۲۳۳ | `4b98154990ac5815879c0521c22b7f1a4746a206ffa0363972ca9350b2915437` |
+| مانیفست به‌روزرسانی (امضاشده) | `dist/update.json` | ۱٬۲۱۴ | `1039e26cd6b094d7a9c46cdde061199c734115b2241f088f5a0880f2812cb75b` |
 
-فهرست کامل هش‌ها: `dist/SHA256SUMS.txt` (در ZIP کامل) · وضعیت امضا/مانیفست: `dist/SIGNING.txt` (امضای مانیفست `VALID`، بسته‌ها بدون Authenticode) · شواهد نگه‌داری‌شده: [`docs/evidence/1.10.1/`](docs/evidence/1.10.1/). نسخه‌های قدیمی‌تر در Git یا ZIP کامل نیستند؛ برای بازتولید آن‌ها باید از تاریخچه/Releses استفاده شود.
+فهرست کامل هش‌ها: `dist/SHA256SUMS.txt` (در ZIP کامل) · وضعیت امضا/مانیفست: `dist/SIGNING.txt` (امضای مانیفست `VALID`، بسته‌ها بدون Authenticode) · شواهد نگه‌داری‌شده: [`docs/evidence/1.10.2/`](docs/evidence/1.10.2/). نسخه‌های قدیمی‌تر در Git یا ZIP کامل نیستند؛ برای بازتولید آن‌ها باید از تاریخچه/Releases استفاده شود.
 
 > **پیکربندی Firebase:** این بسته‌ها با پیکربندی پروژهٔ واقعی `typefixer-7fe554` (پلن Spark، Firestore در `us-central1`، `functionsDeployed=false`) ساخته شده‌اند؛ ورود Google، همگام‌سازی سرتاسری، **AI با حساب Google (Firebase AI Logic؛ پس از یک‌بار «Get started» در کنسول و با App Check debug token جاسازی‌شده در بیلد)** و AI با کلید شخصی (Gemini، OpenAI و سازگارها، Ollama محلی و پرووایدر کاستوم) در دسترس‌اند. تابع ابری AI در پلن Spark قابل دیپلوی نیست؛ پس از فعال‌کردن Blaze طبق [`docs/firebase.md`](docs/firebase.md) دیپلوی و با پرچم `functionsDeployed` در بیلد فعال می‌شود. صفحهٔ معرفی و حریم خصوصی: [`https://typefixer-7fe554.web.app/`](https://typefixer-7fe554.web.app/) و [`privacy.html`](https://typefixer-7fe554.web.app/privacy.html). بیلد بدون پیکربندی هم پشتیبانی می‌شود و همهٔ ابزارهای محلی را کامل دارد.
 
@@ -91,7 +91,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMod
 ## ساختار پروژه
 
 ```
-TypeFixer 1.10.1/
+TypeFixer 1.10.2/
 ├─ .github/workflows/             CI و Release (Release خودکار با tag پشت متغیر RELEASE_AUTOMATION_ENABLED)
 ├─ firebase/                      firestore.rules، firebase.json، hosting/ (صفحات معرفی/حریم خصوصی)، Cloud Function typefixerAi (Node 20)
 ├─ mockups/                       موکاپ‌ها، ۱۰ گزینهٔ تم (theme-options/) و ۱۰ کانسپت لوگوی ۱.۹.۲ (logo-1.9.2/)
@@ -101,9 +101,9 @@ TypeFixer 1.10.1/
 ├─ tests/TypeFlow.Tests/           آزمون‌های xUnit + fixtureهای طلایی (۱۵۷ آزمون)
 ├─ packaging/                      اسکریپت ساخت، Inno Setup (TypeFixer.iss)، make-icon.py، firebase.example.json، امضا، UpdateSigner، README بسته‌ها
 ├─ assets/                         فونت‌ها، صداها، آیکون TypeFixer.ico، نقشه‌ها و مدل‌ها/کتابخانه‌های OCR
-├─ dist/                           بسته‌های نهایی ۱.۱۰.۱، update.json(.sig) و SHA256SUMS؛ فقط در ZIP کامل/Release، نه در Git
+├─ dist/                           بسته‌های نهایی ۱.۱۰.۲، update.json(.sig) و SHA256SUMS؛ فقط در ZIP کامل/Release، نه در Git
 ├─ previews/                       پیش‌نمایش‌های واقعی (و themes/ برای دو تم؛ شامل cloud، ai، dialog و dialoginput)
-├─ docs/                           معماری، طراحی، آزمون، OCR، Firebase، به‌روزرسانی، امضا، شواهد ۱.۱۰.۱ و راهنمای بازسازی
+├─ docs/                           معماری، طراحی، آزمون، OCR، Firebase، به‌روزرسانی، امضا، شواهد ۱.۱۰.۲ و راهنمای بازسازی
 ├─ LICENSE                         مجوز MIT برای کد اصلی
 ├─ SECURITY.md                     سیاست گزارش امنیتی
 └─ README.md / THIRD-PARTY-NOTICES.txt
@@ -123,7 +123,8 @@ TypeFixer 1.10.1/
 
 - [فهرست مستندات](docs/README.md)
 - [بازسازی از صفر](docs/rebuild-from-zero.md)
-- [شواهد تأیید ۱.۱۰.۱](docs/evidence/1.10.1/)
+- [شواهد تأیید ۱.۱۰.۲](docs/evidence/1.10.2/)
+- [تغییرات نسخهٔ ۱.۱۰.۲ (تکمیل به‌روزرسانی GitHub، یادداشت انتشار و اعلان قابل‌کلیک)](docs/changes-1.10.2.md)
 - [تغییرات نسخهٔ ۱.۱۰.۱ (حذف OpenCode Go، حذف وضعیت تکراری بالا و اندازهٔ ثابت راهنما/درباره)](docs/changes-1.10.1.md)
 - [تغییرات نسخهٔ ۱.۱۰.۰ (OpenCode Go، پرووایدر کاستوم، حذف/بازگردانی پرووایدر و اصلاح اتصال BYOK)](docs/changes-1.10.0.md)
 - [تغییرات نسخهٔ ۱.۹.۳ (رفع خطای گمراه‌کنندهٔ BYOK با Groq/Mistral، تکه‌تکه‌سازی خودکار متن‌های بلند، لوگوی موکاپ ۰۹)](docs/changes-1.9.3.md)

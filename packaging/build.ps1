@@ -23,13 +23,19 @@ param(
     [string]$UpdateSignKeyFile = "",
     [switch]$RequireUpdateSignature,
     [string]$ReleaseNotes = "",
+    [string]$ReleaseNotesFile = "",
     [string]$FirebaseConfig = ""
 )
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$version = "1.10.1"
+$version = "1.10.2"
+if (-not $ReleaseNotes -and $ReleaseNotesFile) {
+    $notesPath = if ([System.IO.Path]::IsPathRooted($ReleaseNotesFile)) { $ReleaseNotesFile } else { Join-Path $root $ReleaseNotesFile }
+    if (-not (Test-Path -LiteralPath $notesPath)) { throw "Release notes file not found: $notesPath" }
+    $ReleaseNotes = (Get-Content -LiteralPath $notesPath -Raw -Encoding UTF8).Trim()
+}
 $outRoot = if ([System.IO.Path]::IsPathRooted($OutputRoot)) { $OutputRoot } else { Join-Path $root $OutputRoot }
 $portableName = "TypeFixer-$version-win64-portable"
 $portableDir = Join-Path $outRoot "portable\$portableName"

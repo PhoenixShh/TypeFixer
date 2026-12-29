@@ -467,7 +467,7 @@ public partial class App : Application
             {
                 if (_reallyExit) return;
                 ShowTrayBalloon(Loc.Get("UpdateTrayTitle"),
-                    Loc.Format("UpdateTrayAvailableFormat", result.LatestVersion.ToString()));
+                    Loc.Format("UpdateTrayAvailableFormat", result.LatestVersion.ToString()), openUpdate: true);
             }));
         }
         catch
@@ -476,7 +476,7 @@ public partial class App : Application
         }
     }
 
-    public void ShowTrayBalloon(string title, string text) => _tray?.ShowBalloon(title, text);
+    public void ShowTrayBalloon(string title, string text, bool openUpdate = false) => _tray?.ShowBalloon(title, text, openUpdate);
 
     public void ExitApp()
     {

@@ -34,7 +34,7 @@ Everything local — text conversion, TTS, OCR, backups and batch tools — runs
 | **Optional cloud** | Google sign-in (OAuth loopback + PKCE) and end-to-end encrypted sync through Firebase Firestore (PBKDF2-SHA256 + AES-256-GCM). Firebase only sees encrypted blobs. |
 | **Optional AI** | Google-account AI via Firebase AI Logic, or bring your own key for Gemini, OpenAI, Groq, DeepSeek, OpenRouter, xAI, local Ollama, or a custom OpenAI-compatible provider. Long text is chunked automatically. |
 | **Two themes, two languages** | Amber Night (dark) and Paper & Ink (light), full Persian RTL and English LTR interfaces, font scale 85%–130%. |
-| **Secure updates** | Updates are checked from this repository's GitHub Releases; `update.json` is RSA-PSS signed, and package SHA-256 and Authenticode status are verified before install. |
+| **Secure updates** | Updates are checked from this repository's GitHub Releases; `update.json` is RSA-PSS signed, and package SHA-256 and Authenticode status are verified before install. The update window shows release notes from the signed manifest, and the optional startup notice opens it on click. |
 
 ## 📥 Download
 
@@ -90,7 +90,7 @@ Outputs go to `dist/` (not tracked in Git): installer, portable ZIP, `update.jso
 
 - **Step-by-step rebuild checklist:** [`docs/rebuild-from-zero.md`](docs/rebuild-from-zero.md)
 - **Architecture:** [`docs/architecture.md`](docs/architecture.md)
-- **Testing & evidence:** [`docs/testing.md`](docs/testing.md) · [`docs/evidence/1.10.1/`](docs/evidence/1.10.1/)
+- **Testing & evidence:** [`docs/testing.md`](docs/testing.md) · [`docs/evidence/1.10.2/`](docs/evidence/1.10.2/)
 - **Firebase & AI setup:** [`docs/firebase.md`](docs/firebase.md)
 - **OCR details:** [`docs/ocr.md`](docs/ocr.md)
 - **Update signing:** [`docs/updates.md`](docs/updates.md) · [`docs/signing.md`](docs/signing.md)

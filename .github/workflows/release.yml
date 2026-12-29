@@ -48,10 +48,10 @@ jobs:
             [System.IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGN_PFX_BASE64))
             $env:TYPEFIXER_SIGN_PFX = $pfx
             $env:TYPEFIXER_SIGN_PFX_PASSWORD = $env:SIGN_PFX_PASSWORD
-            powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode pfx -RequireSignature -RequireUpdateSignature
+            powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode pfx -RequireSignature -RequireUpdateSignature -ReleaseNotesFile docs/release-notes.md
           } else {
             Write-Warning "SIGN_PFX secrets are not configured: building UNSIGNED Authenticode packages; the update manifest is still signed."
-            powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode none -RequireUpdateSignature
+            powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode none -RequireUpdateSignature -ReleaseNotesFile docs/release-notes.md
           }
           if ($LASTEXITCODE -ne 0) { throw "Build pipeline failed." }
 
@@ -75,6 +75,22 @@ jobs:
             if ($null -eq $sig.TimeStamperCertificate) { throw "Setup.exe signature has no timestamp." }
           }
 
+      - name: Build complete project ZIP
+        shell: pwsh
+        run: |
+          $manifest = Get-Content dist/update.json -Raw | ConvertFrom-Json
+          $version = $manifest.version
+          $stage = Join-Path $env:RUNNER_TEMP "TypeFixer-$version"
+          Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          git archive --format=tar HEAD | tar -x -C $stage
+          if ($LASTEXITCODE -ne 0) { throw "git archive failed while building the complete ZIP." }
+          Copy-Item -LiteralPath dist -Destination (Join-Path $stage 'dist') -Recurse -Force
+          $zip = Join-Path (Get-Location) "TypeFixer-$version-complete.zip"
+          Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path $stage -DestinationPath $zip -CompressionLevel Optimal
+          if (-not (Test-Path -LiteralPath $zip)) { throw "Complete project ZIP was not created." }
+
       - name: Publish GitHub Release
         shell: pwsh
         env:
@@ -85,11 +101,15 @@ jobs:
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -and $env:GITHUB_REF_NAME -ne $tag) {
             throw "Tag $env:GITHUB_REF_NAME does not match manifest version $($manifest.version)."
           }
+          $notesPath = Join-Path $env:RUNNER_TEMP 'typefixer-release-notes.txt'
+          Set-Content -LiteralPath $notesPath -Value $manifest.notes -Encoding UTF8
           $assets = @(Get-ChildItem dist/portable/*.zip, dist/installer/*.exe, dist/update.json, dist/update.json.sig, dist/SHA256SUMS.txt, dist/SIGNING.txt | ForEach-Object { $_.FullName })
+          $assets += (Join-Path (Get-Location) "TypeFixer-$($manifest.version)-complete.zip")
           gh release view $tag *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag @assets --title "TypeFixer $tag" --generate-notes
+            gh release create $tag @assets --title "TypeFixer $tag" --notes-file $notesPath --target $env:GITHUB_SHA
           } else {
             gh release upload $tag @assets --clobber
+            gh release edit $tag --notes-file $notesPath
           }
           if ($LASTEXITCODE -ne 0) { throw "GitHub Release upload failed." }
