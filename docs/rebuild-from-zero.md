@@ -68,7 +68,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build.ps1 -SignMod
 
 ## ۷. انتشار GitHub
 
-- مخزن عمومی: `PhoenixDev/TypeFixer`؛ شاخهٔ اصلی `main`.
+- مخزن عمومی: `PhoenixShh/TypeFixer`؛ شاخهٔ اصلی `main`.
 - `dist/` در Git نیست؛ فایل‌های نصب/پرتابل/مانیفست در GitHub Releases با برچسب `v1.10.1` بارگذاری می‌شوند.
 - ورک‌فلو `.github/workflows/release.yml` با tag فقط وقتی اجرا می‌شود که متغیر مخزن `RELEASE_AUTOMATION_ENABLED` برابر `true` باشد؛ `workflow_dispatch` دستی همیشه در دسترس است. پیش از فعال‌کردن خودکار، Secretهای `UPDATE_SIGNING_KEY` و در صورت امضای Authenticode، Secretهای `SIGN_PFX_BASE64`/`SIGN_PFX_PASSWORD` و متغیرهای Firebase را طبق [`signing.md`](signing.md) تنظیم کنید.
 - هرگز فایل‌های `firebase.local.json`، `signing.local.*`، `.firebaserc`، کلید خصوصی یا دادهٔ کاربر را در Issue/Release/مخزن قرار ندهید.
@@ -77,7 +77,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build.ps1 -SignMod
 
 - نسخه را هم‌زمان در `src/TypeFlow.App/TypeFlow.App.csproj`، `src/TypeFlow.Core/TypeFlow.Core.csproj`، `assets/app.manifest`، `packaging/build.ps1`، `packaging/inno/TypeFixer.iss`، `docs/changes-<version>.md`، README و هش‌های بسته به‌روز کنید. جزئیات: [`build-and-release.md`](build-and-release.md) بخش ۷.
 - تغییر در کد یا مستندات نباید بسته‌های `dist/` را بازسازی کند مگر آنکه نسخه/محصول عوض شود؛ هش‌های ثبت‌شده باید با فایل‌های واقعی بخوانند.
-- `docs/re/` فقط شواهد پژوهشی مهندسی معکوس است و برای ساخت برنامه لازم نیست؛ باینری اصلی در مخزن نیست.
 
 ## ۹. نقشهٔ مستندات
 

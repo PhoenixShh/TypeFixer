@@ -127,7 +127,7 @@ public static class UpdateTrust
 /// </summary>
 public static class UpdateConfig
 {
-    public const string DefaultRepository = "PhoenixDev/TypeFixer";
+    public const string DefaultRepository = "PhoenixShh/TypeFixer";
     public const string MetadataKey = "UpdateRepository";
 
     public static string Repository { get; } = Resolve(ReadMetadata());

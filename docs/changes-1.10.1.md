@@ -28,9 +28,9 @@
 
 | بسته | اندازه (بایت) | SHA-256 |
 |---|---:|---|
-| `dist/installer/TypeFixer-1.10.1-win64-setup.exe` | ۱۵۹٬۰۲۵٬۸۸۹ | `964e410ef75e1598918a15763f913ed2374ced5c1f6a7fc1d23a8e2c97728960` |
-| `dist/portable/TypeFixer-1.10.1-win64-portable.zip` | ۱۶۳٬۵۷۰٬۰۷۹ | `96fb19e04869fa93f556c95eecc66cea9313e4b18001a21994602ba3e12046c7` |
-| `TypeFixer.exe` داخل پرتابل | ۱۹۴٬۵۸۲٬۸۷۴ | `e02772f2d889948f43f380caba8235914520daf241a4d4ce7973960ffecf32f9` |
+| `dist/installer/TypeFixer-1.10.1-win64-setup.exe` | ۱۵۹٬۰۳۱٬۱۵۶ | `98332843140b540b8781c04c2d0f85971280816dd02c0cce01a38f19e544020e` |
+| `dist/portable/TypeFixer-1.10.1-win64-portable.zip` | ۱۶۳٬۵۷۰٬۱۳۴ | `f20d46eba64e1afdc3942bf3af96e8c74db95b1b4401552be89cabe9c1d26f00` |
+| `TypeFixer.exe` داخل پرتابل | ۱۹۴٬۵۸۲٬۹۵۳ | `655f6e3e323cafc4e490fd990049aadfc8e86aae746b4798968f02694fed1551` |
 | `dist/update.json` | ۵۶۲ | `b545b5452da195263fec23bb672113ee75b36113d00bc99ebaf918d3cd6b5776` |
 | `dist/update.json.sig` | ۶۸۴ | `4ea66bb9e55113d8cf68298aef474c5457946a1bb03f1af8786aa3ce7d3cb288` |
 

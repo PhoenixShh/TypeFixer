@@ -23,5 +23,4 @@ SOFTWARE.
 Third-party components (fonts, Tesseract, Leptonica, tessdata models, VC++
 runtime) remain under their own licenses; see THIRD-PARTY-NOTICES.txt.
 The MIT license applies only to the original TypeFixer source code in this
-repository. Documentation under docs/re/ is historical research material and
-is not required to build or run the application.
+repository.

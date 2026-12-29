@@ -45,7 +45,7 @@ $signExe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell
 if (-not $UpdateRepository) {
     if ($env:GITHUB_REPOSITORY) { $UpdateRepository = $env:GITHUB_REPOSITORY }
     elseif ($env:TYPEFIXER_UPDATE_REPO) { $UpdateRepository = $env:TYPEFIXER_UPDATE_REPO }
-    else { $UpdateRepository = "PhoenixDev/TypeFixer" }
+    else { $UpdateRepository = "PhoenixShh/TypeFixer" }
 }
 
 # Firebase client configuration: public identifiers embedded at build time.

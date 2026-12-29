@@ -365,8 +365,8 @@ public sealed class FeatureTests
         Assert.Equal("fa", bad.OcrLanguage);
         Assert.False(bad.AutoCheckUpdates);
 
-        Assert.Equal("PhoenixDev/TypeFixer", UpdateConfig.Repository);
-        Assert.Equal("PhoenixDev/TypeFixer", UpdateConfig.Resolve(null));
+        Assert.Equal("PhoenixShh/TypeFixer", UpdateConfig.Repository);
+        Assert.Equal("PhoenixShh/TypeFixer", UpdateConfig.Resolve(null));
         Assert.Equal("owner/repo", UpdateConfig.Resolve("  owner/repo  "));
         Assert.Equal(string.Empty, UpdateConfig.Resolve("not a repo"));
 
@@ -405,7 +405,7 @@ public sealed class FeatureTests
     public void RepositoryAndUrlPolicyRejectsUnsafeTargets()
     {
         Assert.True(UpdateUrlPolicy.IsValidRepository("owner/repo"));
-        Assert.True(UpdateUrlPolicy.IsValidRepository("PhoenixDev/TypeFixer"));
+        Assert.True(UpdateUrlPolicy.IsValidRepository("PhoenixShh/TypeFixer"));
         Assert.False(UpdateUrlPolicy.IsValidRepository("owner"));
         Assert.False(UpdateUrlPolicy.IsValidRepository("owner/"));
         Assert.False(UpdateUrlPolicy.IsValidRepository("../repo"));
