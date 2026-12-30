@@ -71,9 +71,9 @@ Get the latest build from **[GitHub Releases](https://github.com/PhoenixShh/Type
 
 | Main workspace | Local OCR | AI assistant |
 |---|---|---|
-| ![Main window](docs/site/main.png) | ![OCR window](docs/site/ocr.png) | ![AI assistant](docs/site/ai.png) |
+| ![Main window](docs/site/en/main.png) | ![OCR window](docs/site/en/ocr.png) | ![AI assistant](docs/site/en/ai.png) |
 | **Account & sync** | **Settings** | **Batch conversion** |
-| ![Account and sync](docs/site/cloud.png) | ![Settings](docs/site/settings.png) | ![Batch conversion](docs/site/batch.png) |
+| ![Account and sync](docs/site/en/cloud.png) | ![Settings](docs/site/en/settings.png) | ![Batch conversion](docs/site/en/batch.png) |
 
 The bilingual landing page with an interactive language switch, download cards and gallery is on [GitHub Pages](https://phoenixshh.github.io/TypeFixer/).
 

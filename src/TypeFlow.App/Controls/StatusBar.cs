@@ -22,7 +22,7 @@ public enum StatusKind
 public partial class StatusBar : UserControl
 {
     // Offscreen audit renders must capture the final state, not a mid-animation frame.
-    private static readonly bool s_visualRender = Environment.GetEnvironmentVariable("TYPEFIXER_RENDER_VISUAL") == "1";
+    private static readonly bool s_visualRender = Environment.GetEnvironmentVariable("TYPEFLOW_RENDER_VISUAL") == "1";
     private StatusKind _kind = StatusKind.Neutral;
 
     public StatusBar()

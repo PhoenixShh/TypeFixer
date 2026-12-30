@@ -30,8 +30,8 @@ node --test firebase/functions/appcheck.test.js
 
 ## ۳. رابط و سایت
 
-- رندر WPF با `TYPEFIXER_RENDER_VISUAL=1` در حالت‌های EN/FA و تم شب کهربایی: صفحهٔ اصلی ۱۱۲۰×۷۲۰ بدون بریدگی؛ هر شش ابزار زیر جستجو/ترجمه قابل مشاهده‌اند.
-- اسکرین‌شات‌های سایت (`docs/site/main.png`، `settings.png`، `social-preview.png`) از بیلد جاری به‌روزرسانی شدند.
+- رندر WPF با `TYPEFLOW_RENDER_VISUAL=1` در حالت‌های EN/FA و تم روشن/تیره: صفحهٔ اصلی ۱۱۲۰×۷۲۰ بدون بریدگی؛ هر شش ابزار زیر جستجو/ترجمه قابل مشاهده‌اند.
+- اسکرین‌شات‌های سایت از بیلد جاری به‌روزرسانی شدند: Hero روشنِ `docs/site/hero-paper-en.png`/`hero-paper-fa.png` و گالری EN/FA در `docs/site/en/` و `docs/site/fa/`؛ `README.md` و `README.fa.md` هم تصاویر هم‌زبان خود را نشان می‌دهند.
 - سایت با Chrome headless در ۱۴۴۰px (EN و FA)، ۵۰۰px (موبایل) و صفحهٔ Privacy بررسی شد؛ بدون سرریز افقی، با RTL صحیح و سوییچ زبان (`?lang=fa` و localStorage).
 - CSP متای سایت فقط منابع محلی را مجاز می‌کند (`default-src 'self'`، بدون اتصال خارجی).
 

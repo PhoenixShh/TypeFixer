@@ -1043,7 +1043,7 @@ public partial class App : Application
         string? dir = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-        if (Environment.GetEnvironmentVariable("TYPEFIXER_RENDER_VISUAL") == "1" &&
+        if (Environment.GetEnvironmentVariable("TYPEFLOW_RENDER_VISUAL") == "1" &&
             window.Content is FrameworkElement content && content.ActualWidth >= 1 && content.ActualHeight >= 1)
         {
             int cw = Math.Max(1, (int)Math.Ceiling(content.ActualWidth));

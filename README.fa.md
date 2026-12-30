@@ -71,9 +71,9 @@ TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برا�
 
 | فضای کار اصلی | OCR محلی | دستیار هوش مصنوعی |
 |---|---|---|
-| ![پنجرهٔ اصلی](docs/site/main.png) | ![پنجرهٔ OCR](docs/site/ocr.png) | ![دستیار AI](docs/site/ai.png) |
+| ![پنجرهٔ اصلی](docs/site/fa/main.png) | ![پنجرهٔ OCR](docs/site/fa/ocr.png) | ![دستیار AI](docs/site/fa/ai.png) |
 | **حساب و همگام‌سازی** | **تنظیمات** | **تبدیل دسته‌ای** |
-| ![حساب و همگام‌سازی](docs/site/cloud.png) | ![تنظیمات](docs/site/settings.png) | ![تبدیل دسته‌ای](docs/site/batch.png) |
+| ![حساب و همگام‌سازی](docs/site/fa/cloud.png) | ![تنظیمات](docs/site/fa/settings.png) | ![تبدیل دسته‌ای](docs/site/fa/batch.png) |
 
 صفحهٔ معرفی دوزبانه با سوییچ تعاملی زبان، کارت‌های دانلود و گالری در [GitHub Pages](https://phoenixshh.github.io/TypeFixer/) در دسترس است.
 

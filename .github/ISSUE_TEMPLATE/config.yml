@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/PhoenixShh/TypeFixer/security/advisories/new
+    about: Please report security issues privately through GitHub Security Advisories.
+  - name: Read the documentation
+    url: https://github.com/PhoenixShh/TypeFixer/blob/main/docs/README.md
+    about: Setup, OCR, Firebase, updates, limitations and testing notes.
