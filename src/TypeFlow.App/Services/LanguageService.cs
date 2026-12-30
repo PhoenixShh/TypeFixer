@@ -10,8 +10,8 @@ public static class LanguageService
 
     /// <summary>
     /// Switches the foreground window's input language without blocking the UI thread. Uses
-    /// WM_INPUTLANGCHANGEREQUEST first, then falls back to the original Alt+Shift loop
-    /// (TypeFixerHelper.DOAltShift) only when a matching layout is actually installed.
+    /// WM_INPUTLANGCHANGEREQUEST first, then falls back to an Alt+Shift loop only when a matching
+    /// layout is actually installed.
     /// </summary>
     public static async Task<bool> SwitchToAsync(int lcid, IntPtr targetWindow = default)
     {

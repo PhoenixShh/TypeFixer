@@ -4,11 +4,26 @@
         xmlns:controls="clr-namespace:TypeFlow.App.Controls"
         xmlns:svc="clr-namespace:TypeFlow.App.Services"
         Title="{DynamicResource MainTitle}"
-        Width="1180" Height="800" MinWidth="980" MinHeight="660"
+        Width="1120" Height="720" MinWidth="960" MinHeight="600"
         Background="{DynamicResource BgBrush}"
         FontFamily="{StaticResource BodyFont}"
         WindowStartupLocation="CenterScreen"
         Icon="pack://application:,,,/TypeFixer;component/Assets/TypeFixer.ico">
+    <controls:ChromeWindow.Resources>
+        <Style x:Key="ToolTileButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="FontSize" Value="{DynamicResource Fs11}"/>
+            <Setter Property="ToolTipService.ShowDuration" Value="4000"/>
+        </Style>
+        <Style x:Key="ToolIconBadge" TargetType="Border">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </controls:ChromeWindow.Resources>
     <Grid Background="{DynamicResource BgGradientBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -27,7 +42,7 @@
             <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
                 <StackPanel>
                     <!-- Header / KPIs -->
-                    <Grid Margin="0,0,0,16">
+                    <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -74,7 +89,7 @@
                                                HorizontalAlignment="{Binding FlowDirection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource FlowAlign}, ConverterParameter=End}"
                                                VerticalAlignment="Center" FontSize="{DynamicResource Fs11}"/>
                                 </Grid>
-                                <TextBox x:Name="WorkBox" AutomationProperties.Name="{DynamicResource WorkspaceTitle}" svc:TextDirection.Auto="True" Style="{StaticResource DarkInput}" Height="190" AcceptsReturn="True"
+                                <TextBox x:Name="WorkBox" AutomationProperties.Name="{DynamicResource WorkspaceTitle}" svc:TextDirection.Auto="True" Style="{StaticResource DarkInput}" Height="135" AcceptsReturn="True"
                                          TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" TextChanged="WorkBox_TextChanged"
                                          FontSize="{DynamicResource Fs14}" VerticalContentAlignment="Top" Padding="12,10"/>
                                 <WrapPanel Margin="0,12,0,0">
@@ -99,13 +114,13 @@
                                 </Grid>
 
                                 <!-- Search & translate -->
-                                <Grid Margin="0,16,0,0">
+                                <Grid Margin="0,12,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Border Grid.Column="0" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}"
-                                            BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,6,0">
+                                            BorderThickness="1" CornerRadius="12" Padding="10" Margin="0,0,6,0">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource SearchTitle}" Foreground="{DynamicResource InkBrush}" FontWeight="SemiBold" FontSize="{DynamicResource Fs12_5}"/>
                                             <TextBlock Text="{DynamicResource SearchDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" Margin="0,2,0,8" TextWrapping="Wrap"/>
@@ -121,7 +136,7 @@
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Column="1" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}"
-                                            BorderThickness="1" CornerRadius="12" Padding="12" Margin="6,0,0,0">
+                                            BorderThickness="1" CornerRadius="12" Padding="10" Margin="6,0,0,0">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource TranslateTitle}" Foreground="{DynamicResource InkBrush}" FontWeight="SemiBold" FontSize="{DynamicResource Fs12_5}"/>
                                             <TextBlock x:Name="TranslateHint" Text="{DynamicResource TranslateDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs11}" Margin="0,2,0,8" TextWrapping="Wrap"/>
@@ -139,6 +154,72 @@
                                         </StackPanel>
                                     </Border>
                                 </Grid>
+
+                                <!-- More tools live directly under the search and translate boxes -->
+                                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,10,0,8"/>
+                                <TextBlock Text="{DynamicResource MainToolsTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="3" Rows="2">
+                                    <Button x:Name="BtnBatch" Style="{StaticResource ToolTileButton}" Content="{DynamicResource BtnBatch}" ToolTip="{DynamicResource BtnBatch}" Margin="0,0,5,5" Click="BtnBatch_Click">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource ToolIconBadge}"><TextBlock Text="&#x21C4;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource Fs11_5}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button x:Name="BtnOcr" Style="{StaticResource ToolTileButton}" Content="{DynamicResource BtnOcr}" ToolTip="{DynamicResource BtnOcr}" Margin="3,0,3,5" Click="BtnOcr_Click">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource ToolIconBadge}" Background="{DynamicResource InfoSoftBrush}"><TextBlock Text="&#x25CE;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource Fs11_5}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button x:Name="BtnBackup" Style="{StaticResource ToolTileButton}" Content="{DynamicResource BtnBackup}" ToolTip="{DynamicResource BtnBackup}" Margin="5,0,0,5" Click="BtnBackup_Click">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource ToolIconBadge}" Background="{DynamicResource SuccessSoftBrush}"><TextBlock Text="&#x2913;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{DynamicResource SuccessBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource Fs11_5}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button x:Name="BtnUpdate" Style="{StaticResource ToolTileButton}" Content="{DynamicResource BtnUpdate}" ToolTip="{DynamicResource BtnUpdate}" Margin="0,3,5,0" Click="BtnUpdate_Click">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource ToolIconBadge}" Background="{DynamicResource WarningSoftBrush}"><TextBlock Text="&#x21BB;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{DynamicResource WarningBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource Fs11_5}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button x:Name="BtnCloud" Style="{StaticResource ToolTileButton}" Content="{DynamicResource BtnCloud}" ToolTip="{DynamicResource BtnCloud}" Margin="3,3,3,0" Click="BtnCloud_Click">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource ToolIconBadge}" Background="{DynamicResource InfoSoftBrush}"><TextBlock Text="&#x2601;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource Fs11_5}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button x:Name="BtnAi" Style="{StaticResource ToolTileButton}" Content="{DynamicResource BtnAi}" ToolTip="{DynamicResource BtnAi}" Margin="5,3,0,0" Click="BtnAi_Click">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Style="{StaticResource ToolIconBadge}"><TextBlock Text="&#x2726;" FontFamily="Segoe UI Symbol" FontSize="14" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource Fs11_5}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                </UniformGrid>
                             </StackPanel>
                         </Border>
 
@@ -147,51 +228,51 @@
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource GlobalOpsTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
                                 <TextBlock Text="{DynamicResource GlobalOpsHint}" Style="{StaticResource MutedText}"
-                                           FontSize="{DynamicResource Fs11}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+                                           FontSize="{DynamicResource Fs11}" Margin="0,0,0,8" TextWrapping="Wrap"/>
                                 <StackPanel x:Name="HotkeyRows">
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpConvertTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpConvertDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkConvert" Text="F10" Foreground="{DynamicResource AccentBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpReverseTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpReverseDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkReverse" Text="F6" Foreground="{DynamicResource AccentBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpCaseTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpCaseDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkCase" Text="Shift+F10" Foreground="{DynamicResource AccentBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpSearchTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpSearchDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkSearch" Text="Ctrl+G" Foreground="{DynamicResource InfoBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpTranslateTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpTranslateDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkTranslate" Text="Ctrl+T" Foreground="{DynamicResource InfoBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpQrTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpQrDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkQr" Text="Ctrl+M" Foreground="{DynamicResource WarningBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpSaveSnippetTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpSaveSnippetDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkSave" Text="Alt+C" Foreground="{DynamicResource WarningBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
-                                    <Grid Margin="0,0,0,9">
+                                    <Grid Margin="0,0,0,5">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{DynamicResource OpLoadSnippetTitle}" Foreground="{DynamicResource InkBrush}" FontSize="{DynamicResource Fs12_5}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{DynamicResource OpLoadSnippetDesc}" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}"/></StackPanel>
@@ -204,21 +285,9 @@
                                         <Border Grid.Column="1" Style="{StaticResource HotkeyChipStyle}"><TextBlock x:Name="HkOcr" Text="Ctrl+Alt+O" Foreground="{DynamicResource InfoBrush}" FontFamily="{StaticResource MonoFont}" FontSize="{DynamicResource Fs11_5}" FontWeight="Bold"/></Border>
                                     </Grid>
                                 </StackPanel>
-                                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,12"/>
+                                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,10,0,8"/>
                                 <Button x:Name="BtnDisable" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnDisable}" Click="BtnDisable_Click"/>
-                                <TextBlock x:Name="TriggerHint" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,12"/>
-                                <TextBlock Text="{DynamicResource MainToolsTitle}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
-                                <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                    <Button x:Name="BtnBatch" Grid.Row="0" Grid.Column="0" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnBatch}" Margin="0,0,4,6" Padding="8,6" FontSize="{DynamicResource Fs11_5}" Click="BtnBatch_Click"/>
-                                    <Button x:Name="BtnOcr" Grid.Row="0" Grid.Column="1" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnOcr}" Margin="4,0,0,6" Padding="8,6" FontSize="{DynamicResource Fs11_5}" Click="BtnOcr_Click"/>
-                                    <Button x:Name="BtnBackup" Grid.Row="1" Grid.Column="0" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnBackup}" Margin="0,0,4,6" Padding="8,6" FontSize="{DynamicResource Fs11_5}" Click="BtnBackup_Click"/>
-                                    <Button x:Name="BtnUpdate" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnUpdate}" Margin="4,0,0,6" Padding="8,6" FontSize="{DynamicResource Fs11_5}" Click="BtnUpdate_Click"/>
-                                    <Button x:Name="BtnCloud" Grid.Row="2" Grid.Column="0" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnCloud}" Margin="0,0,4,0" Padding="8,6" FontSize="{DynamicResource Fs11_5}" Click="BtnCloud_Click"/>
-                                    <Button x:Name="BtnAi" Grid.Row="2" Grid.Column="1" Style="{StaticResource GhostButton}" Content="{DynamicResource BtnAi}" Margin="4,0,0,0" Padding="8,6" FontSize="{DynamicResource Fs11_5}" Click="BtnAi_Click"/>
-                                </Grid>
+                                <TextBlock x:Name="TriggerHint" Style="{StaticResource MutedText}" FontSize="{DynamicResource Fs10_5}" Margin="0,6,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                     </Grid>

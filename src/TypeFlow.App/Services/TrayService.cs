@@ -4,7 +4,7 @@ using TypeFlow.App.Localization;
 
 namespace TypeFlow.App.Services;
 
-/// <summary>Tray icon and context menu (right click) mirroring the original TypeFixer tray menu.</summary>
+/// <summary>Tray icon and context menu for TypeFixer's background features.</summary>
 public sealed class TrayService : IDisposable
 {
     private readonly NotifyIcon _notify;

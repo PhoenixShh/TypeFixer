@@ -24,7 +24,8 @@ public enum FirebaseAuthError
     SignInFailed,
     RefreshFailed,
     InvalidResponse,
-    Network
+    Network,
+    AppCheckFailed
 }
 
 public sealed class FirebaseAuthException : Exception
@@ -410,6 +411,7 @@ public sealed class FirebaseAuthClient
 
     private readonly FirebaseClientConfig _config;
     private readonly HttpClient _http;
+    private readonly FirebaseAppCheckProvider _appCheck;
     private readonly Func<string, Task> _openBrowser;
     private readonly TimeSpan _signInTimeout;
 
@@ -418,12 +420,14 @@ public sealed class FirebaseAuthClient
         FirebaseClientConfig config,
         Func<string, Task> openBrowser,
         HttpMessageHandler? handler = null,
-        TimeSpan? signInTimeout = null)
+        TimeSpan? signInTimeout = null,
+        FirebaseAppCheckProvider? appCheck = null)
     {
         _config = config ?? throw new ArgumentNullException(nameof(config));
         _openBrowser = openBrowser ?? throw new ArgumentNullException(nameof(openBrowser));
         _http = FirebaseHttp.CreateClient(handler, TimeSpan.FromSeconds(30));
         _http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", FirebaseHttp.UserAgent);
+        _appCheck = appCheck ?? new FirebaseAppCheckProvider(config, handler);
         _signInTimeout = signInTimeout ?? TimeSpan.FromMinutes(3);
     }
 
@@ -478,23 +482,40 @@ public sealed class FirebaseAuthClient
         }
         GoogleIdentityClaims claims = GoogleOAuth.ValidateIdToken(googleIdToken, _config.GoogleClientId, nonce);
 
-        // Sign in to Firebase with the verified Google ID token.
+        // Sign in to Firebase with the verified Google ID token. App Check is best-effort here so
+        // an exchange hiccup does not break sign-in while enforcement is disabled.
         string signInUrl = IdentityToolkitBase + "accounts:signInWithIdp?key=" + Uri.EscapeDataString(_config.ApiKey);
-        var body = new Dictionary<string, object>
+        string? appCheckToken = await _appCheck.TryGetTokenAsync(false, cancellationToken).ConfigureAwait(false);
+        for (int attempt = 0; ; attempt++)
         {
-            ["postBody"] = "id_token=" + googleIdToken + "&providerId=google.com",
-            ["requestUri"] = listener.RedirectUri.TrimEnd('/'),
-            ["returnIdpCredential"] = false,
-            ["returnSecureToken"] = true
-        };
-        using var signInRequest = new HttpRequestMessage(HttpMethod.Post, signInUrl)
-        {
-            Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json")
-        };
-        (int status, byte[] responseBody) = await SendAsync(signInRequest, cancellationToken).ConfigureAwait(false);
-        if (status != 200)
-            throw new FirebaseAuthException(FirebaseAuthError.SignInFailed, "Firebase sign-in failed: " + (FirebaseHttp.TryReadError(responseBody) ?? ("HTTP " + status)));
-        return ParseSignInResponse(responseBody, claims);
+            var body = new Dictionary<string, object>
+            {
+                ["postBody"] = "id_token=" + googleIdToken + "&providerId=google.com",
+                ["requestUri"] = listener.RedirectUri,
+                ["returnIdpCredential"] = false,
+                ["returnSecureToken"] = true
+            };
+            using var signInRequest = new HttpRequestMessage(HttpMethod.Post, signInUrl)
+            {
+                Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json")
+            };
+            if (!string.IsNullOrWhiteSpace(appCheckToken))
+                signInRequest.Headers.TryAddWithoutValidation("X-Firebase-AppCheck", appCheckToken);
+            (int status, byte[] responseBody) = await SendAsync(signInRequest, cancellationToken).ConfigureAwait(false);
+            if (status == 401 && IsAppCheckRejection(responseBody))
+            {
+                if (attempt == 0)
+                {
+                    appCheckToken = await _appCheck.TryGetTokenAsync(true, cancellationToken).ConfigureAwait(false);
+                    if (!string.IsNullOrWhiteSpace(appCheckToken)) continue;
+                }
+                throw new FirebaseAuthException(FirebaseAuthError.AppCheckFailed,
+                    "Firebase App Check rejected the sign-in request: " + (FirebaseHttp.TryReadError(responseBody) ?? "401"));
+            }
+            if (status != 200)
+                throw new FirebaseAuthException(FirebaseAuthError.SignInFailed, "Firebase sign-in failed: " + (FirebaseHttp.TryReadError(responseBody) ?? ("HTTP " + status)));
+            return ParseSignInResponse(responseBody, claims);
+        }
     }
 
     public async Task<FirebaseSession> EnsureFreshAsync(FirebaseSession session, bool forceRefresh = false, CancellationToken cancellationToken = default)
@@ -504,15 +525,34 @@ public sealed class FirebaseAuthClient
         if (string.IsNullOrWhiteSpace(session.RefreshToken) || !_config.IsConfigured)
             throw new FirebaseAuthException(FirebaseAuthError.RefreshFailed, "The session cannot be refreshed; sign in again.");
         string url = SecureTokenBase + "token?key=" + Uri.EscapeDataString(_config.ApiKey);
-        using var request = new HttpRequestMessage(HttpMethod.Post, url)
+        string? appCheckToken = await _appCheck.TryGetTokenAsync(false, cancellationToken).ConfigureAwait(false);
+        int status;
+        byte[] body;
+        for (int attempt = 0; ; attempt++)
         {
-            Content = new FormUrlEncodedContent(new[]
+            using var request = new HttpRequestMessage(HttpMethod.Post, url)
             {
-                new KeyValuePair<string, string>("grant_type", "refresh_token"),
-                new KeyValuePair<string, string>("refresh_token", session.RefreshToken)
-            })
-        };
-        (int status, byte[] body) = await SendAsync(request, cancellationToken).ConfigureAwait(false);
+                Content = new FormUrlEncodedContent(new[]
+                {
+                    new KeyValuePair<string, string>("grant_type", "refresh_token"),
+                    new KeyValuePair<string, string>("refresh_token", session.RefreshToken)
+                })
+            };
+            if (!string.IsNullOrWhiteSpace(appCheckToken))
+                request.Headers.TryAddWithoutValidation("X-Firebase-AppCheck", appCheckToken);
+            (status, body) = await SendAsync(request, cancellationToken).ConfigureAwait(false);
+            if (status == 401 && IsAppCheckRejection(body))
+            {
+                if (attempt == 0)
+                {
+                    appCheckToken = await _appCheck.TryGetTokenAsync(true, cancellationToken).ConfigureAwait(false);
+                    if (!string.IsNullOrWhiteSpace(appCheckToken)) continue;
+                }
+                throw new FirebaseAuthException(FirebaseAuthError.AppCheckFailed,
+                    "Firebase App Check rejected the session refresh: " + (FirebaseHttp.TryReadError(body) ?? "401"));
+            }
+            break;
+        }
         if (status != 200)
         {
             string refreshDetail = FirebaseHttp.TryReadError(body) ?? ("HTTP " + status);
@@ -586,6 +626,12 @@ public sealed class FirebaseAuthClient
     private static string ReadString(JsonElement root, string name) =>
         root.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.String
             ? value.GetString() ?? string.Empty : string.Empty;
+
+    private static bool IsAppCheckRejection(byte[] body)
+    {
+        string reason = (FirebaseHttp.TryReadError(body) ?? string.Empty).ToLowerInvariant();
+        return reason.Contains("app check") || reason.Contains("app_check") || reason.Contains("appcheck");
+    }
 
     private async Task<(int Status, byte[] Body)> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {

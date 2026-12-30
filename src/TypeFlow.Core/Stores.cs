@@ -6,7 +6,6 @@ namespace TypeFlow.Core;
 public static class AppPaths
 {
     public const string ProductFolderName = "TypeFixer";
-    public static readonly string[] LegacyProductFolderNames = { "TypeFixer", "TypeFlow" };
 
     /// <summary>Values captured at launch so tests can redirect data to a temp directory.</summary>
     public static string? DataOverride { get; set; }
@@ -20,55 +19,12 @@ public static class AppPaths
         }
     }
 
-    public static string LegacyDataDirectory =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), LegacyProductFolderNames[0]);
-
-    public static IEnumerable<string> LegacyDataDirectories =>
-        LegacyProductFolderNames.Select(name =>
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), name));
-
     public static string SettingsFile => Path.Combine(DataDirectory, "settings.json");
     public static string SnippetsFile => Path.Combine(DataDirectory, "snippets.txt");
 
     public static void EnsureDirectory()
     {
         Directory.CreateDirectory(DataDirectory);
-    }
-
-    /// <summary>
-    /// One-time copy of settings and texts from the pre-rename data folder. The old files are kept
-    /// untouched and nothing is overwritten in the new folder.
-    /// </summary>
-    public static bool MigrateLegacyIfNeeded()
-    {
-        if (!string.IsNullOrWhiteSpace(DataOverride)) return false;
-        try
-        {
-            string current = DataDirectory;
-            string marker = Path.Combine(current, ".legacy-migration-done");
-            if (File.Exists(marker)) return false;
-            bool copied = false;
-            Directory.CreateDirectory(current);
-            foreach (string old in LegacyDataDirectories)
-            {
-                if (string.Equals(old, current, StringComparison.OrdinalIgnoreCase) || !Directory.Exists(old)) continue;
-                foreach (string name in new[] { "settings.json", "snippets.txt" })
-                {
-                    string source = Path.Combine(old, name);
-                    string target = Path.Combine(current, name);
-                    if (!File.Exists(source) || File.Exists(target)) continue;
-                    File.Copy(source, target, overwrite: false);
-                    copied = true;
-                }
-            }
-            // Remember that migration ran so resetting settings later does not resurrect pre-rename data.
-            File.WriteAllText(marker, "1");
-            return copied;
-        }
-        catch
-        {
-            return false;
-        }
     }
 }
 
@@ -315,8 +271,7 @@ public static class AtomicFile
 }
 
 /// <summary>
-/// Snippet storage compatible with the original TypeFixer data format: one snippet per line and
-/// embedded newlines escaped as <c>[|]</c> (TypeFixerSnippet.txt).
+/// Snippet storage: one snippet per line with embedded newlines escaped as <c>[|]</c>.
 /// </summary>
 public sealed class SnippetStore
 {

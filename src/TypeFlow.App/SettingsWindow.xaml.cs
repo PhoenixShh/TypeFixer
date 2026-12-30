@@ -165,6 +165,7 @@ public partial class SettingsWindow : ChromeWindow
         GapValue.Text = Loc.Number(s.ClapMaxGapMs);
 
         ChkStartup.IsChecked = StartupService.IsEnabled();
+        ChkDesktopNotifications.IsChecked = s.ShowDesktopNotifications;
         ChkSplash.IsChecked = s.ShowSplash;
         ChkIndicators.IsChecked = s.ShowIndicatorsBar;
         ChkMarker.IsChecked = s.ShowLanguageMarker;
@@ -298,6 +299,7 @@ public partial class SettingsWindow : ChromeWindow
         s.ClapSensitivity = (int)Math.Round(ClapSensSlider.Value);
         s.ClapMaxGapMs = (int)Math.Round(ClapGapSlider.Value);
 
+        s.ShowDesktopNotifications = ChkDesktopNotifications.IsChecked == true;
         s.ShowSplash = ChkSplash.IsChecked == true;
         s.ShowIndicatorsBar = ChkIndicators.IsChecked == true;
         s.ShowLanguageMarker = ChkMarker.IsChecked == true;
@@ -347,6 +349,7 @@ public partial class SettingsWindow : ChromeWindow
         ChkClap.IsChecked = false;
         ClapOpCombo.SelectedItem = _triggerOperations.FirstOrDefault(o => o.Op == Operation.ConvertLayout) ?? _triggerOperations[0];
         ChkSplash.IsChecked = true;
+        ChkDesktopNotifications.IsChecked = false;
         ChkIndicators.IsChecked = false;
         ChkMarker.IsChecked = false;
         ChkVirtualApi.IsChecked = false;

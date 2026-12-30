@@ -1,6 +1,6 @@
 #define AppName "TypeFixer"
 #ifndef AppVersion
-  #define AppVersion "1.10.3"
+  #define AppVersion "1.11.0"
 #endif
 #define AppExeName "TypeFixer.exe"
 
@@ -47,16 +47,6 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional icons:"; Flags: unchecked
 
-[InstallDelete]
-Type: files; Name: "{app}\TypeFlow.exe"
-Type: files; Name: "{app}\TypeFlow.portable"
-Type: files; Name: "{app}\TypeFixer.exe"
-Type: files; Name: "{app}\TypeFixer.portable"
-Type: files; Name: "{userprograms}\TypeFixer.lnk"
-Type: files; Name: "{userprograms}\TypeFlow.lnk"
-Type: files; Name: "{userdesktop}\TypeFixer.lnk"
-Type: files; Name: "{userdesktop}\TypeFlow.lnk"
-
 [Files]
 #ifdef PortableExe
 Source: "{#PortableExe}"; DestDir: "{app}"; Flags: ignoreversion
@@ -75,9 +65,7 @@ Filename: "{app}\TypeFixer.exe"; Description: "Launch TypeFixer"; Flags: nowait 
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "TypeFixer"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "TypeFixer"; ValueData: """{app}\TypeFixer.exe"""; Flags: uninsdeletevalue; Check: MigrateStartupEntry
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "TypeFixer"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "TypeFlow"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "TypeFixer"; ValueData: """{app}\TypeFixer.exe"" --startup"; Flags: uninsdeletevalue; Check: MigrateStartupEntry
 
 [Code]
 var
@@ -95,9 +83,9 @@ begin
   Result := HadStartupEntry;
 end;
 
-function IsLegacyOrSameDisplayName(const Value: String): Boolean;
+function IsPreviousTypeFixer(const Value: String): Boolean;
 begin
-  Result := (Pos('TypeFixer', Value) > 0) or (Pos('TypeFixer', Value) > 0) or (Pos('TypeFlow', Value) > 0);
+  Result := Pos('TypeFixer', Value) > 0;
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
@@ -106,11 +94,11 @@ var
   QuotePos, ResultCode: Integer;
 begin
   Result := '';
-  HadStartupEntry := HasRunValue('TypeFixer') or HasRunValue('TypeFixer') or HasRunValue('TypeFlow');
+  HadStartupEntry := HasRunValue('TypeFixer');
   UninstallKey := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{8E3B0D4F-2C6A-4D9B-9F5E-6A1B7C2D8E4F}_is1';
   if not RegQueryStringValue(HKCU, UninstallKey, 'DisplayName', DisplayName) then
     Exit;
-  if not IsLegacyOrSameDisplayName(DisplayName) then
+  if not IsPreviousTypeFixer(DisplayName) then
     Exit;
   if not RegQueryStringValue(HKCU, UninstallKey, 'UninstallString', UninstallString) then
     Exit;

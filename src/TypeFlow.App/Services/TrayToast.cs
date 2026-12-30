@@ -22,6 +22,7 @@ public static class TrayToast
     public static void Show(StatusKind kind, string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return;
+        if (!AppState.Settings.ShowDesktopNotifications) return;
         Application? app = Application.Current;
         if (app is null) return;
         if (!app.Dispatcher.CheckAccess())

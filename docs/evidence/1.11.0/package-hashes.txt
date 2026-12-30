@@ -1,0 +1,32 @@
+TypeFixer 1.11.0 - package hashes and sizes
+
+Setup:
+file=TypeFixer-1.11.0-win64-setup.exe
+size=159034373
+sha256=2013f8b91acc4a18c183ad543e7ef073a4ff93a6467768477dc2ad250756bb0a
+
+Portable ZIP:
+file=TypeFixer-1.11.0-win64-portable.zip
+size=163573151
+sha256=3fff730f63cdfa3029ddfee7e4e80f89fff71b6cc9a123793d6be97d77fe5fc5
+
+Portable EXE (inside ZIP):
+file=TypeFixer.exe
+size=194588747
+sha256=f45e950f5aac59991d203dcfc6c1fd4f34c1e1f8d46ce4ff5cbe3b4604c05d25
+
+Update manifest:
+file=update.json
+size=4887
+sha256=d53f23153b0782e172143811e1d6773264795fb63768bb4796d2e7930d294934
+version=1.11.0
+tag=v1.11.0
+notes_len=1660 (English + Persian)
+
+Update signature:
+file=update.json.sig
+size=684
+sha256=0595d0b7a1cc9ae00b14ae678929a30546804a89a2f6668016903ba990cfa89a
+
+Signature verification: UPDATE_MANIFEST_SIGNATURE=VALID
+Signing mode: none (Authenticode-unsigned; update manifest signed with project RSA key).

@@ -16,8 +16,11 @@ namespace TypeFlow.App;
 public partial class App : Application
 {
     private const string MutexName = "TypeFixer.SingleInstance.v1";
+    private const string ShowWindowEventName = "TypeFixer.ShowMainWindow.v1";
 
     private Mutex? _mutex;
+    private EventWaitHandle? _showWindowEvent;
+    private RegisteredWaitHandle? _showWindowWait;
     private TrayService? _tray;
     private HotkeyManager? _hotkeys;
     private DispatcherTimer? _pollTimer;
@@ -29,8 +32,8 @@ public partial class App : Application
     private bool _leftButtonWasDown;
     private string? _renderTarget;
     private string _renderView = "main";
-    private int _renderWidth = 1180;
-    private int _renderHeight = 800;
+    private int _renderWidth = 1120;
+    private int _renderHeight = 720;
     private string? _selfTestPath;
     private string? _renderUiLang;
     private string? _renderTheme;
@@ -49,6 +52,7 @@ public partial class App : Application
         try
         {
             string[] args = e.Args;
+            bool startupLaunch = StartupService.IsStartupLaunch(args);
             bool renderMode = args.Any(a => a.Equals("--render", StringComparison.OrdinalIgnoreCase));
             _selfTestPath = GetArg(args, "--self-test");
             bool selfTestMode = _selfTestPath is not null;
@@ -62,9 +66,7 @@ public partial class App : Application
             WindowMemory.IsSuppressed = renderMode || selfTestMode || ocrTestMode;
             string? dataDir = GetArg(args, "--data");
             bool portable = args.Contains("--portable", StringComparer.OrdinalIgnoreCase)
-                            || File.Exists(Path.Combine(AppContext.BaseDirectory, "TypeFixer.portable"))
-                            || File.Exists(Path.Combine(AppContext.BaseDirectory, "TypeFixer.portable"))
-                            || File.Exists(Path.Combine(AppContext.BaseDirectory, "TypeFlow.portable"));
+                            || File.Exists(Path.Combine(AppContext.BaseDirectory, "TypeFixer.portable"));
             if (renderMode && dataDir is null)
                 dataDir = Path.Combine(Path.GetTempPath(), "TypeFixerRenderData");
 
@@ -91,6 +93,19 @@ public partial class App : Application
                 _mutex = new Mutex(true, MutexName, out bool createdNew);
                 if (!createdNew)
                 {
+                    // A manual second launch brings the existing window to the front. A duplicate
+                    // Windows-startup launch stays silent because the first instance already owns
+                    // the tray icon and background features.
+                    if (startupLaunch)
+                    {
+                        Shutdown(0);
+                        return;
+                    }
+                    if (TrySignalShowMainWindow())
+                    {
+                        Shutdown(0);
+                        return;
+                    }
                     string uiLanguage = "fa";
                     try { uiLanguage = new SettingsStore().Load().UiLanguage; } catch { }
                     Loc.Apply(uiLanguage);
@@ -98,6 +113,17 @@ public partial class App : Application
                     Shutdown(0);
                     return;
                 }
+                _showWindowEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowWindowEventName);
+                _showWindowWait = ThreadPool.RegisterWaitForSingleObject(
+                    _showWindowEvent,
+                    (_, timedOut) =>
+                    {
+                        if (timedOut || _reallyExit) return;
+                        Dispatcher.BeginInvoke(new Action(ShowMainWindow));
+                    },
+                    null,
+                    Timeout.Infinite,
+                    executeOnlyOnce: false);
             }
 
             AppState.Initialize(dataDir, portable);
@@ -142,7 +168,7 @@ public partial class App : Application
             }
 
             // First run: choose a sensible secondary language from the installed Windows input layouts.
-            StartupService.MigrateLegacy();
+            StartupService.NormalizeCurrentEntry();
             if (AppState.Settings.IsFirstTimeUsage)
             {
                 int detected = DetectSecondaryLanguage();
@@ -167,17 +193,17 @@ public partial class App : Application
             StartPollTimer();
             ApplyTriggers();
 
-            bool splash = AppState.Settings.ShowSplash && !AppState.Settings.IsFirstTimeUsage;
+            bool splash = !startupLaunch && AppState.Settings.ShowSplash && !AppState.Settings.IsFirstTimeUsage;
             if (splash) ShowSplash(1500);
 
-            main.Show();
+            if (!startupLaunch) main.Show();
             _ = Task.Run(() =>
             {
                 try { KeyboardMaps.Preload(); }
                 catch { }
                 Dispatcher.BeginInvoke(new Action(AppState.ValidateSecondaryLanguage));
             });
-            if (AppState.Settings.IsFirstTimeUsage)
+            if (AppState.Settings.IsFirstTimeUsage && !startupLaunch)
             {
                 var welcome = new WelcomeWindow { Owner = main };
                 welcome.ShowDialog();
@@ -195,6 +221,20 @@ public partial class App : Application
         {
             Controls.Dialogs.Info(null, Loc.Get("AppName"), Loc.Format("AppStartupError", ex.Message), Controls.DialogKind.Error);
             Shutdown(1);
+        }
+    }
+
+    private static bool TrySignalShowMainWindow()
+    {
+        try
+        {
+            if (!EventWaitHandle.TryOpenExisting(ShowWindowEventName, out EventWaitHandle? handle) || handle is null) return false;
+            using (handle) handle.Set();
+            return true;
+        }
+        catch
+        {
+            return false;
         }
     }
 
@@ -476,7 +516,11 @@ public partial class App : Application
         }
     }
 
-    public void ShowTrayBalloon(string title, string text, bool openUpdate = false) => _tray?.ShowBalloon(title, text, openUpdate);
+    public void ShowTrayBalloon(string title, string text, bool openUpdate = false)
+    {
+        if (!AppState.Settings.ShowDesktopNotifications) return;
+        _tray?.ShowBalloon(title, text, openUpdate);
+    }
 
     public void ExitApp()
     {
@@ -497,6 +541,10 @@ public partial class App : Application
         _hotkeys = null;
         try { _tray?.Dispose(); } catch { }
         _tray = null;
+        try { _showWindowWait?.Unregister(null); } catch { }
+        _showWindowWait = null;
+        try { _showWindowEvent?.Dispose(); } catch { }
+        _showWindowEvent = null;
         try { _indicators?.Close(); } catch { }
         _indicators = null;
         try { _marker?.Close(); } catch { }
@@ -693,7 +741,7 @@ public partial class App : Application
                 all &= hotkeyPass;
             }
 
-            // Auto-selection: no selection must convert the current line, like the original TypeFixer.
+            // Auto-selection: with no selection the current line is converted.
             bool noSelPass = false;
             bool noSelOk = false;
             string noSelMessage = "";

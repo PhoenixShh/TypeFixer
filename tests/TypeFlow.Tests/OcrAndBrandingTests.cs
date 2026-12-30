@@ -127,70 +127,11 @@ public sealed class OcrAndBrandingTests
     }
 
     [Fact]
-    public void BackupRecognizesNewAndLegacyFormats()
+    public void BackupRecognizesCurrentFormatOnly()
     {
         Assert.True(BackupService.IsSupportedFormat(BackupService.FormatId));
-        Assert.True(BackupService.IsSupportedFormat(BackupService.LegacyFormatId));
-        Assert.True(BackupService.IsSupportedFormat(BackupService.OldestFormatId));
         Assert.False(BackupService.IsSupportedFormat("other-format"));
         Assert.Equal("typefixer-backup", BackupService.FormatId);
-        Assert.Equal("typefixer-backup", BackupService.LegacyFormatId);
-        Assert.Equal("typeflow-backup", BackupService.OldestFormatId);
-    }
-
-    [Fact]
-    public void BackupRestoresLegacyEnvelopes()
-    {
-        foreach (string format in new[] { "typefixer-backup", "typeflow-backup" })
-        {
-            string dir = Path.Combine(Path.GetTempPath(), "typefixer-test-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(dir);
-            try
-            {
-                string path = Path.Combine(dir, "legacy.lnbak");
-                const string password = "correct horse battery";
-                byte[] current = BackupService.Create(new AppSettings { OcrLanguage = "en" }, new[] { "hello" }, "1.4.0", BackupProtection.Password, password);
-                string legacyJson = ReEncryptWithLegacyFormat(current, format, password);
-                File.WriteAllBytes(path, Encoding.UTF8.GetBytes(legacyJson));
-                BackupData restored = BackupService.RestoreFile(path, password);
-                Assert.Equal("en", restored.Settings.OcrLanguage);
-                Assert.Equal("hello", restored.Snippets[0]);
-            }
-            finally { try { Directory.Delete(dir, true); } catch { } }
-        }
-    }
-
-    private static string ReEncryptWithLegacyFormat(byte[] current, string format, string password)
-    {
-        System.Text.Json.Nodes.JsonNode? root = System.Text.Json.Nodes.JsonNode.Parse(current);
-        System.Text.Json.Nodes.JsonObject envelope = root!.AsObject();
-        string currentFormat = envelope["Format"]!.GetValue<string>();
-        string version = envelope["Version"]!.GetValue<int>().ToString(System.Globalization.CultureInfo.InvariantCulture);
-        string createdUtc = envelope["CreatedUtc"]!.GetValue<string>();
-        string appVersion = envelope["AppVersion"]!.GetValue<string>();
-        string protection = envelope["Protection"]!.GetValue<string>();
-        string kdf = envelope["Kdf"]!.GetValue<string>();
-        int iterations = envelope["Iterations"]!.GetValue<int>();
-        string salt = envelope["Salt"]!.GetValue<string>();
-        string nonce = envelope["Nonce"]!.GetValue<string>();
-        byte[] cipherAndTag = Convert.FromBase64String(envelope["Ciphertext"]!.GetValue<string>());
-
-        string Aad(string fmt) => string.Join("\n", fmt, version, createdUtc, appVersion, protection, kdf,
-            iterations.ToString(System.Globalization.CultureInfo.InvariantCulture), salt, nonce);
-        byte[] key = System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(
-            Encoding.UTF8.GetBytes(password), Convert.FromBase64String(salt), iterations,
-            System.Security.Cryptography.HashAlgorithmName.SHA256, 32);
-        byte[] nonceBytes = Convert.FromBase64String(nonce);
-        byte[] plain = new byte[cipherAndTag.Length - 16];
-        using (var aes = new System.Security.Cryptography.AesGcm(key, 16))
-            aes.Decrypt(nonceBytes, cipherAndTag[..^16], cipherAndTag[^16..], plain, Encoding.UTF8.GetBytes(Aad(currentFormat)));
-        byte[] newCipher = new byte[plain.Length];
-        byte[] newTag = new byte[16];
-        using (var aes = new System.Security.Cryptography.AesGcm(key, 16))
-            aes.Encrypt(nonceBytes, plain, newCipher, newTag, Encoding.UTF8.GetBytes(Aad(format)));
-        envelope["Format"] = format;
-        envelope["Ciphertext"] = Convert.ToBase64String(newCipher.Concat(newTag).ToArray());
-        return envelope.ToJsonString();
     }
 
     [Fact]

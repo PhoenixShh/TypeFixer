@@ -794,8 +794,18 @@ public sealed class SyncService
 
     private static string ChunkPath(string uid, int revision, int index) => $"users/{uid}/sync/r{revision}-{index}";
 
+    private static bool IsAppCheckRejection(string? message)
+    {
+        string text = (message ?? string.Empty).ToLowerInvariant();
+        return text.Contains("app check") || text.Contains("app_check") || text.Contains("appcheck");
+    }
+
     private static SyncException MapApiException(FirebaseApiException ex) => ex.StatusCode switch
     {
+        401 when IsAppCheckRejection(ex.Message) =>
+            new SyncException(SyncError.PermissionDenied, "Firebase App Check rejected cloud sync: " + ex.Message, ex),
+        403 when IsAppCheckRejection(ex.Message) =>
+            new SyncException(SyncError.PermissionDenied, "Firebase App Check rejected cloud sync: " + ex.Message, ex),
         401 => new SyncException(SyncError.AuthRequired, "Google sign-in expired; sign in again.", ex),
         403 => new SyncException(SyncError.PermissionDenied, "Firestore denied access: " + ex.Message, ex),
         429 => new SyncException(SyncError.QuotaExceeded, "Cloud quota exceeded; try again later.", ex),

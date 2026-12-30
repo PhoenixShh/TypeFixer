@@ -3,7 +3,7 @@ using System.Windows;
 
 namespace TypeFlow.App.Services;
 
-/// <summary>Plays the three original TypeFixer sound resources (embedded WAV files) via winmm PlaySound.</summary>
+/// <summary>Plays the embedded notification WAV resources via winmm PlaySound.</summary>
 public static class SoundService
 {
     private const uint SndAsync = 0x0001;

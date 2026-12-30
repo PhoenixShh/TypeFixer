@@ -345,22 +345,19 @@ public sealed class AiService
     private const int ModelListTimeoutSeconds = 15;
     private const int ModelListMaxResponseBytes = 4 * 1024 * 1024;
     private const int ModelListMaxPages = 5;
-    private const string AppCheckBaseUrl = "https://content-firebaseappcheck.googleapis.com/v1";
-    private const int AppCheckDefaultTtlSeconds = 1800;
 
     private readonly FirebaseClientConfig _config;
     private readonly HttpClient _http;
-    private readonly SemaphoreSlim _appCheckLock = new(1, 1);
-    private string? _appCheckToken;
-    private DateTime _appCheckRefreshAtUtc = DateTime.MinValue;
+    private readonly FirebaseAppCheckProvider _appCheck;
 
-    public AiService(FirebaseClientConfig config, HttpMessageHandler? handler = null)
+    public AiService(FirebaseClientConfig config, HttpMessageHandler? handler = null, FirebaseAppCheckProvider? appCheck = null)
     {
         _config = config ?? throw new ArgumentNullException(nameof(config));
         // Timeouts are applied per request with a linked token (local models need much longer than
         // cloud providers), so the shared HttpClient itself never times out.
         _http = FirebaseHttp.CreateClient(handler, Timeout.InfiniteTimeSpan);
         _http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", FirebaseHttp.UserAgent);
+        _appCheck = appCheck ?? new FirebaseAppCheckProvider(config, handler);
     }
 
     public async Task<AiResponse> RunAsync(
@@ -946,70 +943,19 @@ public sealed class AiService
     }
 
     /// <summary>
-    /// Exchanges the build's registered App Check debug token for an App Check token
-    /// (POST content-firebaseappcheck.googleapis.com/v1/projects/{number}/apps/{appId}:exchangeDebugToken?key=API_KEY,
-    /// body {"debug_token": "..."}); the result is cached until half its TTL. Returns null when the
-    /// build has no App Check configuration.
+    /// Exchanges the build's registered App Check debug token through the shared provider; maps a
+    /// failed exchange to <see cref="AiError.AppCheckFailed"/> for AI requests.
     /// </summary>
     private async Task<string?> GetAppCheckTokenAsync(bool forceRefresh, CancellationToken cancellationToken)
     {
-        if (!_config.AppCheckConfigured) return null;
-        string projectNumber = _config.AppCheckProjectNumber;
-        if (projectNumber.Length == 0) return null;
-        if (!forceRefresh && _appCheckToken is not null && DateTime.UtcNow < _appCheckRefreshAtUtc)
-            return _appCheckToken;
-        await _appCheckLock.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            if (!forceRefresh && _appCheckToken is not null && DateTime.UtcNow < _appCheckRefreshAtUtc)
-                return _appCheckToken;
-            string url = AppCheckBaseUrl + "/projects/" + projectNumber + "/apps/" + _config.AppCheckAppId
-                       + ":exchangeDebugToken?key=" + Uri.EscapeDataString(_config.ApiKey);
-            byte[] body = JsonSerializer.SerializeToUtf8Bytes(new Dictionary<string, object?> { ["debug_token"] = _config.AppCheckDebugToken });
-            using var request = new HttpRequestMessage(HttpMethod.Post, url) { Content = new ByteArrayContent(body) };
-            request.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
-            (int status, byte[] responseBody) = await SendAsync(request, cancellationToken).ConfigureAwait(false);
-            if (status != 200)
-            {
-                _appCheckToken = null;
-                _appCheckRefreshAtUtc = DateTime.MinValue;
-                throw new AiException(AiError.AppCheckFailed, "App Check token exchange failed (" + status + "): " + ErrorText(responseBody, status));
-            }
-            try
-            {
-                using JsonDocument doc = JsonDocument.Parse(responseBody);
-                JsonElement root = doc.RootElement;
-                string token = root.TryGetProperty("token", out JsonElement tokenEl) && tokenEl.ValueKind == JsonValueKind.String
-                    ? tokenEl.GetString() ?? string.Empty : string.Empty;
-                if (string.IsNullOrWhiteSpace(token))
-                    throw new AiException(AiError.AppCheckFailed, "The App Check token exchange returned an empty token.");
-                int ttl = root.TryGetProperty("ttl", out JsonElement ttlEl) && ttlEl.ValueKind == JsonValueKind.String
-                    ? ParseAppCheckTtlSeconds(ttlEl.GetString()) : AppCheckDefaultTtlSeconds;
-                int refreshSeconds = Math.Clamp(ttl / 2, 60, 3000);
-                _appCheckToken = token;
-                _appCheckRefreshAtUtc = DateTime.UtcNow.AddSeconds(refreshSeconds);
-                return token;
-            }
-            catch (JsonException ex)
-            {
-                throw new AiException(AiError.AppCheckFailed, "The App Check token exchange returned an invalid response.", ex);
-            }
+            return await _appCheck.GetTokenAsync(forceRefresh, cancellationToken).ConfigureAwait(false);
         }
-        finally
+        catch (FirebaseAppCheckException ex)
         {
-            _appCheckLock.Release();
+            throw new AiException(AiError.AppCheckFailed, ex.Message, ex);
         }
-    }
-
-    private static int ParseAppCheckTtlSeconds(string? ttl)
-    {
-        if (string.IsNullOrWhiteSpace(ttl)) return AppCheckDefaultTtlSeconds;
-        string clean = ttl.Trim();
-        if (clean.EndsWith('s')) clean = clean[..^1];
-        return double.TryParse(clean, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double seconds)
-               && seconds >= 30 && seconds <= 86400
-            ? (int)seconds
-            : AppCheckDefaultTtlSeconds;
     }
 
     private async Task<AiResponse> SendOpenAiAsync(

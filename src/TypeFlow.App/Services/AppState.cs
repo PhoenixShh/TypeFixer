@@ -38,7 +38,6 @@ public static class AppState
         // before loading, so existing per-user settings are not overwritten with defaults.
         if (preferred is not null && !CanWriteDirectory(preferred))
             AppPaths.DataOverride = null;
-        AppPaths.MigrateLegacyIfNeeded();
 
         SettingsStore = new SettingsStore();
         Settings = SettingsStore.Load();

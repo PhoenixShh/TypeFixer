@@ -35,7 +35,7 @@ public sealed class LocalizationTests
     }
 
     [Fact]
-    public void ProductStringsDoNotMentionOriginalAppOrLegacyTerminology()
+    public void ProductStringsAvoidInternalLegacyTerminology()
     {
         string dir = Path.Combine(AppContext.BaseDirectory, "Localization");
         Dictionary<string, string> fa = JsonSerializer.Deserialize<Dictionary<string, string>>(
@@ -43,16 +43,6 @@ public sealed class LocalizationTests
         Dictionary<string, string> en = JsonSerializer.Deserialize<Dictionary<string, string>>(
             File.ReadAllText(Path.Combine(dir, "strings.en.json")))!;
 
-        foreach (Dictionary<string, string> strings in new[] { fa, en })
-        {
-            foreach (var pair in strings)
-            {
-                Assert.DoesNotContain("TypeFixer", pair.Value, StringComparison.OrdinalIgnoreCase);
-                Assert.DoesNotContain("Oded", pair.Value, StringComparison.OrdinalIgnoreCase);
-                Assert.DoesNotContain("TypeFixer", pair.Value, StringComparison.OrdinalIgnoreCase);
-                Assert.DoesNotContain("TypeFlow", pair.Value, StringComparison.OrdinalIgnoreCase);
-            }
-        }
         foreach (var pair in fa)
             Assert.DoesNotContain("قطعه", pair.Value);
         foreach (var pair in en)

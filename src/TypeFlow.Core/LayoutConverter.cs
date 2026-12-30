@@ -6,10 +6,9 @@ using System.Text;
 namespace TypeFlow.Core;
 
 /// <summary>
-/// Faithful port of TypeFixer 5's <c>LangConvertor_default</c> (TypeFixerSDK 5.8.2) conversion logic,
-/// including its per-language replacement tables and quirky casing/English-detection rules.
-/// Default runtime mode uses the generated table (<c>SubFullLang.GetLang_hs&lt;LCID&gt;</c>);
-/// <see cref="UseWindowsLayoutApi"/> switches to the original "from real API" mode.
+/// Keyboard-layout conversion logic with per-language replacement tables and casing/English
+/// detection rules. The default runtime mode uses the generated keymap tables;
+/// <see cref="UseWindowsLayoutApi"/> switches to resolving characters through the Windows keyboard API.
 /// </summary>
 public sealed class LayoutConverter
 {

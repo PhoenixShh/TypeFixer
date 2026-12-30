@@ -22,7 +22,7 @@
 
 TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برای **ویندوز ۱۰/۱۱ x64** است که با **‎.NET 10 و WPF** ساخته شده. برنامه در سینی سیستم زندگی می‌کند، به‌صورت پیش‌فرض آفلاین کار می‌کند و همان دردهای کوچک متن را حل می‌کند: چیدمان اشتباه صفحه‌کلید، متن معکوس، رفت‌وبرگشت کپی/OCR، کد QR، متن‌های پرتکرار و پشتیبان‌گیری. همگام‌سازی ابری و هوش مصنوعی اختیاری‌اند و بدون اقدام صریح شما اجرا نمی‌شوند.
 
-**آخرین نسخه:** `1.10.3` · **وب‌سایت:** [phoenixshh.github.io/TypeFixer](https://phoenixshh.github.io/TypeFixer/) · **نویسنده:** [PhoenixDev](https://github.com/PhoenixShh)
+**آخرین نسخه:** `1.11.0` · **وب‌سایت:** [phoenixshh.github.io/TypeFixer](https://phoenixshh.github.io/TypeFixer/) · **نویسنده:** [PhoenixDev](https://github.com/PhoenixShh)
 
 ## ✨ قابلیت‌ها
 
@@ -31,7 +31,8 @@ TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برا�
 | **⌨️ چیدمان و متن** | `F10` چیدمان فارسی ↔ انگلیسی و زبان‌های دوم دیگر را اصلاح می‌کند؛ `F6` متن را معکوس می‌کند؛ `Shift+F10` بزرگی حروف را تغییر می‌دهد؛ کلیپ‌بورد پس از هر عملیات بازگردانده می‌شود. |
 | **🔍 OCR محلی** | Tesseract 5.2 با ۹ مدل زبانی و Windows OCR در صورت نصب، تشخیص خودکار زبان، پیش‌پردازش برای پنل‌های تیره و تصاویر کم‌کنتراست و میان‌بر انتخاب ناحیهٔ صفحه (`Ctrl+Alt+O`). |
 | **🧰 فضای کار** | فضای کار متنی با شمارندهٔ زنده، ساخت QR، متن‌های پرتکرار، جستجو/ترجمهٔ وب، خواندن با صدای ویندوز، نوار نشانگرها و نشانگر زبان کنار نشانگر ماوس. |
-| **🗂 فایل و پشتیبان** | تبدیل دسته‌ای برای `.txt/.md/.srt/.vtt/.csv/.log` با حفظ زمان‌بندی زیرنویس؛ پشتیبان رمزگذاری‌شدهٔ `.tfbak` (رمز عبور یا DPAPI؛ سازگار با `.lnbak` قدیمی). |
+| **🗂 فایل و پشتیبان** | تبدیل دسته‌ای برای `.txt/.md/.srt/.vtt/.csv/.log` با حفظ زمان‌بندی زیرنویس؛ پشتیبان رمزگذاری‌شدهٔ `.tfbak` (رمز عبور یا DPAPI). |
+| **🖥 پس‌زمینه و سینی** | اجرای خودکار اختیاری ویندوز فقط در سینی انجام می‌شود؛ اجرای دوبارهٔ برنامه پنجرهٔ اصلی را جلو می‌آورد. اعلان‌های عملیات اختیاری‌اند (پیش‌فرض خاموش). |
 | **☁️ همگام‌سازی اختیاری** | ورود با حساب Google (OAuth loopback + PKCE) و همگام‌سازی سرتاسری با Firebase Firestore (PBKDF2-SHA256 + AES-256-GCM). Firebase فقط دادهٔ رمزشده را می‌بیند. |
 | **🤖 هوش مصنوعی اختیاری** | AI با حساب Google از طریق Firebase AI Logic، یا کلید شخصی برای Gemini، OpenAI، Groq، DeepSeek، OpenRouter، xAI، Ollama محلی یا سرویس OpenAI-compatible کاستوم. متن‌های بلند خودکار تکه‌تکه می‌شوند. |
 | **🎨 دو تم، دو زبان** | «شب کهربایی» (تیره) و «کاغذ و مرکب» (روشن)؛ رابط کامل فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست؛ اندازهٔ فونت از ۸۵٪ تا ۱۳۰٪. |
@@ -43,8 +44,8 @@ TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برا�
 
 | بسته | توضیح |
 |---|---|
-| [`TypeFixer-1.10.3-win64-setup.exe`](https://github.com/PhoenixShh/TypeFixer/releases/latest/download/TypeFixer-1.10.3-win64-setup.exe) | نصب‌کنندهٔ تک‌کاربره (Inno Setup)، بدون نیاز به دسترسی ادمین |
-| [`TypeFixer-1.10.3-win64-portable.zip`](https://github.com/PhoenixShh/TypeFixer/releases/latest/download/TypeFixer-1.10.3-win64-portable.zip) | نسخهٔ پرتابل تک‌فایل؛ داده‌ها در پوشهٔ `data` کنار فایل اجرایی می‌مانند |
+| [`TypeFixer-1.11.0-win64-setup.exe`](https://github.com/PhoenixShh/TypeFixer/releases/latest/download/TypeFixer-1.11.0-win64-setup.exe) | نصب‌کنندهٔ تک‌کاربره (Inno Setup)، بدون نیاز به دسترسی ادمین |
+| [`TypeFixer-1.11.0-win64-portable.zip`](https://github.com/PhoenixShh/TypeFixer/releases/latest/download/TypeFixer-1.11.0-win64-portable.zip) | نسخهٔ پرتابل تک‌فایل؛ داده‌ها در پوشهٔ `data` کنار فایل اجرایی می‌مانند |
 | `update.json` · `update.json.sig` · `SHA256SUMS.txt` · `SIGNING.txt` | مانیفست امضاشده، هش‌ها و وضعیت امضا |
 
 **پیش‌نیاز:** ویندوز ۱۰ (بیلد ۱۹۰۴۱ یا جدیدتر) یا ویندوز ۱۱، x64. نسخهٔ پرتابل self-contained است. برای قابلیت‌های محلی به هیچ حسابی نیاز نیست.
@@ -53,8 +54,8 @@ TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برا�
 
 | فایل | SHA-256 |
 |---|---|
-| `TypeFixer-1.10.3-win64-setup.exe` | `d1c197b0038235090bdf5a30babda6436733bb03d1b5621afbec960cde887fa3` |
-| `TypeFixer-1.10.3-win64-portable.zip` | `869438bd6cf03fb73ed51f9bdfb5e0e066e2de6e8b4ee1d65de1ea69875d58d7` |
+| `TypeFixer-1.11.0-win64-setup.exe` | `2013f8b91acc4a18c183ad543e7ef073a4ff93a6467768477dc2ad250756bb0a` |
+| `TypeFixer-1.11.0-win64-portable.zip` | `3fff730f63cdfa3029ddfee7e4e80f89fff71b6cc9a123793d6be97d77fe5fc5` |
 
 ## 🚀 شروع سریع
 
@@ -70,11 +71,11 @@ TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برا�
 
 | فضای کار اصلی | OCR محلی | دستیار هوش مصنوعی |
 |---|---|---|
-| ![پنجرهٔ اصلی](previews/main.png) | ![پنجرهٔ OCR](previews/ocr.png) | ![دستیار AI](previews/ai.png) |
+| ![پنجرهٔ اصلی](docs/site/main.png) | ![پنجرهٔ OCR](docs/site/ocr.png) | ![دستیار AI](docs/site/ai.png) |
 | **حساب و همگام‌سازی** | **تنظیمات** | **تبدیل دسته‌ای** |
-| ![حساب و همگام‌سازی](previews/cloud.png) | ![تنظیمات](previews/settings.png) | ![تبدیل دسته‌ای](previews/batch.png) |
+| ![حساب و همگام‌سازی](docs/site/cloud.png) | ![تنظیمات](docs/site/settings.png) | ![تبدیل دسته‌ای](docs/site/batch.png) |
 
-تصاویر بیشتر (هر دو تم و نسخه‌های فارسی/انگلیسی) در [`previews/`](previews) و موکاپ‌های طراحی در [`mockups/`](mockups) هستند. صفحهٔ معرفی با سوییچ تعاملی زبان در [GitHub Pages](https://phoenixshh.github.io/TypeFixer/) در دسترس است.
+صفحهٔ معرفی دوزبانه با سوییچ تعاملی زبان، کارت‌های دانلود و گالری در [GitHub Pages](https://phoenixshh.github.io/TypeFixer/) در دسترس است.
 
 ## 🔐 حریم خصوصی و امنیت
 
@@ -95,7 +96,7 @@ TypeFixer یک ابزار دوزبانهٔ **فارسی/انگلیسی** برا�
 - **OCR:** [`docs/ocr.md`](docs/ocr.md)
 - **راه‌اندازی و امنیت Firebase / AI:** [`docs/firebase.md`](docs/firebase.md)
 - **به‌روزرسانی و امضا:** [`docs/updates.md`](docs/updates.md) · [`docs/signing.md`](docs/signing.md)
-- **آزمون و شواهد:** [`docs/testing.md`](docs/testing.md) · [`docs/evidence/1.10.3/`](docs/evidence/1.10.3/)
+- **آزمون و شواهد:** [`docs/testing.md`](docs/testing.md) · [`docs/evidence/1.11.0/`](docs/evidence/1.11.0/)
 - **محدودیت‌ها:** [`docs/limitations.md`](docs/limitations.md)
 - **فهرست کامل مستندات:** [`docs/README.md`](docs/README.md)
 

@@ -4,7 +4,7 @@ using TypeFlow.Core;
 
 namespace TypeFlow.App.Services;
 
-/// <summary>Registers the TypeFixer-style global hotkeys with the same IDs and WinForms-compatible key codes.</summary>
+/// <summary>Registers TypeFixer's global hotkeys with WinForms-compatible key codes.</summary>
 public sealed class HotkeyManager : IDisposable
 {
     private const int ModNoRepeat = 0x4000;

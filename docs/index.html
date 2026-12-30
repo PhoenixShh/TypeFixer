@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TypeFixer — Persian / English text toolkit for Windows</title>
   <meta name="description" content="TypeFixer fixes keyboard-layout text, extracts text with local OCR, and adds QR codes, encrypted backups, optional private sync and AI on Windows 10/11.">
-  <meta name="theme-color" content="#0f1014">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TypeFixer — fast text tools for Windows">
   <meta property="og:description" content="Fix wrong keyboard layout, run local OCR, and keep text workflows fast, private and bilingual.">
-  <meta property="og:image" content="site/social-preview.png">
+  <meta property="og:url" content="https://phoenixshh.github.io/TypeFixer/">
+  <meta property="og:image" content="https://phoenixshh.github.io/TypeFixer/site/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="site/icon-256.png" type="image/png">
   <link rel="stylesheet" href="site.css">
@@ -17,177 +20,296 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="./"><img src="site/icon-256.png" alt="" width="34" height="34"><span>TypeFixer</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a class="hide-sm" href="#features" data-lang="en">Features</a>
-      <a class="hide-sm" href="#features" data-lang="fa">قابلیت‌ها</a>
-      <a class="hide-sm" href="#screens" data-lang="en">Screenshots</a>
-      <a class="hide-sm" href="#screens" data-lang="fa">تصاویر</a>
+<header class="site-header">
+  <div class="wrap nav-shell">
+    <a class="brand" href="./" aria-label="TypeFixer home">
+      <img src="site/icon-256.png" alt="" width="36" height="36">
+      <span class="brand-text"><strong>TypeFixer</strong><small data-lang="en">Windows text toolkit</small><small data-lang="fa" hidden>جعبه‌ابزار متن ویندوز</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links" id="primaryNav" aria-label="Primary">
+      <a href="#features" data-lang="en">Features</a>
+      <a href="#features" data-lang="fa" hidden>قابلیت‌ها</a>
+      <a href="#screens" data-lang="en">Screenshots</a>
+      <a href="#screens" data-lang="fa" hidden>تصاویر</a>
       <a href="#download" data-lang="en">Download</a>
-      <a href="#download" data-lang="fa">دانلود</a>
-      <a href="https://github.com/PhoenixShh/TypeFixer" data-lang="en">GitHub</a>
-      <a href="https://github.com/PhoenixShh/TypeFixer" data-lang="fa">گیت‌هاب</a>
-      <span class="lang" role="group" aria-label="Language">
+      <a href="#download" data-lang="fa" hidden>دانلود</a>
+      <a href="https://github.com/PhoenixShh/TypeFixer" rel="noopener">GitHub</a>
+      <div class="lang-switch" role="group" aria-label="Language">
         <button id="langEn" type="button" aria-pressed="true">EN</button>
         <button id="langFa" type="button" aria-pressed="false">فا</button>
-      </span>
+      </div>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div data-lang="en">
-        <p class="eyebrow">Windows 10/11 · .NET 10 · Local-first</p>
-        <h1>Fix the text.<br>Keep the flow.</h1>
-        <p class="lead">TypeFixer is a Persian/English desktop toolkit for the small text problems that break your rhythm: wrong keyboard layout, reversed text, quick OCR, QR codes, snippets and backups — with optional encrypted sync and AI only when you ask.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">Download for Windows</a>
-          <a class="btn ghost" href="https://github.com/PhoenixShh/TypeFixer">View source</a>
+      <div class="hero-copy">
+        <div data-lang="en">
+          <p class="eyebrow"><span class="dot"></span> v1.11.0 · Windows 10/11 · .NET 10</p>
+          <h1>Fix the text.<br><em>Keep the flow.</em></h1>
+          <p class="lead">A Persian/English desktop toolkit for the small text problems that break your rhythm: wrong keyboard layout, reversed text, quick OCR, QR codes, snippets and encrypted backups — with private sync and AI only when you ask.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">Download for Windows <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="https://github.com/PhoenixShh/TypeFixer/releases">Release notes</a>
+          </div>
+          <ul class="trust-list" aria-label="Highlights">
+            <li>No telemetry</li><li>Local-first OCR</li><li>BYOK AI</li><li>MIT licensed</li>
+          </ul>
         </div>
-        <div class="meta"><span>No telemetry</span><span>MIT licensed</span><span>Portable + installer</span></div>
-        <div class="chips"><span class="chip">F10 layout fix</span><span class="chip">F6 reverse</span><span class="chip">Local OCR</span><span class="chip">Own AI keys</span></div>
-      </div>
-      <div data-lang="fa" hidden>
-        <p class="eyebrow">ویندوز ۱۰/۱۱ · ‎.NET 10 · محلی و خصوصی</p>
-        <h1>متن درست.<br>کار بی‌وقفه.</h1>
-        <p class="lead">TypeFixer یک جعبه‌ابزار دوزبانهٔ فارسی/انگلیسی برای همان کارهای کوچک متن است که تمرکز شما را می‌شکنند: چیدمان اشتباه صفحه‌کلید، متن معکوس، OCR سریع، کد QR، متن‌های پرتکرار و پشتیبان‌گیری — با همگام‌سازی رمزگذاری‌شده و هوش مصنوعی اختیاری، فقط وقتی خودتان بخواهید.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">دانلود برای ویندوز</a>
-          <a class="btn ghost" href="https://github.com/PhoenixShh/TypeFixer">مشاهدهٔ سورس</a>
+        <div data-lang="fa" hidden>
+          <p class="eyebrow"><span class="dot"></span> نسخهٔ ۱.۱۱.۰ · ویندوز ۱۰/۱۱ · ‎.NET 10</p>
+          <h1>متن درست.<br><em>کار بی‌وقفه.</em></h1>
+          <p class="lead">یک جعبه‌ابزار دوزبانهٔ فارسی/انگلیسی برای همان کارهای کوچک متن که تمرکز شما را می‌شکنند: چیدمان اشتباه صفحه‌کلید، متن معکوس، OCR سریع، کد QR، متن‌های پرتکرار و پشتیبان‌گیری رمزگذاری‌شده — با همگام‌سازی خصوصی و هوش مصنوعی، فقط وقتی خودتان بخواهید.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">دانلود برای ویندوز <span aria-hidden="true">←</span></a>
+            <a class="btn ghost" href="https://github.com/PhoenixShh/TypeFixer/releases">تغییرات نسخه‌ها</a>
+          </div>
+          <ul class="trust-list" aria-label="ویژگی‌ها">
+            <li>بدون تلمتری</li><li>OCR محلی</li><li>کلید AI شخصی</li><li>مجوز MIT</li>
+          </ul>
         </div>
-        <div class="meta"><span>بدون تلمتری</span><span>مجوز MIT</span><span>نصبی و پرتابل</span></div>
-        <div class="chips"><span class="chip">اصلاح چیدمان F10</span><span class="chip">معکوس F6</span><span class="chip">OCR محلی</span><span class="chip">کلید AI شخصی</span></div>
       </div>
       <div class="hero-art">
-        <img src="site/main.png" width="1180" height="959" alt="TypeFixer main window in Amber Night theme">
+        <div class="window-frame">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="site/main.png" width="1120" height="720" alt="TypeFixer main window in Amber Night theme">
+        </div>
+        <span class="float-badge badge-top" data-lang="en">F10 fixes layout</span>
+        <span class="float-badge badge-top" data-lang="fa" hidden>F10 اصلاح چیدمان</span>
+        <span class="float-badge badge-bottom" data-lang="en">⌁ private by default</span>
+        <span class="float-badge badge-bottom" data-lang="fa" hidden>⌁ خصوصی به‌صورت پیش‌فرض</span>
       </div>
     </div>
   </section>
 
-  <section id="features">
+  <section class="stats" aria-label="TypeFixer at a glance">
+    <div class="wrap stats-grid">
+      <div><strong>9</strong><span data-lang="en">global hotkeys</span><span data-lang="fa" hidden>میان‌بر سراسری</span></div>
+      <div><strong>9</strong><span data-lang="en">OCR languages</span><span data-lang="fa" hidden>زبان OCR</span></div>
+      <div><strong>7 +</strong><span data-lang="en">AI providers &amp; custom</span><span data-lang="fa" hidden>پرووایدر AI و کاستوم</span></div>
+      <div><strong>0</strong><span data-lang="en">telemetry calls</span><span data-lang="fa" hidden>تلمتری</span></div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
     <div class="wrap">
       <div class="section-head" data-lang="en">
-        <div><h2>Everything for everyday text</h2><p>Fast local shortcuts on top of a focused workspace, with privacy as the default.</p></div>
+        <p class="eyebrow">Toolbox</p>
+        <h2>Everything for everyday text.<br>Nothing you didn’t ask for.</h2>
+        <p>Fast local shortcuts on top of a focused workspace, with privacy as the default.</p>
       </div>
       <div class="section-head" data-lang="fa" hidden>
-        <div><h2>هر آنچه برای متن روزمره لازم دارید</h2><p>میان‌برهای محلی و سریع روی یک فضای کار متمرکز، با حریم خصوصی به‌عنوان پیش‌فرض.</p></div>
+        <p class="eyebrow">جعبه‌ابزار</p>
+        <h2>هر آنچه برای متن روزمره لازم دارید.<br>بدون هیچ اضافه‌ای.</h2>
+        <p>میان‌برهای محلی و سریع روی یک فضای کار متمرکز، با حریم خصوصی به‌عنوان پیش‌فرض.</p>
       </div>
-      <div class="grid three" data-lang="en">
-        <article class="card"><div class="ico">10</div><h3>Layout &amp; text</h3><p>Fix Persian/English keyboard layout, reverse text, change case and restore the clipboard after every operation.</p></article>
-        <article class="card"><div class="ico">OCR</div><h3>Local OCR</h3><p>Tesseract 5 with nine language models plus Windows OCR when available — no image leaves your PC.</p></article>
-        <article class="card"><div class="ico">QR</div><h3>Workspace extras</h3><p>QR codes, saved snippets, web search/translation, read-aloud, batch conversion and encrypted backups.</p></article>
-        <article class="card"><div class="ico">⇄</div><h3>Optional encrypted sync</h3><p>Google sign-in and end-to-end encrypted sync through Firestore; Firebase only sees ciphertext.</p></article>
-        <article class="card"><div class="ico">AI</div><h3>AI when you ask</h3><p>Google-account AI, your own provider keys, local Ollama or a custom OpenAI-compatible endpoint. Nothing is sent without consent.</p></article>
-        <article class="card"><div class="ico">◐</div><h3>Two themes, two languages</h3><p>Amber Night or Paper &amp; Ink, Persian RTL or English LTR, with adjustable font scale.</p></article>
+      <div class="bento" data-lang="en">
+        <article class="feature-card feature-wide">
+          <span class="feature-num">01</span>
+          <div class="feature-icon accent">⇄</div>
+          <h3>Layout &amp; text, fixed.</h3>
+          <p>Turn mistyped Persian/English into the text you meant. Fix the keyboard layout, reverse text, change case and restore the clipboard after every action.</p>
+          <div class="keys"><kbd>F10</kbd><kbd>F6</kbd><kbd>Shift + F10</kbd></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">02</span>
+          <div class="feature-icon info">◎</div>
+          <h3>Local OCR</h3>
+          <p>Tesseract 5 with nine language models plus Windows OCR when available. No image leaves your PC.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">03</span>
+          <div class="feature-icon accent">✦</div>
+          <h3>Workspace extras</h3>
+          <p>QR codes, saved snippets, web search and translation, read-aloud, batch conversion and encrypted backups.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">04</span>
+          <div class="feature-icon info">☁</div>
+          <h3>Optional private sync</h3>
+          <p>Google sign-in and end-to-end encrypted sync through Firestore. The service only sees ciphertext.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">05</span>
+          <div class="feature-icon warning">✧</div>
+          <h3>AI on your terms</h3>
+          <p>Google-account AI, your own keys, local Ollama or a custom OpenAI-compatible endpoint. Nothing is sent without consent.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">06</span>
+          <div class="feature-icon info">◐</div>
+          <h3>Two themes, two languages</h3>
+          <p>Amber Night or Paper &amp; Ink, Persian RTL or English LTR, adjustable font scale and a tray-first background mode.</p>
+        </article>
       </div>
-      <div class="grid three" data-lang="fa" hidden>
-        <article class="card"><div class="ico">۱۰</div><h3>چیدمان و متن</h3><p>اصلاح چیدمان فارسی/انگلیسی، معکوس‌سازی، تغییر بزرگی حروف و بازگردانی کلیپ‌بورد پس از هر عملیات.</p></article>
-        <article class="card"><div class="ico">OCR</div><h3>OCR محلی</h3><p>موتور Tesseract 5 با ۹ مدل زبانی و Windows OCR در صورت نصب بستهٔ زبان؛ هیچ تصویری از رایانه خارج نمی‌شود.</p></article>
-        <article class="card"><div class="ico">QR</div><h3>ابزارهای فضای کار</h3><p>کد QR، متن‌های پرتکرار، جستجو/ترجمهٔ وب، خواندن با صدا، تبدیل دسته‌ای و پشتیبان‌گیری رمزگذاری‌شده.</p></article>
-        <article class="card"><div class="ico">⇄</div><h3>همگام‌سازی رمزگذاری‌شده</h3><p>ورود با Google و همگام‌سازی سرتاسری روی Firestore؛ Firebase فقط دادهٔ رمزشده را می‌بیند.</p></article>
-        <article class="card"><div class="ico">AI</div><h3>هوش مصنوعی با اجازهٔ شما</h3><p>هوش مصنوعی با حساب Google، کلید شخصی، Ollama محلی یا سرویس OpenAI-compatible کاستوم؛ بدون رضایت چیزی ارسال نمی‌شود.</p></article>
-        <article class="card"><div class="ico">◐</div><h3>دو تم، دو زبان</h3><p>«شب کهربایی» یا «کاغذ و مرکب»، فارسی راست‌به‌چپ یا انگلیسی چپ‌به‌راست، با اندازهٔ فونت قابل تنظیم.</p></article>
+      <div class="bento" data-lang="fa" hidden>
+        <article class="feature-card feature-wide">
+          <span class="feature-num">۰۱</span>
+          <div class="feature-icon accent">⇄</div>
+          <h3>چیدمان و متن، درست.</h3>
+          <p>فارسی/انگلیسیِ اشتباه‌تایپ‌شده را به همان متنی که می‌خواستید تبدیل کنید: اصلاح چیدمان، معکوس‌سازی، تغییر بزرگی حروف و بازگردانی کلیپ‌بورد پس از هر عملیات.</p>
+          <div class="keys"><kbd>F10</kbd><kbd>F6</kbd><kbd>Shift + F10</kbd></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">۰۲</span>
+          <div class="feature-icon info">◎</div>
+          <h3>OCR محلی</h3>
+          <p>موتور Tesseract 5 با ۹ مدل زبانی و Windows OCR در صورت نصب بستهٔ زبان. هیچ تصویری از رایانه خارج نمی‌شود.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">۰۳</span>
+          <div class="feature-icon accent">✦</div>
+          <h3>ابزارهای فضای کار</h3>
+          <p>کد QR، متن‌های پرتکرار، جستجو و ترجمهٔ وب، خواندن با صدا، تبدیل دسته‌ای و پشتیبان‌گیری رمزگذاری‌شده.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">۰۴</span>
+          <div class="feature-icon info">☁</div>
+          <h3>همگام‌سازی خصوصی اختیاری</h3>
+          <p>ورود با Google و همگام‌سازی سرتاسری رمزگذاری‌شده روی Firestore. سرویس فقط دادهٔ رمزشده را می‌بیند.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">۰۵</span>
+          <div class="feature-icon warning">✧</div>
+          <h3>هوش مصنوعی با اجازهٔ شما</h3>
+          <p>هوش مصنوعی با حساب Google، کلید شخصی، Ollama محلی یا سرویس OpenAI-compatible کاستوم. بدون رضایت چیزی ارسال نمی‌شود.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">۰۶</span>
+          <div class="feature-icon info">◐</div>
+          <h3>دو تم، دو زبان</h3>
+          <p>«شب کهربایی» یا «کاغذ و مرکب»، فارسی راست‌به‌چپ یا انگلیسی چپ‌به‌راست، اندازهٔ فونت قابل تنظیم و اجرای پس‌زمینه در سینی.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="screens">
+  <section id="screens" class="section section-alt">
     <div class="wrap">
       <div class="section-head" data-lang="en">
-        <div><h2>Designed to disappear into your workflow</h2><p>Dark, calm and keyboard-first. A quick look at the main windows.</p></div>
+        <p class="eyebrow">A closer look</p>
+        <h2>Designed to disappear<br>into your workflow.</h2>
+        <p>Dark, calm and keyboard-first. Choose a window to preview it.</p>
       </div>
       <div class="section-head" data-lang="fa" hidden>
-        <div><h2>طراحی‌شده برای محو شدن در جریان کار</h2><p>تیره، آرام و مبتنی بر صفحه‌کلید. نگاهی سریع به پنجره‌های اصلی.</p></div>
+        <p class="eyebrow">نگاهی نزدیک‌تر</p>
+        <h2>طراحی‌شده برای محو شدن<br>در جریان کار.</h2>
+        <p>تیره، آرام و مبتنی بر صفحه‌کلید. یک پنجره را برای پیش‌نمایش انتخاب کنید.</p>
       </div>
-      <div class="shots">
-        <figure class="shot wide"><img src="site/main.png" width="1180" height="959" alt="Main window"><figcaption data-lang="en">Main workspace — Amber Night</figcaption><figcaption data-lang="fa" hidden>فضای کار اصلی — شب کهربایی</figcaption></figure>
-        <figure class="shot"><img src="site/ocr.png" width="900" height="863" alt="OCR window"><figcaption data-lang="en">Local OCR with language detection</figcaption><figcaption data-lang="fa" hidden>OCR محلی با تشخیص زبان</figcaption></figure>
-        <figure class="shot"><img src="site/ai.png" width="860" height="903" alt="AI assistant"><figcaption data-lang="en">AI assistant — optional and consent-based</figcaption><figcaption data-lang="fa" hidden>دستیار هوش مصنوعی — اختیاری و با رضایت</figcaption></figure>
-        <figure class="shot"><img src="site/cloud.png" width="860" height="940" alt="Account and sync"><figcaption data-lang="en">Account &amp; encrypted sync</figcaption><figcaption data-lang="fa" hidden>حساب و همگام‌سازی رمزگذاری‌شده</figcaption></figure>
-        <figure class="shot"><img src="site/settings.png" width="900" height="718" alt="Settings"><figcaption data-lang="en">Settings — shortcuts, theme and language</figcaption><figcaption data-lang="fa" hidden>تنظیمات — میان‌برها، تم و زبان</figcaption></figure>
-        <figure class="shot"><img src="site/batch.png" width="900" height="919" alt="Batch conversion"><figcaption data-lang="en">Batch file conversion</figcaption><figcaption data-lang="fa" hidden>تبدیل دسته‌ای فایل‌ها</figcaption></figure>
+      <div class="gallery" data-gallery>
+        <div class="gallery-stage">
+          <img id="galleryImage" src="site/main.png" width="1120" height="720" alt="TypeFixer main workspace">
+          <p class="gallery-caption" id="galleryCaption" data-lang="en">Main workspace — Amber Night</p>
+          <p class="gallery-caption" id="galleryCaptionFa" data-lang="fa" hidden>فضای کار اصلی — شب کهربایی</p>
+        </div>
+        <div class="gallery-tabs" role="tablist" aria-label="Screenshots">
+          <button class="gallery-tab active" type="button" role="tab" aria-selected="true" data-src="site/main.png" data-alt="TypeFixer main workspace" data-en="Main workspace — Amber Night" data-fa="فضای کار اصلی — شب کهربایی">
+            <span data-lang="en">Workspace</span><span data-lang="fa" hidden>فضای کار</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-src="site/ocr.png" data-alt="Local OCR window" data-en="Local OCR with language detection" data-fa="OCR محلی با تشخیص زبان">
+            <span data-lang="en">Local OCR</span><span data-lang="fa" hidden>OCR محلی</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-src="site/ai.png" data-alt="AI assistant window" data-en="AI assistant — optional and consent-based" data-fa="دستیار هوش مصنوعی — اختیاری و با رضایت">
+            <span data-lang="en">AI assistant</span><span data-lang="fa" hidden>دستیار AI</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-src="site/cloud.png" data-alt="Account and encrypted sync" data-en="Account &amp; encrypted sync" data-fa="حساب و همگام‌سازی رمزگذاری‌شده">
+            <span data-lang="en">Account &amp; sync</span><span data-lang="fa" hidden>حساب و همگام‌سازی</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-src="site/settings.png" data-alt="Settings window" data-en="Settings — shortcuts, theme and language" data-fa="تنظیمات — میان‌برها، تم و زبان">
+            <span data-lang="en">Settings</span><span data-lang="fa" hidden>تنظیمات</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-src="site/batch.png" data-alt="Batch conversion window" data-en="Batch file conversion" data-fa="تبدیل دسته‌ای فایل‌ها">
+            <span data-lang="en">Batch</span><span data-lang="fa" hidden>تبدیل دسته‌ای</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="download">
-    <div class="wrap download">
-      <div class="dl-card">
-        <div data-lang="en">
-          <p class="eyebrow">Get TypeFixer</p>
-          <h2>One small download.<br>No account required.</h2>
-          <p>Grab the latest release from GitHub. The portable build is a single self-contained executable; the installer is per-user and needs no administrator rights. The app can check for updates itself, with a signed manifest and SHA-256 verification.</p>
-          <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">Open latest release</a>
-        </div>
-        <div data-lang="fa" hidden>
-          <p class="eyebrow">دریافت TypeFixer</p>
-          <h2>یک دانلود کوچک.<br>بدون نیاز به حساب.</h2>
-          <p>آخرین نسخه را از گیت‌هاب بگیرید. نسخهٔ پرتابل یک فایل اجرایی مستقل است؛ نصب‌کننده تک‌کاربره است و به دسترسی ادمین نیاز ندارد. برنامه خودش هم می‌تواند به‌روزرسانی را با مانیفست امضاشده و بررسی SHA-256 دریافت کند.</p>
-          <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">باز کردن آخرین انتشار</a>
-        </div>
+  <section id="download" class="section">
+    <div class="wrap download-grid">
+      <div class="download-copy" data-lang="en">
+        <p class="eyebrow">Get TypeFixer</p>
+        <h2>One small download.<br>No account required.</h2>
+        <p>Grab the latest release from GitHub. The portable build is a single self-contained executable; the installer is per-user and needs no administrator rights. The app can check for updates itself with a signed manifest and SHA-256 verification.</p>
+        <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">Open latest release <span aria-hidden="true">→</span></a>
       </div>
-      <div class="dl-list" data-lang="en">
-        <a class="dl-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest"><code>TypeFixer-*-win64-setup.exe</code><span>Installer</span></a>
-        <a class="dl-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest"><code>TypeFixer-*-win64-portable.zip</code><span>Portable</span></a>
-        <a class="dl-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest"><code>update.json + .sig</code><span>Signed manifest</span></a>
-        <p class="note">Windows 10 (19041+) or Windows 11, x64. Packages are currently unsigned for Authenticode, so SmartScreen may warn; release hashes are published in <code>SHA256SUMS.txt</code>.</p>
+      <div class="download-copy" data-lang="fa" hidden>
+        <p class="eyebrow">دریافت TypeFixer</p>
+        <h2>یک دانلود کوچک.<br>بدون نیاز به حساب.</h2>
+        <p>آخرین نسخه را از گیت‌هاب بگیرید. نسخهٔ پرتابل یک فایل اجرایی مستقل است؛ نصب‌کننده تک‌کاربره است و به دسترسی ادمین نیاز ندارد. برنامه خودش هم می‌تواند به‌روزرسانی را با مانیفست امضاشده و بررسی SHA-256 دریافت کند.</p>
+        <a class="btn primary" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">باز کردن آخرین انتشار <span aria-hidden="true">←</span></a>
       </div>
-      <div class="dl-list" data-lang="fa" hidden>
-        <a class="dl-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest"><code>TypeFixer-*-win64-setup.exe</code><span>نصب‌کننده</span></a>
-        <a class="dl-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest"><code>TypeFixer-*-win64-portable.zip</code><span>پرتابل</span></a>
-        <a class="dl-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest"><code>update.json + .sig</code><span>مانیفست امضاشده</span></a>
-        <p class="note">ویندوز ۱۰ (۱۹۰۴۱+) یا ویندوز ۱۱، x64. بسته‌ها فعلاً امضای Authenticode ندارند، بنابراین SmartScreen ممکن است هشدار دهد؛ هش‌ها در <code>SHA256SUMS.txt</code> منتشر می‌شوند.</p>
+      <div class="download-list">
+        <a class="download-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">
+          <span class="dl-icon">↓</span>
+          <span><strong data-lang="en">Installer</strong><strong data-lang="fa" hidden>نصب‌کننده</strong><small>TypeFixer-*-win64-setup.exe</small></span>
+          <span class="dl-meta" data-lang="en">.exe</span><span class="dl-meta" data-lang="fa" hidden>exe.</span>
+        </a>
+        <a class="download-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">
+          <span class="dl-icon">⇩</span>
+          <span><strong data-lang="en">Portable</strong><strong data-lang="fa" hidden>پرتابل</strong><small>TypeFixer-*-win64-portable.zip</small></span>
+          <span class="dl-meta">.zip</span>
+        </a>
+        <a class="download-row" href="https://github.com/PhoenixShh/TypeFixer/releases/latest">
+          <span class="dl-icon">✓</span>
+          <span><strong data-lang="en">Signed manifest</strong><strong data-lang="fa" hidden>مانیفست امضاشده</strong><small>update.json + update.json.sig</small></span>
+          <span class="dl-meta">RSA</span>
+        </a>
+        <p class="note" data-lang="en">Windows 10 (19041+) or Windows 11, x64. Packages are currently unsigned for Authenticode, so SmartScreen may warn; release hashes are published in <code>SHA256SUMS.txt</code>.</p>
+        <p class="note" data-lang="fa" hidden>ویندوز ۱۰ (۱۹۰۴۱+) یا ویندوز ۱۱، x64. بسته‌ها فعلاً امضای Authenticode ندارند، بنابراین SmartScreen ممکن است هشدار دهد؛ هش‌ها در <code>SHA256SUMS.txt</code> منتشر می‌شوند.</p>
       </div>
     </div>
   </section>
 
-  <section id="privacy">
-    <div class="wrap grid two">
-      <div>
-        <div data-lang="en">
-          <p class="eyebrow">Privacy first</p>
-          <h2>Your text stays yours.</h2>
-          <p class="lead">Conversions, OCR, read-aloud, backups and batch tools run entirely on your device. TypeFixer has no telemetry and no analytics.</p>
-          <p class="note"><a href="privacy.html">Read the full privacy policy →</a></p>
-        </div>
-        <div data-lang="fa" hidden>
-          <p class="eyebrow">حریم خصوصی، اول</p>
-          <h2>متن شما متعلق به خودتان است.</h2>
-          <p class="lead">تبدیل‌ها، OCR، خواندن با صدا، پشتیبان‌گیری و ابزارهای دسته‌ای کاملاً روی دستگاه شما اجرا می‌شوند. TypeFixer هیچ تلمتری یا تحلیل آماری ندارد.</p>
-          <p class="note"><a href="privacy.html">خواندن سیاست کامل حریم خصوصی ←</a></p>
-        </div>
+  <section class="section privacy-band">
+    <div class="wrap privacy-grid">
+      <div data-lang="en">
+        <p class="eyebrow">Privacy first</p>
+        <h2>Your text stays yours.</h2>
+        <p class="lead">Conversions, OCR, read-aloud, backups and batch tools run entirely on your device. TypeFixer has no telemetry and no analytics.</p>
+        <a class="text-link" href="privacy.html">Read the full privacy policy →</a>
       </div>
-      <ul class="privacy-list">
-        <li data-lang="en">Network access only when you open a search/translation, check updates, or explicitly use optional cloud/AI features.</li>
-        <li data-lang="fa" hidden>دسترسی شبکه فقط وقتی جستجو/ترجمه را باز می‌کنید، به‌روزرسانی را بررسی می‌کنید یا صریحاً از قابلیت‌های ابری/AI استفاده می‌کنید.</li>
-        <li data-lang="en">API keys stay in Windows DPAPI storage per provider; sync data is encrypted before it leaves your PC.</li>
-        <li data-lang="fa" hidden>کلیدهای API جداگانه با DPAPI ویندوز روی دستگاه می‌مانند؛ دادهٔ همگام‌سازی پیش از خروج از رایانه رمزگذاری می‌شود.</li>
-        <li data-lang="en">Updates use a pinned RSA-PSS key; every package is checked by size and SHA-256 before install.</li>
-        <li data-lang="fa" hidden>به‌روزرسانی‌ها با کلید RSA-PSS پین‌شده امضا می‌شوند؛ اندازه و SHA-256 هر بسته پیش از نصب بررسی می‌شود.</li>
-        <li data-lang="en">Report security issues privately through GitHub Security Advisories.</li>
-        <li data-lang="fa" hidden>گزارش مشکلات امنیتی را از طریق GitHub Security Advisories خصوصی بفرستید.</li>
+      <div data-lang="fa" hidden>
+        <p class="eyebrow">حریم خصوصی، اول</p>
+        <h2>متن شما متعلق به خودتان است.</h2>
+        <p class="lead">تبدیل‌ها، OCR، خواندن با صدا، پشتیبان‌گیری و ابزارهای دسته‌ای کاملاً روی دستگاه شما اجرا می‌شوند. TypeFixer هیچ تلمتری یا تحلیل آماری ندارد.</p>
+        <a class="text-link" href="privacy.html">مطالعهٔ سیاست کامل حریم خصوصی ←</a>
+      </div>
+      <ul class="privacy-points">
+        <li data-lang="en"><strong>Local by default.</strong> No account, no cloud, no tracking.</li>
+        <li data-lang="fa" hidden><strong>محلی به‌صورت پیش‌فرض.</strong> بدون حساب، بدون ابر، بدون ردیابی.</li>
+        <li data-lang="en"><strong>Consent for every request.</strong> AI and sync are opt-in and explicit.</li>
+        <li data-lang="fa" hidden><strong>رضایت برای هر درخواست.</strong> AI و همگام‌سازی اختیاری و صریح‌اند.</li>
+        <li data-lang="en"><strong>Secrets stay local.</strong> API keys are protected with Windows DPAPI.</li>
+        <li data-lang="fa" hidden><strong>رازها محلی می‌مانند.</strong> کلیدهای API با DPAPI ویندوز محافظت می‌شوند.</li>
+        <li data-lang="en"><strong>Open and verifiable.</strong> MIT-licensed source, signed update manifests and public hashes.</li>
+        <li data-lang="fa" hidden><strong>باز و قابل راستی‌آزمایی.</strong> سورس با مجوز MIT، مانیفست امضاشده و هش‌های عمومی.</li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <span data-lang="en">Built by <a href="https://github.com/PhoenixShh">PhoenixDev</a> · MIT License · </span>
-      <span data-lang="fa" hidden>ساختهٔ <a href="https://github.com/PhoenixShh">PhoenixDev</a> · مجوز MIT · </span>
-      <a href="https://github.com/PhoenixShh/TypeFixer/releases/latest" data-lang="en">Releases</a><a href="https://github.com/PhoenixShh/TypeFixer/releases/latest" data-lang="fa" hidden>انتشارها</a>
-      <span data-lang="en"> · </span><span data-lang="fa" hidden> · </span>
-      <a href="privacy.html" data-lang="en">Privacy</a><a href="privacy.html" data-lang="fa" hidden>حریم خصوصی</a>
-      <span data-lang="en"> · </span><span data-lang="fa" hidden> · </span>
-      <a href="https://github.com/PhoenixShh/TypeFixer" data-lang="en">GitHub</a><a href="https://github.com/PhoenixShh/TypeFixer" data-lang="fa" hidden>گیت‌هاب</a>
-    </div>
-    <div class="note" data-lang="en">© 2026 PhoenixDev</div>
-    <div class="note" data-lang="fa" hidden>© ۲۰۲۶ PhoenixDev</div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <a class="brand" href="./" aria-label="TypeFixer home">
+      <img src="site/icon-256.png" alt="" width="32" height="32">
+      <span class="brand-text"><strong>TypeFixer</strong></span>
+    </a>
+    <p class="footer-note" data-lang="en">Built by <a href="https://github.com/PhoenixShh" rel="noopener">PhoenixDev</a> · MIT License · © 2026</p>
+    <p class="footer-note" data-lang="fa" hidden>ساختهٔ <a href="https://github.com/PhoenixShh" rel="noopener">PhoenixDev</a> · مجوز MIT · © ۲۰۲۶</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/PhoenixShh/TypeFixer/releases" rel="noopener">Releases</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/PhoenixShh/TypeFixer/blob/main/SECURITY.md" rel="noopener">Security</a>
+      <a href="https://github.com/PhoenixShh/TypeFixer" rel="noopener">GitHub</a>
+    </nav>
   </div>
 </footer>
 </body>

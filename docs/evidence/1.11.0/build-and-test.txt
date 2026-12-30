@@ -1,0 +1,43 @@
+TypeFixer 1.11.0 - build and test evidence
+
+Test environment: Windows 11 x64, .NET SDK 10.0.405, Node.js v24.24.0, PowerShell 5.1.
+
+Build pipeline:
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1 -SignMode none -RequireUpdateSignature -RequireFirebase -ReleaseNotesFile docs/release-notes.md -FirebaseConfig <private>/firebase.local.json -UpdateSignKeyFile <private>/signing.local.update-key.txt
+- Build succeeded; installer compiled with Inno Setup 6 (28/906 sec).
+- UPDATE_MANIFEST_SIGNATURE=VALID
+- Packages: TypeFixer-1.11.0-win64-setup.exe, TypeFixer-1.11.0-win64-portable.zip, update.json, update.json.sig, SHA256SUMS.txt, SIGNING.txt.
+
+Unit tests:
+dotnet test tests/TypeFlow.Tests/TypeFlow.Tests.csproj -c Release --no-build --nologo
+Passed! - Failed: 0, Passed: 161, Skipped: 0, Total: 161
+
+New tests in ReleaseHardeningTests:
+- StartupArgsBuildAndParseQuotedRunValues
+- AppCheckProviderExchangesOnceAndCachesToken
+- FirestoreRequestsSendAppCheckHeader
+- GoogleSignInUsesRedirectUriAndSendsAppCheckWithRetry
+
+Firebase function tests:
+node --check firebase/functions/index.js
+node --test firebase/functions/appcheck.test.js
+tests 5, pass 5, fail 0
+
+Manifest verification:
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging/sign-update.ps1 -Action verify -Manifest dist/update.json -Signature dist/update.json.sig
+UPDATE_MANIFEST_SIGNATURE=VALID
+
+Dependency audit:
+dotnet list TypeFlow.slnx package --vulnerable --include-transitive
+- TypeFlow.App: no vulnerable packages
+- TypeFlow.Core: no vulnerable packages
+- TypeFlow.Tests: no vulnerable packages
+npm audit --omit=dev (firebase/functions, after uuid override and lockfile)
+found 0 vulnerabilities
+
+Background startup test (packaged portable exe, docs/evidence/1.11.0/startup.txt):
+first_alive=True
+startup_visible_windows=0
+second_exited=True
+after_second_visible_windows=2
+STARTUP_TEST_PASS

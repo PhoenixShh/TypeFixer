@@ -131,10 +131,11 @@ public sealed class FirestoreRestClient
     private const int TimeoutSeconds = 30;
     private readonly FirebaseClientConfig _config;
     private readonly HttpClient _http;
+    private readonly FirebaseAppCheckProvider _appCheck;
     private readonly string _baseUrl;
     private readonly string _documentNamePrefix;
 
-    public FirestoreRestClient(FirebaseClientConfig config, HttpMessageHandler? handler = null)
+    public FirestoreRestClient(FirebaseClientConfig config, HttpMessageHandler? handler = null, FirebaseAppCheckProvider? appCheck = null)
     {
         _config = config ?? throw new ArgumentNullException(nameof(config));
         if (!config.IsConfigured)
@@ -144,14 +145,32 @@ public sealed class FirestoreRestClient
         _baseUrl = $"https://firestore.googleapis.com/v1/projects/{Uri.EscapeDataString(config.ProjectId)}/databases/{database}/documents";
         _http = FirebaseHttp.CreateClient(handler, TimeSpan.FromSeconds(TimeoutSeconds));
         _http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", FirebaseHttp.UserAgent);
+        _appCheck = appCheck ?? new FirebaseAppCheckProvider(config, handler);
     }
 
     public async Task<FirestoreDocument?> GetDocumentAsync(string documentPath, string idToken, CancellationToken cancellationToken = default)
     {
         string clean = ValidatePath(documentPath);
-        using var request = new HttpRequestMessage(HttpMethod.Get, _baseUrl + "/" + EscapePath(clean));
-        AddAuth(request, idToken);
-        (int status, byte[] body) = await SendAsync(request, MaxResponseBytes, cancellationToken).ConfigureAwait(false);
+        string? appCheckToken = await _appCheck.TryGetTokenAsync(false, cancellationToken).ConfigureAwait(false);
+        int status;
+        byte[] body;
+        for (int attempt = 0; ; attempt++)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, _baseUrl + "/" + EscapePath(clean));
+            AddAuth(request, idToken);
+            if (!string.IsNullOrWhiteSpace(appCheckToken))
+                request.Headers.TryAddWithoutValidation("X-Firebase-AppCheck", appCheckToken);
+            (status, body) = await SendAsync(request, MaxResponseBytes, cancellationToken).ConfigureAwait(false);
+            if (status == 401 && IsAppCheckRejection(body))
+            {
+                if (attempt == 0)
+                {
+                    appCheckToken = await _appCheck.TryGetTokenAsync(true, cancellationToken).ConfigureAwait(false);
+                    if (!string.IsNullOrWhiteSpace(appCheckToken)) continue;
+                }
+            }
+            break;
+        }
         if (status == 404) return null;
         if (status == 401 || status == 403 || status == 429 || status >= 500)
             throw CreateApiException(status, body);
@@ -210,13 +229,30 @@ public sealed class FirestoreRestClient
         byte[] payload = JsonSerializer.SerializeToUtf8Bytes(new Dictionary<string, object?> { ["writes"] = writeObjects });
         if (payload.Length > MaxCommitBytes)
             throw new ArgumentException("The Firestore commit payload is too large.");
-        using var request = new HttpRequestMessage(HttpMethod.Post, _baseUrl + ":commit")
+        string? appCheckToken = await _appCheck.TryGetTokenAsync(false, cancellationToken).ConfigureAwait(false);
+        int status;
+        byte[] body;
+        for (int attempt = 0; ; attempt++)
         {
-            Content = new ByteArrayContent(payload)
-        };
-        request.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
-        AddAuth(request, idToken);
-        (int status, byte[] body) = await SendAsync(request, MaxResponseBytes, cancellationToken).ConfigureAwait(false);
+            using var request = new HttpRequestMessage(HttpMethod.Post, _baseUrl + ":commit")
+            {
+                Content = new ByteArrayContent(payload)
+            };
+            request.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+            AddAuth(request, idToken);
+            if (!string.IsNullOrWhiteSpace(appCheckToken))
+                request.Headers.TryAddWithoutValidation("X-Firebase-AppCheck", appCheckToken);
+            (status, body) = await SendAsync(request, MaxResponseBytes, cancellationToken).ConfigureAwait(false);
+            if (status == 401 && IsAppCheckRejection(body))
+            {
+                if (attempt == 0)
+                {
+                    appCheckToken = await _appCheck.TryGetTokenAsync(true, cancellationToken).ConfigureAwait(false);
+                    if (!string.IsNullOrWhiteSpace(appCheckToken)) continue;
+                }
+            }
+            break;
+        }
         if (status != 200)
             throw CreateApiException(status, body);
         try
@@ -264,6 +300,12 @@ public sealed class FirestoreRestClient
     {
         if (string.IsNullOrWhiteSpace(idToken)) throw new ArgumentException("An ID token is required.", nameof(idToken));
         request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + idToken);
+    }
+
+    private static bool IsAppCheckRejection(byte[] body)
+    {
+        string reason = (FirebaseHttp.TryReadError(body) ?? string.Empty).ToLowerInvariant();
+        return reason.Contains("app check") || reason.Contains("app_check") || reason.Contains("appcheck");
     }
 
     private static string ValidatePath(string path)

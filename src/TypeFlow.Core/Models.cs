@@ -64,6 +64,7 @@ public sealed class AppSettings
     public double IndicatorsY { get; set; } = double.NaN;
     public bool IsFirstTimeUsage { get; set; } = true;
     public bool RunAtStartup { get; set; }
+    public bool ShowDesktopNotifications { get; set; }
     public bool ReverseSpecialMode { get; set; }
     public string TranslateToLang { get; set; } = "fa";
     public bool TranslateBiDirectional { get; set; } = true;

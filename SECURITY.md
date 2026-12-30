@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---|---|
-| 1.10.x | Yes |
-| < 1.10 | No (upgrade to the latest release) |
+| 1.11.x | Yes |
+| 1.10.x | Security fixes only |
 
 ## Reporting a vulnerability
 
@@ -30,8 +30,9 @@ a malicious local administrator, and social engineering.
 ## Secret handling
 
 Build-time configuration (`packaging/firebase.local.json`), signing private
-keys (`packaging/signing.local.*`), and `firebase/.firebaserc` are local and
-must never be committed. The repository publishes no application secrets.
-The App Check debug token and Firebase web API key used by configured builds
-are client identifiers, not server credentials; the OAuth client secret and
-update signing private key remain private.
+keys (`packaging/signing.local.*`), `firebase/.firebaserc`, and local GitHub
+token files (`.gh-token*`) are local and must never be committed. The
+repository publishes no application secrets. The App Check debug token,
+Firebase web API key, and desktop OAuth client secret used by configured
+builds are client-side identifiers embedded in the built app, not server
+credentials; the update signing private key remains private.

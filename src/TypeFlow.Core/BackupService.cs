@@ -53,22 +53,17 @@ public sealed class BackupPayload
 }
 
 /// <summary>
-/// Portable encrypted backup format (.tfbak; legacy .lnbak files remain restorable).
-/// Password mode uses PBKDF2-SHA256 + AES-256-GCM (cross-machine); DPAPI mode protects with the
-/// current Windows user (same-machine only).
+/// Portable encrypted backup format (.tfbak). Password mode uses PBKDF2-SHA256 + AES-256-GCM
+/// (cross-machine); DPAPI mode protects with the current Windows user (same-machine only).
 /// </summary>
 public static class BackupService
 {
     public const string FormatId = "typefixer-backup";
-    public const string LegacyFormatId = "typefixer-backup";
-    public const string OldestFormatId = "typeflow-backup";
     public const int CurrentVersion = 1;
     public const int DefaultIterations = 600_000;
 
     public static bool IsSupportedFormat(string? format) =>
-        string.Equals(format, FormatId, StringComparison.Ordinal) ||
-        string.Equals(format, LegacyFormatId, StringComparison.Ordinal) ||
-        string.Equals(format, OldestFormatId, StringComparison.Ordinal);
+        string.Equals(format, FormatId, StringComparison.Ordinal);
     public const int MinIterations = 100_000;
     public const int MaxIterations = 2_000_000;
     public const int MinPasswordLength = 8;
@@ -79,11 +74,6 @@ public static class BackupService
     private const int TagSize = 16;
 
     private static readonly byte[] DpapiEntropy = Encoding.UTF8.GetBytes("TypeFixer.Backup.v1");
-    private static readonly byte[][] LegacyDpapiEntropies =
-    {
-        Encoding.UTF8.GetBytes("TypeFixer.Backup.v1"),
-        Encoding.UTF8.GetBytes("TypeFlow.Backup.v1")
-    };
     private static readonly JsonSerializerOptions EnvelopeJson = new() { WriteIndented = true };
     private static readonly JsonSerializerOptions PayloadJson = new()
     {
@@ -276,25 +266,10 @@ public static class BackupService
             {
                 plain = Dpapi.Unprotect(blob, DpapiEntropy);
             }
-            catch
+            catch (Exception ex)
             {
-                byte[]? decrypted = null;
-                foreach (byte[] entropy in LegacyDpapiEntropies)
-                {
-                    try
-                    {
-                        decrypted = Dpapi.Unprotect(blob, entropy);
-                        break;
-                    }
-                    catch
-                    {
-                        // Try the next pre-rename entropy.
-                    }
-                }
-                if (decrypted is null)
-                    throw new BackupException(BackupError.WrongPasswordOrCorrupt,
-                        "Backup cannot be decrypted for this Windows user.");
-                plain = decrypted;
+                throw new BackupException(BackupError.WrongPasswordOrCorrupt,
+                    "Backup cannot be decrypted for this Windows user.", ex);
             }
         }
         else

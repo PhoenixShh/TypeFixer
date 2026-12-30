@@ -24,13 +24,14 @@ param(
     [switch]$RequireUpdateSignature,
     [string]$ReleaseNotes = "",
     [string]$ReleaseNotesFile = "",
-    [string]$FirebaseConfig = ""
+    [string]$FirebaseConfig = "",
+    [switch]$RequireFirebase
 )
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$version = "1.10.3"
+$version = "1.11.0"
 if (-not $ReleaseNotes -and $ReleaseNotesFile) {
     $notesPath = if ([System.IO.Path]::IsPathRooted($ReleaseNotesFile)) { $ReleaseNotesFile } else { Join-Path $root $ReleaseNotesFile }
     if (-not (Test-Path -LiteralPath $notesPath)) { throw "Release notes file not found: $notesPath" }
@@ -104,6 +105,12 @@ if ($env:TYPEFIXER_FIREBASE_FUNCTIONS_DEPLOYED) {
 }
 if ($env:TYPEFIXER_FIREBASE_APPCHECK_APP_ID) { $fbConfig.AppCheckAppId = $env:TYPEFIXER_FIREBASE_APPCHECK_APP_ID }
 if ($env:TYPEFIXER_FIREBASE_APPCHECK_DEBUG_TOKEN) { $fbConfig.AppCheckDebugToken = $env:TYPEFIXER_FIREBASE_APPCHECK_DEBUG_TOKEN }
+$firebaseSignInReady = [bool]$fbConfig.ProjectId -and [bool]$fbConfig.ApiKey -and [bool]$fbConfig.GoogleClientId
+$firebaseAppCheckReady = $firebaseSignInReady -and [bool]$fbConfig.AppCheckAppId -and [bool]$fbConfig.AppCheckDebugToken
+Write-Host ("Firebase config presence: sign-in=" + $firebaseSignInReady + " clientSecret=" + [bool]$fbConfig.GoogleClientSecret + " appCheck=" + $firebaseAppCheckReady + " functionsDeployed=" + ($fbConfig.FunctionsDeployed -eq "true"))
+if ($RequireFirebase -and -not $firebaseSignInReady) {
+    throw "Firebase sign-in configuration is incomplete (projectId, apiKey and googleClientId are required). Provide -FirebaseConfig or the TYPEFIXER_FIREBASE_* variables."
+}
 $firebaseProps = @(
     ("-p:FirebaseProjectId=" + $fbConfig.ProjectId),
     ("-p:FirebaseApiKey=" + $fbConfig.ApiKey),

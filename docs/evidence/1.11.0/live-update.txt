@@ -1,0 +1,4 @@
+TypeFixer 1.11.0 - live update test
+
+Status: pending publication of v1.11.0.
+After the release is published, the UpdateClient harness will fetch releases/latest/download/update.json from GitHub, verify the RSA-PSS signature, download the 1.11.0 installer and compare its size/SHA-256. Results will be recorded here.

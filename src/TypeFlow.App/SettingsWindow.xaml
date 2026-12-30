@@ -143,6 +143,7 @@
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <CheckBox x:Name="ChkStartup" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkStartup}"/>
+                                <CheckBox x:Name="ChkDesktopNotifications" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkDesktopNotifications}" Margin="0,6,0,0"/>
                                 <CheckBox x:Name="ChkSplash" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkSplash}" Margin="0,6,0,0"/>
                                 <CheckBox x:Name="ChkIndicators" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkIndicators}" Margin="0,6,0,0"/>
                                 <CheckBox x:Name="ChkMarker" Style="{StaticResource DarkCheck}" Content="{DynamicResource ChkMarker}" Margin="0,6,0,0"/>

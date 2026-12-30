@@ -1,0 +1,17 @@
+TypeFixer 1.11.0 - background startup and second-instance test
+
+Exe: dist/portable/TypeFixer-1.11.0-win64-portable/TypeFixer.exe (configured build)
+Data dir: temporary work/startup-test-data
+
+Observed:
+first_alive=True
+startup_visible_windows=0
+second_exited=True
+after_second_visible_windows=2
+after_second_titles= | TypeFixer - ...
+STARTUP_TEST_PASS
+
+What it proves:
+- Launching with --startup keeps the process alive with zero visible main windows.
+- A manual second launch exits after signalling the running instance.
+- The running instance then shows its main window instead of presenting an "already running" dialog.

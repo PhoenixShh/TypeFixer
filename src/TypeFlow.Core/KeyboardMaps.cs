@@ -4,13 +4,10 @@ using System.Text.Json;
 namespace TypeFlow.Core;
 
 /// <summary>
-/// Keyboard layout tables extracted from the original TypeFixer 5 SDK
-/// (<c>TypeFixerSDK.dll</c>, <c>SubFullLang.GetLang_hs&lt;LCID&gt;</c> — 205 supported LCIDs; the legacy
-/// Hebrew table was removed from the product).
+/// Keyboard layout tables for the supported LCIDs (the Hebrew table is not part of the product).
 /// Each table maps a character produced on the US English layout to the character produced by the
 /// same physical key on the target layout. <see cref="Inverse"/> holds the reverse-direction result
-/// recorded directly from the original converter for every distinct target character, which also
-/// captures the original Hashtable duplicate-resolution order.
+/// for every distinct target character, including the duplicate-resolution order.
 /// </summary>
 public static class KeyboardMaps
 {

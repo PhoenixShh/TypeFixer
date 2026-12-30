@@ -36,7 +36,8 @@ signing-test.pfx
 *.user
 *.suo
 
-
 # Temporary files
 *.tmp
 *~
+# Local GitHub token used only for release operations
+.gh-token*

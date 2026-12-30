@@ -14,6 +14,7 @@ public static class CloudService
 {
     private static readonly SemaphoreSlim AuthGate = new(1, 1);
     private static FirebaseAuthClient? _auth;
+    private static FirebaseAppCheckProvider? _appCheck;
     private static AiService? _ai;
     private static SyncService? _sync;
     private static FirebaseSession? _session;
@@ -81,14 +82,15 @@ public static class CloudService
     {
         if (_initialized) return;
         _initialized = true;
-        _ai = new AiService(Config);
+        _appCheck = new FirebaseAppCheckProvider(Config);
+        _ai = new AiService(Config, appCheck: _appCheck);
         if (Config.IsConfigured)
         {
             _auth = new FirebaseAuthClient(Config, url =>
             {
                 OperationRunner.OpenSafeUrl(url);
                 return Task.CompletedTask;
-            });
+            }, appCheck: _appCheck);
             _session = FirebaseSessionStore.Load();
             _sync = CreateSyncService();
             MigrateAiProviderToGoogle();
@@ -125,7 +127,7 @@ public static class CloudService
     {
         return new SyncService(
             Config,
-            new FirestoreRestClient(Config),
+            new FirestoreRestClient(Config, appCheck: _appCheck),
             AuthorizeAsync,
             CapturePayloadOnUi,
             payload =>
@@ -375,7 +377,9 @@ public static class CloudService
         SyncError.PassphraseRequired => Loc.Get("CloudNeedPassphrase"),
         SyncError.InvalidPassphrase => Loc.Get("CloudWrongPassphrase"),
         SyncError.CorruptData => Loc.Get("CloudCorruptData"),
-        SyncError.PermissionDenied => Loc.Get("CloudPermissionDenied"),
+        SyncError.PermissionDenied => string.IsNullOrWhiteSpace(ex.Message)
+            ? Loc.Get("CloudPermissionDenied")
+            : Loc.Format("CloudPermissionDeniedFormat", ShortenDetail(ex.Message)),
         SyncError.Network => Loc.Get("CloudSyncNetwork"),
         SyncError.QuotaExceeded => Loc.Get("CloudSyncQuota"),
         SyncError.PayloadTooLarge => Loc.Get("CloudPayloadTooLarge"),
@@ -389,8 +393,17 @@ public static class CloudService
         FirebaseAuthError.Cancelled => Loc.Get("CloudSignInCancelled"),
         FirebaseAuthError.Timeout => Loc.Get("CloudSignInTimeout"),
         FirebaseAuthError.Network => Loc.Get("CloudSignInNetwork"),
-        _ => Loc.Get("CloudSignInFailed")
+        FirebaseAuthError.AppCheckFailed => Loc.Get("CloudSignInAppCheck"),
+        _ => string.IsNullOrWhiteSpace(ex.Message)
+            ? Loc.Get("CloudSignInFailed")
+            : Loc.Format("CloudSignInFailedFormat", ShortenDetail(ex.Message))
     };
+
+    private static string ShortenDetail(string text)
+    {
+        string clean = string.Join(" ", (text ?? string.Empty).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        return clean.Length <= 180 ? clean : clean[..177] + "...";
+    }
 
     public static string DescribeAiError(AiException ex) => ex.Code switch
     {

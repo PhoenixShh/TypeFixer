@@ -9,7 +9,7 @@ using DataObject = System.Windows.DataObject;
 namespace TypeFlow.App.Services;
 
 /// <summary>
-/// TypeFixer-compatible text capture and injection: save clipboard, Ctrl+C, fall back to selecting the
+/// Text capture and injection: save clipboard, Ctrl+C, fall back to selecting the
 /// current line (Home / Shift+End, Word direction adjustment, Ctrl+A for Adobe, Excel edit mode)
 /// when nothing was selected, transform, Ctrl+V, then restore the clipboard.
 /// </summary>
