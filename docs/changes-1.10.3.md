@@ -10,16 +10,16 @@
 - **Hosting:** پوشهٔ `firebase/hosting` و بخش `hosting` از `firebase.json` حذف شد؛ سایت پروژه اکنون با GitHub Pages از `docs/` سرو می‌شود و ایمیل شخصی از صفحهٔ عمومی حذف شد.
 - **محدودیت باقی‌مانده:** توکن دیباگ App Check در باینری دسکتاپ قابل استخراج است (چون Windows attestation ندارد) و Client Secret اپ Desktop طبق مدل Google عمومی است؛ چک‌لیست محدودسازی API key، هشدار بودجه و چرخش توکن در `docs/firebase.md` آمده است.
 
-## ۲. حذف ZIP جامع و Build from source
+## ۲. حذف بستهٔ آرشیو کامل و راهنمای ساخت از سورس
 
-- دارایی‌های `TypeFixer-*-complete.zip` از Releaseهای ۱.۱۰.۱ و ۱.۱۰.۲ حذف شد و مرحلهٔ ساخت ZIP از `.github/workflows/release.yml` برداشته شد.
-- `docs/rebuild-from-zero.md` حذف و بخش Build from source و همهٔ لینک‌های آن از READMEهای انگلیسی/فارسی و `docs/README.md` پاک شد. مستندات فنی `build-and-release`، `updates` و `signing` برای نگهداری باقی ماندند.
+- بسته‌های آرشیو کامل از Releaseهای ۱.۱۰.۱ و ۱.۱۰.۲ حذف شد و مرحلهٔ ساخت ZIP از `.github/workflows/release.yml` برداشته شد.
+- راهنمای ساخت از صفر حذف و بخش ساخت از سورس و همهٔ لینک‌های آن از READMEهای انگلیسی/فارسی و `docs/README.md` پاک شد. مستندات فنی `build-and-release`، `updates` و `signing` برای نگهداری باقی ماندند.
 - یادداشت‌های ۱.۱۰.۲ که به ساخت ZIP اشاره داشتند، در `docs/changes-1.10.2.md` و `docs/release-notes.md` اصلاح شدند.
 
 ## ۳. هویت، README و سایت
 
-- نام نویسنده/مالک در LICENSE، READMEها و سایت به **PhoenixDev** (`https://github.com/PhoenixShh`) تغییر کرد؛ همهٔ ارجاع‌های `PhoenixDev` از فایل‌ها حذف شدند. تاریخچهٔ Git هم برای اصلاح author/committer بازنویسی و force-push شد.
-- README انگلیسی و فارسی بازنویسی شدند: بنر، نشان‌ها، جدول قابلیت‌ها، دانلود فقط نصب‌کننده/پرتابل با هش، شروع سریع، تصاویر، امنیت، مستندات و مجوز؛ بدون بخش Build from source و بدون ZIP کامل.
+- نام نویسنده/مالک در LICENSE، READMEها و سایت به **PhoenixDev** (`https://github.com/PhoenixShh`) تغییر کرد؛ همهٔ ارجاع‌های نام نویسندهٔ قبلی از فایل‌ها حذف شدند. تاریخچهٔ Git هم برای اصلاح author/committer بازنویسی و force-push شد.
+- README انگلیسی و فارسی بازنویسی شدند: بنر، نشان‌ها، جدول قابلیت‌ها، دانلود فقط نصب‌کننده/پرتابل با هش، شروع سریع، تصاویر، امنیت، مستندات و مجوز؛ بدون بخش ساخت از سورس و بدون بستهٔ آرشیو کامل.
 - سایت پروژه با GitHub Pages در `docs/index.html` ساخته شد: صفحهٔ لندینگ دوزبانهٔ انگلیسی/فارسی با سوییچ زبان، تم تیرهٔ کهربایی، CTA دانلود، کارت‌های قابلیت، اسکرین‌شات‌ها، بخش امنیت و لینک GitHub؛ `docs/privacy.html` سیاست حریم خصوصی را بدون ایمیل شخصی ارائه می‌کند. آدرس سایت: `https://phoenixshh.github.io/TypeFixer/`.
 
 ## ۴. نسخه، آزمون و بسته
