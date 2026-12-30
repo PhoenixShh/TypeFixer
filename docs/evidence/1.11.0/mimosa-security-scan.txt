@@ -1,0 +1,46 @@
+TypeFixer 1.11.0 - Mimosa security scan summary
+
+Tool: Mimosa security scan (mimosa 0.1.0), seeded deep/normal scans over the full tracked repository.
+Token safety: .gh-token.txt was moved outside the repository for the duration of the scans and restored afterwards. Raw scan artifacts remain outside the repository in LangOver-private/mimosa-scans/.
+
+1) Full repository - deep scan
+- scanId: scan-2026-12-30T22-15-17.942Z-0102937d8121
+- jobId: scan-job-myap13iy-f736aea2b2761299
+- seal: sha256:b5b5894abb379c0c94489841bebf92a8fa4a52b1cabb65c6ccd260f313978a8d
+- job status: completed; attempt 1
+- files: selected 168 / parsed 168, truncated=false, readFailures=0, parseFailures=0
+- findings: 0; business-logic candidates: 0
+- packages scanned: 245; matched advisories: 0; unknown: 0
+- coverage: completeness=partial, runStatus=inconclusive
+- gap reported by Mimosa: "call graph partially incomplete: some calls are dynamic dispatch or beyond analysis scale; cross-file reachability may be incomplete"
+- Note: all five review phases completed; the single gap is a static call-graph limitation, not a detected vulnerability.
+
+2) Full repository - deep scan with focusFiles (1.11.0 changed security-sensitive files)
+- scanId: scan-2026-12-30T22-10-05.658Z-b3fc86c6d8c1
+- jobId: scan-job-myaouej1-c0322b99ee15cbe9
+- seal: sha256:96756af49c88e8405c0fb4b4a8b06d6a0a16f5fce6cb3af93e95314cdb4e2453
+- findings: 0; packages scanned: 245; matched advisories: 0
+- coverage: partial / inconclusive with the same call-graph gap as scan (1)
+- files: selected 168 / parsed 168
+
+3) Targeted deep scan - src/TypeFlow.Core/Firebase
+- scanId: scan-2026-12-30T22-18-19.324Z-a4c95eef9d79
+- jobId: scan-job-myap52gi-ffd4de6dd7f6dce3
+- seal: sha256:196bbde1addb49a861999e6013aa3d28f73ad088a09cd785c6b79bb6721f8c31
+- files: selected 15 / parsed 15; findings: 0
+- coverage: partial / inconclusive with the same call-graph gap
+
+4) Full repository - normal-depth scan (complete coverage)
+- scanId: scan-2026-12-30T22-23-57.987Z-6226898d86f8
+- jobId: scan-job-myapcb40-7364cb8d95010072
+- seal: sha256:e4b4cbf78fbbb7e930e682c208e1069c883115f5f04a0ae67a0bc0ecb467ddc8
+- job status: completed
+- files: selected 168 / parsed 168, truncated=false, readFailures=0, parseFailures=0
+- coverage: completeness=complete, runStatus=completed, gaps=[]
+- findings: 0; packages scanned: 245; matched advisories: 0; unknown: 0
+
+Triage / follow-up:
+- No findings were returned, so no code fixes or rebuild were required.
+- Deep scans are sealed and completed as jobs, but Mimosa marks their coverage partial/inconclusive because of its call-graph gap (dynamic dispatch/scale); the normal scan provides complete coverage with zero gaps.
+- This is a static analysis receipt, not proof that the project is completely secure; runtime and external-service checks remain separate.
+- Additional project checks performed for 1.11.0: dotnet test 161 PASS, Node tests 5 PASS, dotnet vulnerable-package audit clean, npm audit 0 vulnerabilities.

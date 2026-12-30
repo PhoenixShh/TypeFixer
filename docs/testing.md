@@ -15,6 +15,7 @@ node --test firebase/functions/appcheck.test.js
 
 - `dotnet build` → **۰ هشدار / ۰ خطا**.
 - `dotnet test` → **۱۶۱ PASS / ۰ FAIL / ۰ Skip** ([`evidence/1.11.0/build-and-test.txt`](evidence/1.11.0/build-and-test.txt)).
+- اسکن امنیتی Mimosa: ۰ یافته در deep/normal؛ ۲۴۵ بسته، ۰ advisory (جزئیات و محدودیت coverage در [`evidence/1.11.0/mimosa-security-scan.txt`](evidence/1.11.0/mimosa-security-scan.txt) و بخش ۴).
 - تست‌های تازه در `ReleaseHardeningTests`: ساخت/تفسیر Run value و `--startup`، تبادل و کش توکن App Check، ارسال هدر App Check در Firestore، ارسال `requestUri` دقیق و retry یک‌باره در ورود Google.
 - `node --check` و ۵ تست Node → **۵ PASS**.
 - بسته‌بندی با `packaging/build.ps1 -SignMode none -RequireUpdateSignature -RequireFirebase -ReleaseNotesFile docs/release-notes.md -FirebaseConfig <private>/firebase.local.json` → موفق؛ `UPDATE_MANIFEST_SIGNATURE=VALID`؛ هش‌ها و اندازه‌ها در [`evidence/1.11.0/package-hashes.txt`](evidence/1.11.0/package-hashes.txt).
@@ -39,6 +40,7 @@ node --test firebase/functions/appcheck.test.js
 
 - `dotnet list TypeFlow.slnx package --vulnerable --include-transitive` → هیچ بستهٔ آسیب‌پذیری در سه پروژه یافت نشد.
 - `npm audit --omit=dev` در `firebase/functions` پس از افزودن `package-lock.json` و override نسخهٔ `uuid` → **۰ آسیب‌پذیری**.
+- **اسکن امنیتی Mimosa:** اسکن کامل مخزن در عمق `deep` (دو بار، یکی با focusFiles و یکی کامل) و `normal` اجرا شد؛ جزئیات scanId/seal/coverage در [`evidence/1.11.0/mimosa-security-scan.txt`](evidence/1.11.0/mimosa-security-scan.txt). هر چهار اسکن **۰ یافته** و **۲۴۵ بسته / ۰ advisory** داشتند. اسکن deep با job status `completed` و seal معتبر تمام شد اما Mimosa coverage آن را به‌دلیل محدودیت تحلیل گراف فراخوانی (dynamic dispatch/scale) `partial/inconclusive` علامت می‌زند؛ اسکن `normal` با پوشش کامل (`completeness=complete`، `gaps=[]`) تکمیل شد. هیچ یافته‌ای برای رفع وجود نداشت و artifacts خام بیرون از مخزن نگه داشته می‌شوند.
 - ورک‌فلوهای CI و Release: Actionها به commit SHA پین شدند، `persist-credentials: false`، مجوزهای حداقلی، `-RequireFirebase` در Release.
 - بررسی فایل‌های ردیابی‌شده: بدون کلید/توکن/PFX؛ `.gh-token*` در `.gitignore`.
 - تابع ابری روی پروژهٔ واقعی Firebase دیپلوی/آزمون نشده است؛ استقرار و آزمون زنده نیازمند Blaze و Firebase CLI است.

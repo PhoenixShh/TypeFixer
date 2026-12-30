@@ -46,6 +46,7 @@
 - Actionهای CI/Release به commit SHA پین شدند؛ `persist-credentials: false`؛ مجوزهای workflow حداقلی و job انتشار با `contents: write`.
 - `.github/dependabot.yml` برای NuGet، npm و GitHub Actions؛ `package-lock.json` برای تابع ابری و override `uuid` باعث `npm audit` با ۰ آسیب‌پذیری شد؛ `dotnet list package --vulnerable --include-transitive` نیز بستهٔ آسیب‌پذیر نداشت.
 - `.gitignore` فایل `.gh-token*` را نادیده می‌گیرد؛ `SECURITY.md` برای ۱.۱۱.x به‌روزرسانی شد.
+- اسکن کامل امنیتی Mimosa روی کل مخزن اجرا شد: deep (با و بدون focusFiles) و normal، هر کدام ۰ یافته و ۲۴۵ بسته / ۰ advisory؛ خلاصه و محدودیت coverage گراف فراخوانی در [`evidence/1.11.0/mimosa-security-scan.txt`](evidence/1.11.0/mimosa-security-scan.txt).
 - نسخه در csprojها، manifest، build script، installer و READMEها به `1.11.0` رسید؛ یادداشت‌های انتشار ۱.۱۱.۰ دوزبانه شدند و توضیحات Releaseهای ۱.۱۰.۱ تا ۱.۱۰.۳ هم در GitHub دوزبانه ویرایش می‌شوند.
 
 ## ۸. آزمون و بسته
