@@ -7,6 +7,7 @@
     "node": "20"
   },
   "scripts": {
+    "test": "node --test",
     "serve": "firebase emulators:start --only functions,firestore,auth",
     "deploy": "firebase deploy --only functions:typefixerAi,firestore:rules,firestore:indexes",
     "logs": "firebase functions:log --only typefixerAi"

@@ -22,6 +22,7 @@ service cloud.firestore {
         && request.resource.data.kdf == 'PBKDF2-SHA256'
         && request.resource.data.revision is int
         && request.resource.data.revision >= 1
+        && request.resource.data.revision <= 2000000000
         && request.resource.data.iterations is int
         && request.resource.data.iterations >= 100000
         && request.resource.data.iterations <= 2000000
@@ -33,13 +34,21 @@ service cloud.firestore {
         && request.resource.data.ciphertext.size() <= 950000
         && request.resource.data.chunkCount is int
         && request.resource.data.chunkCount >= 0
-        && request.resource.data.chunkCount <= 16;
+        && request.resource.data.chunkCount <= 16
+        && request.resource.data.size is int
+        && request.resource.data.size >= 0
+        && request.resource.data.size <= 16777216
+        && request.resource.data.updatedAt is string
+        && request.resource.data.updatedAt.size() <= 64
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.size() <= 128;
     }
 
     match /users/{userId}/sync/{chunkId} {
       allow read, delete: if isOwner(userId);
       allow create, update: if isOwner(userId)
-        && chunkId.matches('r[0-9]+-[0-9]+')
+        && chunkId.matches('r[0-9]{1,6}-[0-9]{1,2}')
+        && chunkId.size() <= 32
         && request.resource.data.keys().hasOnly(['revision', 'index', 'data'])
         && request.resource.data.revision is int
         && request.resource.data.revision >= 1

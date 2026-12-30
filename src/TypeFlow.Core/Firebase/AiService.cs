@@ -730,6 +730,8 @@ public sealed class AiService
         };
         byte[] payload = JsonSerializer.SerializeToUtf8Bytes(body);
         bool forceRefresh = false;
+        bool appCheckResolved = false;
+        string? appCheckToken = null;
         for (int attempt = 0; ; attempt++)
         {
             FirebaseSession? session;
@@ -744,15 +746,30 @@ public sealed class AiService
                 throw new AiException(AiError.AuthRequired, "Google sign-in is required: " + ex.Message, ex);
             }
             if (session is null) throw new AiException(AiError.AuthRequired, "Google sign-in is required.");
+            if (!appCheckResolved)
+            {
+                appCheckToken = await GetAppCheckTokenAsync(false, cancellationToken).ConfigureAwait(false);
+                appCheckResolved = true;
+            }
             using var httpRequest = new HttpRequestMessage(HttpMethod.Post, _config.FunctionsUrl)
             {
                 Content = new ByteArrayContent(payload)
             };
             httpRequest.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
             httpRequest.Headers.TryAddWithoutValidation("Authorization", "Bearer " + session.IdToken);
+            if (appCheckToken is not null) httpRequest.Headers.TryAddWithoutValidation("X-Firebase-AppCheck", appCheckToken);
             (int status, byte[] responseBody) = await SendAsync(httpRequest, cancellationToken).ConfigureAwait(false);
             if (status == 401 && attempt == 0)
             {
+                string reason = (FirebaseHttp.TryReadError(responseBody) ?? string.Empty).ToLowerInvariant();
+                if (reason.Contains("app_check") || reason.Contains("app check") || reason.Contains("appcheck"))
+                {
+                    appCheckToken = await GetAppCheckTokenAsync(true, cancellationToken).ConfigureAwait(false);
+                    if (appCheckToken is null)
+                        throw new AiException(AiError.AppCheckFailed, "Firebase App Check is required by the cloud function; configure App Check for this build.");
+                    appCheckResolved = true;
+                    continue;
+                }
                 forceRefresh = true;
                 continue;
             }
@@ -1164,6 +1181,9 @@ public sealed class AiService
     private static AiException MapCloudError(int status, byte[] body)
     {
         string message = ErrorText(body, status);
+        string lower = message.ToLowerInvariant();
+        if (status == 401 && (lower.Contains("app_check") || lower.Contains("app check") || lower.Contains("appcheck")))
+            return new AiException(AiError.AppCheckFailed, "Firebase App Check rejected the AI request: " + message, providerMessage: message);
         return status switch
         {
             400 or 422 => new AiException(AiError.ProviderRejected, "The AI request was rejected: " + message, providerMessage: message),

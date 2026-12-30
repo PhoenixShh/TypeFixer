@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeFixer — Privacy Policy</title>
+  <meta name="description" content="TypeFixer privacy policy: local-first processing, no telemetry, optional encrypted sync and explicit AI requests.">
+  <meta name="theme-color" content="#0f1014">
+  <link rel="icon" href="site/icon-256.png" type="image/png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <style>
+    .doc { max-width: 820px; margin: 0 auto; padding: 44px 0 30px; }
+    .doc h2 { margin-top: 30px; font-size: 1.25rem; }
+    .doc p, .doc li { color: #cfc8bb; }
+    .doc ul { padding-inline-start: 22px; }
+    .doc a { color: var(--amber-2); }
+    .doc .updated { color: var(--muted); font-size: 0.88rem; }
+    .doc .fa-block { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 24px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="site/icon-256.png" alt="" width="34" height="34"><span>TypeFixer</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="./">Home</a>
+      <a href="https://github.com/PhoenixShh/TypeFixer">GitHub</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button id="langEn" type="button" aria-pressed="true">EN</button>
+        <button id="langFa" type="button" aria-pressed="false">فا</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div data-lang="en">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 2026-12-30</p>
+    <p>TypeFixer is a Windows desktop application. Most features run entirely on your device, and the app contains no telemetry or analytics.</p>
+
+    <h2>Local processing</h2>
+    <p>Text conversion, OCR, text-to-speech, snippets, batch conversion, backups and other local tools are processed on your device. Settings and snippets are stored in the application's data folder.</p>
+
+    <h2>Network connections</h2>
+    <p>TypeFixer connects to the network only when you take an action that requires it:</p>
+    <ul>
+      <li>Opening your browser for web search or web translation.</li>
+      <li>Checking for application updates on GitHub.</li>
+      <li>If you choose cloud features: signing in with Google, syncing data with Firebase, sending selected text/image to Google's Gemini service for AI features, or calling the project's Firebase Cloud Function.</li>
+      <li>Sending text to a third-party AI provider when you configure your own provider key or custom endpoint.</li>
+    </ul>
+
+    <h2>Google account and cloud sync</h2>
+    <p>Sign-in uses Google OAuth in your system browser. A session token is stored locally on your device using Windows DPAPI. Cloud sync is optional. Synced settings and snippets are encrypted on your device with a passphrase (PBKDF2-SHA256 and AES-256-GCM) before being uploaded to Cloud Firestore. The passphrase is never sent to or stored by the service; Google only stores encrypted data and minimal metadata such as revision numbers and timestamps. You can sign out and remove local sync state at any time.</p>
+
+    <h2>AI features</h2>
+    <p>AI features are disabled until you opt in with the in-app consent checkbox and press the run button. Depending on the provider you choose, the selected text (or a downscaled image for AI extraction) is sent over HTTPS to Google Gemini, your configured AI provider, a local Ollama server, or the project's cloud function. Personal API keys are stored locally with Windows DPAPI and are sent only to that provider's endpoint. Text sent to AI services is not logged by TypeFixer. The project's cloud function enforces App Check and does not log request text.</p>
+
+    <h2>Data sharing</h2>
+    <p>We do not sell or share personal data. Cloud features rely on Google Firebase (Authentication, Cloud Firestore, App Check, Cloud Functions) and Google Gemini as service providers, solely as described above and only when you enable those features.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy or security questions, open a private report through <a href="https://github.com/PhoenixShh/TypeFixer/security/advisories/new">GitHub Security Advisories</a> or use <a href="https://github.com/PhoenixShh/TypeFixer/issues">GitHub Issues</a> for non-sensitive questions. Never include API keys, tokens or personal text in a public issue.</p>
+  </div>
+
+  <div class="fa-block" data-lang="fa" hidden>
+    <h1>سیاست حریم خصوصی</h1>
+    <p class="updated">آخرین به‌روزرسانی: ۱۴۰۵/۱۰/۰۹ — ۲۰۲۶/۱۲/۳۰</p>
+    <p>TypeFixer یک برنامهٔ دسکتاپ ویندوز است. بیشتر قابلیت‌ها کاملاً روی دستگاه شما اجرا می‌شوند و برنامه هیچ تلمتری یا تحلیل آماری ندارد.</p>
+
+    <h2>پردازش محلی</h2>
+    <p>تبدیل متن، OCR، خواندن با صدا، متن‌های پرتکرار، تبدیل دسته‌ای، پشتیبان‌گیری و دیگر ابزارهای محلی روی دستگاه شما انجام می‌شوند. تنظیمات و متن‌ها در پوشهٔ دادهٔ برنامه روی همان دستگاه ذخیره می‌شوند.</p>
+
+    <h2>اتصال‌های شبکه</h2>
+    <p>TypeFixer فقط وقتی به شبکه متصل می‌شود که خودتان اقدامی انجام دهید:</p>
+    <ul>
+      <li>باز کردن مرورگر برای جستجو یا ترجمهٔ وب.</li>
+      <li>بررسی به‌روزرسانی برنامه از گیت‌هاب.</li>
+      <li>در صورت استفاده از قابلیت‌های ابری: ورود با Google، همگام‌سازی با Firebase، ارسال متن/تصویر انتخاب‌شده به سرویس Gemini برای قابلیت‌های AI، یا فراخوانی تابع ابری پروژه.</li>
+      <li>ارسال متن به پرووایدر هوش مصنوعی شخص ثالث وقتی کلید یا آدرس کاستوم خودتان را تنظیم می‌کنید.</li>
+    </ul>
+
+    <h2>حساب Google و همگام‌سازی ابری</h2>
+    <p>ورود از طریق OAuth گوگل در مرورگر سیستم انجام می‌شود و نشست با DPAPI ویندوز روی دستگاه ذخیره می‌شود. همگام‌سازی اختیاری است؛ تنظیمات و متن‌ها پیش از ارسال به Cloud Firestore با عبارت عبور شما (PBKDF2-SHA256 و AES-256-GCM) روی دستگاه رمزگذاری می‌شوند. عبارت عبور هرگز ارسال یا ذخیره نمی‌شود و Google فقط دادهٔ رمزشده و متادیتای کمینه مثل شمارهٔ نسخه و زمان را می‌بیند. خروج از حساب و پاک‌کردن وضعیت محلی همگام‌سازی هر زمان ممکن است.</p>
+
+    <h2>قابلیت‌های هوش مصنوعی</h2>
+    <p>قابلیت‌های AI فقط پس از تیک رضایت و کلیک اجرا فعال می‌شوند. بسته به پرووایدر انتخابی، متن (یا تصویر کوچک‌شده برای استخراج با AI) با HTTPS به Google Gemini، پرووایدر انتخابی شما، Ollama محلی یا تابع ابری پروژه فرستاده می‌شود. کلیدهای شخصی با DPAPI روی دستگاه می‌مانند و فقط به همان پرووایدر ارسال می‌شوند. TypeFixer متن ارسالی به سرویس‌های AI را لاگ نمی‌کند. تابع ابری پروژه App Check را بررسی می‌کند و متن درخواست را لاگ نمی‌کند.</p>
+
+    <h2>اشتراک‌گذاری داده</h2>
+    <p>ما دادهٔ شخصی نمی‌فروشیم و با اشخاص ثالث به اشتراک نمی‌گذاریم. قابلیت‌های ابری فقط برای همان موارد بالا و تنها وقتی خودتان فعال کنید از Google Firebase (Authentication، Cloud Firestore، App Check، Cloud Functions) و Google Gemini استفاده می‌کنند.</p>
+
+    <h2>تماس</h2>
+    <p>برای پرسش‌های حریم خصوصی یا امنیتی، از طریق <a href="https://github.com/PhoenixShh/TypeFixer/security/advisories/new">GitHub Security Advisories</a> گزارش خصوصی بفرستید یا برای پرسش‌های غیرحساس از <a href="https://github.com/PhoenixShh/TypeFixer/issues">GitHub Issues</a> استفاده کنید. هرگز کلید API، توکن یا متن شخصی را در Issue عمومی قرار ندهید.</p>
+  </div>
+
+  <p style="margin-top:30px"><a href="./">← TypeFixer</a></p>
+</main>
+</body>
+</html>

@@ -10,9 +10,5 @@
       "runtime": "nodejs20",
       "ignore": ["node_modules", ".git", "*.log", ".env"]
     }
-  ],
-  "hosting": {
-    "public": "hosting",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
-  }
+  ]
 }

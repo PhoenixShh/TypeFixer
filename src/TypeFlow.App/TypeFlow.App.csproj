@@ -12,9 +12,9 @@
     <RootNamespace>TypeFlow.App</RootNamespace>
     <LangVersion>latest</LangVersion>
     <ApplicationIcon>..\..\assets\TypeFixer.ico</ApplicationIcon>
-    <Version>1.10.2</Version>
-    <FileVersion>1.10.2.0</FileVersion>
-    <AssemblyVersion>1.10.2.0</AssemblyVersion>
+    <Version>1.10.3</Version>
+    <FileVersion>1.10.3.0</FileVersion>
+    <AssemblyVersion>1.10.3.0</AssemblyVersion>
     <Product>TypeFixer</Product>
     <AssemblyTitle>TypeFixer — fast text conversion, OCR and typing tools</AssemblyTitle>
     <Description>TypeFixer — fast, local text conversion, OCR and typing tools for Windows</Description>

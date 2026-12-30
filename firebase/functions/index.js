@@ -4,8 +4,10 @@ const { onRequest } = require("firebase-functions/v2/https");
 const { defineSecret } = require("firebase-functions/params");
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
+const { getAppCheck } = require("firebase-admin/app-check");
 const { getFirestore } = require("firebase-admin/firestore");
 const { GoogleGenAI } = require("@google/genai");
+const { verifyAppCheck } = require("./appcheck");
 
 initializeApp();
 
@@ -18,6 +20,9 @@ const DAILY_QUOTA = Math.max(1, Number.parseInt(process.env.AI_DAILY_QUOTA || "8
 const GLOBAL_DAILY_QUOTA = Math.max(1, Number.parseInt(process.env.AI_GLOBAL_DAILY_QUOTA || "500", 10) || 500);
 const MAX_INPUT = 8000;
 const MAX_BODY_BYTES = 64 * 1024;
+// App Check is required by default. Only set REQUIRE_APP_CHECK=false for a deliberate
+// temporary compatibility window while older desktop clients are being upgraded.
+const REQUIRE_APP_CHECK = String(process.env.REQUIRE_APP_CHECK || "true").toLowerCase() !== "false";
 
 const TASKS = new Set(["translate", "clean_ocr", "rewrite", "summarize"]);
 const TONES = new Set(["clear", "formal", "concise"]);
@@ -159,6 +164,19 @@ async function handler(req, res) {
   }
   if (decoded.email_verified !== true) {
     res.status(403).json({ error: { code: "email_not_verified", message: "A verified Google account is required." } });
+    return;
+  }
+
+  const appCheck = await verifyAppCheck(req, (token) => getAppCheck().verifyToken(token), REQUIRE_APP_CHECK);
+  if (!appCheck.ok) {
+    res.status(appCheck.status).json({
+      error: {
+        code: appCheck.code,
+        message: appCheck.code === "app_check_required"
+          ? "Firebase App Check token is required."
+          : "Firebase App Check token is invalid.",
+      },
+    });
     return;
   }
 

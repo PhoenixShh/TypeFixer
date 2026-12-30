@@ -30,7 +30,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$version = "1.10.2"
+$version = "1.10.3"
 if (-not $ReleaseNotes -and $ReleaseNotesFile) {
     $notesPath = if ([System.IO.Path]::IsPathRooted($ReleaseNotesFile)) { $ReleaseNotesFile } else { Join-Path $root $ReleaseNotesFile }
     if (-not (Test-Path -LiteralPath $notesPath)) { throw "Release notes file not found: $notesPath" }

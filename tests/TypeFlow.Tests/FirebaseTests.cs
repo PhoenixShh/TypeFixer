@@ -759,6 +759,61 @@ public sealed class FirebaseTests
     }
 
     [Fact]
+    public async Task AiServiceCloudFunctionSendsAndRetriesAppCheck()
+    {
+        const string debugToken = "ff8c1111-2222-4333-8444-555566668860";
+        FirebaseClientConfig cfg = FirebaseConfig.Create(
+            "demo-project", "AIzaFAKEKEY1234567890", null, null, "us-central1", null, true,
+            "1:634632984571:web:6ce39d63a258f16db8dd5e", debugToken);
+        Assert.True(cfg.AppCheckConfigured);
+        var handler = new FakeHandler();
+        var ai = new AiService(cfg, handler);
+        var cloud = new AiProviderSettings("cloud", null, "gemini-3.5-flash-lite", ConsentGranted: true);
+        Func<bool, CancellationToken, Task<FirebaseSession?>> authorize = (_, _) =>
+            Task.FromResult<FirebaseSession?>(new FirebaseSession("uid-1", "user@example.com", "id-token-1", "refresh-1", DateTimeOffset.UtcNow.AddHours(1)));
+        int exchangeCalls = 0;
+        int cloudCalls = 0;
+        bool failAppCheckOnce = false;
+        handler.Responder = (request, body) =>
+        {
+            string url = request.RequestUri!.ToString();
+            if (url.Contains("exchangeDebugToken"))
+            {
+                exchangeCalls++;
+                return JsonResponse("{\"token\":\"appcheck-cloud-" + exchangeCalls + "\",\"ttl\":\"3600s\"}");
+            }
+            cloudCalls++;
+            if (failAppCheckOnce)
+            {
+                failAppCheckOnce = false;
+                return JsonResponse("{\"error\":{\"code\":\"app_check_required\",\"message\":\"Firebase App Check token is required.\"}}", 401);
+            }
+            return JsonResponse("{\"text\":\"OK\",\"model\":\"gemini-3.5-flash-lite\"}");
+        };
+
+        AiResponse first = await ai.RunAsync(new AiRequest(AiTasks.Summarize, "text"), cloud, authorize);
+        Assert.Equal("OK", first.Text);
+        Assert.Equal(1, exchangeCalls);
+        Assert.Equal(1, cloudCalls);
+        Assert.Equal("appcheck-cloud-1", handler.Requests.Last().AppCheck);
+
+        failAppCheckOnce = true;
+        AiResponse second = await ai.RunAsync(new AiRequest(AiTasks.Summarize, "text"), cloud, authorize);
+        Assert.Equal("OK", second.Text);
+        Assert.Equal(2, exchangeCalls);
+        Assert.Equal(3, cloudCalls);
+        Assert.Equal("appcheck-cloud-2", handler.Requests.Last().AppCheck);
+
+        var noCheckHandler = new FakeHandler();
+        noCheckHandler.Responder = (_, _) =>
+            JsonResponse("{\"error\":{\"code\":\"app_check_required\",\"message\":\"Firebase App Check token is required.\"}}", 401);
+        var noCheck = new AiService(FirebaseConfig.Create("demo-project", "AIzaFAKEKEY1234567890", null, null, null, null, true), noCheckHandler);
+        Assert.Equal(AiError.AppCheckFailed, (await Assert.ThrowsAsync<AiException>(() =>
+            noCheck.RunAsync(new AiRequest(AiTasks.Summarize, "text"), cloud, authorize))).Code);
+        Assert.DoesNotContain(noCheckHandler.Requests, r => r.Url.Contains("exchangeDebugToken"));
+    }
+
+    [Fact]
     public async Task AiServiceFirebaseSignedOutFailsWithoutAppCheckExchange()
     {
         const string debugToken = "ff8c1111-2222-4333-8444-555566669860";

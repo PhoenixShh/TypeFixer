@@ -16,7 +16,7 @@
 
 ## ۳. ورک‌فلو انتشار خودکار
 
-- `.github/workflows/release.yml` یادداشت‌ها را از `docs/release-notes.md` به build می‌دهد، Release را با همان متن می‌سازد/به‌روزرسانی می‌کند، `update.json` و `.sig` و `SHA256SUMS.txt` و `SIGNING.txt` را بارگذاری می‌کند و ZIP کامل `TypeFixer-<version>-complete.zip` را به‌عنوان دارایی Release می‌سازد.
+- `.github/workflows/release.yml` یادداشت‌ها را از `docs/release-notes.md` به build می‌دهد، Release را با همان متن می‌سازد/به‌روزرسانی می‌کند و `update.json`، `.sig`، `SHA256SUMS.txt` و `SIGNING.txt` را بارگذاری می‌کند (ساخت ZIP جامع در ۱.۱۰.۳ حذف شد).
 - اجرای خودکار با tag همچنان پشت متغیر `RELEASE_AUTOMATION_ENABLED=true` است؛ `workflow_dispatch` دستی در دسترس است و Secretها هرگز در فایل‌های مخزن نیستند.
 
 ## ۴. نسخه، آزمون و بسته
