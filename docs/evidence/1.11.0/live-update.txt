@@ -1,4 +1,25 @@
-TypeFixer 1.11.0 - live update test
+TypeFixer 1.11.0 - live update test (1.10.3 -> 1.11.0 from GitHub Releases)
 
-Status: pending publication of v1.11.0.
-After the release is published, the UpdateClient harness will fetch releases/latest/download/update.json from GitHub, verify the RSA-PSS signature, download the 1.11.0 installer and compare its size/SHA-256. Results will be recorded here.
+Test setup:
+- Console harness referencing TypeFlow.Core called UpdateClient("PhoenixShh/TypeFixer", "1.10.3")
+  against the public releases/latest manifest, then downloaded the installer with the same verification code used by the app.
+- Installer was downloaded to a temporary directory outside the repository and was not executed.
+
+Observed output:
+manifest_version=1.11.0
+update_available=True
+notes_len=1660
+notes_has_11_0=True
+notes_has_persian=True
+release_tag=v1.11.0
+downloaded=TypeFixer-1.11.0-win64-setup.exe
+downloaded_size=159034373
+sha256_match=True
+LIVE_UPDATE_OK
+
+What the test proves:
+- update.json and update.json.sig fetched from
+  https://github.com/PhoenixShh/TypeFixer/releases/latest/download/update.json were accepted by the pinned RSA-PSS key.
+- Version 1.11.0, release tag v1.11.0 and the 1660-character bilingual release notes parsed.
+- The 1.11.0 installer downloaded from the release matched the signed manifest size and SHA-256.
+- The installer was not executed.

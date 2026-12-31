@@ -56,4 +56,4 @@ node --test firebase/functions/appcheck.test.js
 - ۱.۱۰.۳: ۱۵۸ تست، ۵ تست Node، مانیفست VALID و آزمون زندهٔ ۱.۱۰.۲ → ۱.۱۰.۳ ([`evidence/1.10.3/`](evidence/1.10.3/)).
 - ۱.۱۰.۲: تکمیل به‌روزرسانی GitHub و آزمون زندهٔ ۱.۱۰.۱ → ۱.۱۰.۲ ([`evidence/1.10.2/`](evidence/1.10.2/)).
 - ۱.۱۰.۱: ساخت/تست، UIA، باتری رابط، self-test و هش‌های بسته ([`evidence/1.10.1/`](evidence/1.10.1/)).
-- آزمون زندهٔ به‌روزرسانی ۱.۱۰.۳ → ۱.۱۱.۰ پس از انتشار در [`evidence/1.11.0/live-update.txt`](evidence/1.11.0/live-update.txt) ثبت می‌شود.
+- آزمون زندهٔ به‌روزرسانی ۱.۱۰.۳ → ۱.۱۱.۰ از GitHub Releases انجام شد: `manifest_version=1.11.0`، `update_available=True`، یادداشت‌های دوزبانه (۱۶۶۰ نویسه)، `sha256_match=True` و `LIVE_UPDATE_OK`؛ خروجی در [`evidence/1.11.0/live-update.txt`](evidence/1.11.0/live-update.txt). نصب‌کننده اجرا نشد.
