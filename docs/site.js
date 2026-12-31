@@ -7,22 +7,45 @@
   var captionEn = document.getElementById("galleryCaption");
   var captionFa = document.getElementById("galleryCaptionFa");
   var currentLang = "en";
+  var ASSETS = {
+    hero: {
+      en: "site/hero-paper-en.png",
+      fa: "site/hero-paper-fa.png"
+    },
+    gallery: {
+      en: {
+        main: "site/en/main.png",
+        ocr: "site/en/ocr.png",
+        ai: "site/en/ai.png",
+        cloud: "site/en/cloud.png",
+        settings: "site/en/settings.png",
+        batch: "site/en/batch.png"
+      },
+      fa: {
+        main: "site/fa/main.png",
+        ocr: "site/fa/ocr.png",
+        ai: "site/fa/ai.png",
+        cloud: "site/fa/cloud.png",
+        settings: "site/fa/settings.png",
+        batch: "site/fa/batch.png"
+      }
+    }
+  };
 
   function renderHero() {
     if (!heroImage) return;
-    var src = heroImage.getAttribute("data-src-" + currentLang);
-    var alt = heroImage.getAttribute("data-alt-" + currentLang);
-    if (src) heroImage.src = src;
+    heroImage.src = ASSETS.hero[currentLang] || ASSETS.hero.en;
+    var alt = heroImage.getAttribute("data-alt-" + currentLang) || heroImage.getAttribute("data-alt-en");
     if (alt) heroImage.alt = alt;
   }
 
   function renderGallery() {
     if (!tabs.length || !galleryImage) return;
     var active = tabs.find(function (item) { return item.classList.contains("active"); }) || tabs[0];
-    var src = active.getAttribute("data-src-" + currentLang) || active.getAttribute("data-src-en");
-    var alt = active.getAttribute("data-alt-" + currentLang) || active.getAttribute("data-alt-en") || "";
-    if (src) galleryImage.src = src;
-    galleryImage.alt = alt;
+    var view = active.getAttribute("data-view") || "main";
+    var langAssets = ASSETS.gallery[currentLang] || ASSETS.gallery.en;
+    galleryImage.src = langAssets[view] || langAssets.main;
+    galleryImage.alt = active.getAttribute("data-alt-" + currentLang) || active.getAttribute("data-alt-en") || "";
     if (captionEn) captionEn.textContent = active.getAttribute("data-en") || "";
     if (captionFa) captionFa.textContent = active.getAttribute("data-fa") || "";
   }
